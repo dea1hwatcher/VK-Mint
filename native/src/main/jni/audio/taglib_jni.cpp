@@ -88,7 +88,6 @@ Java_dev_ragnarok_fenrir_module_FileUtils_audioTagModifyNative(JNIEnv *env, jobj
             env->ReleaseStringUTFChars(ifGenre, ifGenreString);
         }
     }
-    auto pic = new ID3v2::AttachedPictureFrame();
     ByteVector buf;
     char const *coverFileString = SafeGetStringUTFChars(env, coverFile, nullptr);
     if (coverFileString) {
@@ -96,24 +95,31 @@ Java_dev_ragnarok_fenrir_module_FileUtils_audioTagModifyNative(JNIEnv *env, jobj
         if (cv != nullptr) {
             char const *coverMimeTypeString = SafeGetStringUTFChars(env, coverMimeType,
                                                                     nullptr);
-            if (!coverMimeTypeString || strlen(coverMimeTypeString) <= 0) {
-                pic->setMimeType("image/jpg");
-            } else {
-                pic->setMimeType(coverMimeTypeString);
+            if (fseek(cv, 0, SEEK_END) == 0) {
+                long ftellSize = ftell(cv);
+                if (ftellSize > 0 && ftellSize <= 64L * 1024L * 1024L &&
+                    fseek(cv, 0, SEEK_SET) == 0) {
+                    auto size = static_cast<size_t>(ftellSize);
+                    buf.resize(static_cast<unsigned int>(size), '\0');
+                    if (fread(buf.data(), 1, size, cv) == size) {
+                        auto pic = new ID3v2::AttachedPictureFrame();
+                        if (!coverMimeTypeString || strlen(coverMimeTypeString) == 0) {
+                            pic->setMimeType("image/jpg");
+                        } else {
+                            pic->setMimeType(coverMimeTypeString);
+                        }
+                        pic->setTextEncoding(String::Type::Latin1);
+                        pic->setType(ID3v2::AttachedPictureFrame::FrontCover);
+                        pic->setDescription("VK Cover");
+                        pic->setPicture(buf);
+                        v->addFrame(pic);
+                    }
+                }
+            }
+            if (coverMimeTypeString != nullptr) {
                 env->ReleaseStringUTFChars(coverMimeType, coverMimeTypeString);
             }
-            fseek(cv, 0, SEEK_END);
-            int size = (int) ftell(cv);
-            buf.resize(size, '\0');
-            fseek(cv, 0, SEEK_SET);
-            fread(buf.data(), 1, size, cv);
             fclose(cv);
-
-            pic->setTextEncoding(String::Type::Latin1);
-            pic->setType(ID3v2::AttachedPictureFrame::FrontCover);
-            pic->setDescription("VK Cover");
-            pic->setPicture(buf);
-            v->addFrame(pic);
         }
         env->ReleaseStringUTFChars(coverFile, coverFileString);
     }
@@ -141,6 +147,9 @@ Java_dev_ragnarok_fenrir_module_FileUtils_videoTagModifyNative(JNIEnv *env, jobj
     }
     env->ReleaseStringUTFChars(file, fileString);
     auto v = f.tag();
+    if (!v) {
+        return false;
+    }
     v->removeItem("covr");
 
     char const *titleString = SafeGetStringUTFChars(env, title, nullptr);
@@ -189,20 +198,24 @@ Java_dev_ragnarok_fenrir_module_FileUtils_videoTagModifyNative(JNIEnv *env, jobj
     if (coverFileString) {
         FILE *cv = fopen(coverFileString, "rb");
         if (cv != nullptr) {
-            fseek(cv, 0, SEEK_END);
-            int size = (int) ftell(cv);
-            buf.resize(size, '\0');
-            fseek(cv, 0, SEEK_SET);
-            fread(buf.data(), 1, size, cv);
+            if (fseek(cv, 0, SEEK_END) == 0) {
+                long ftellSize = ftell(cv);
+                if (ftellSize > 0 && ftellSize <= 64L * 1024L * 1024L &&
+                    fseek(cv, 0, SEEK_SET) == 0) {
+                    auto size = static_cast<size_t>(ftellSize);
+                    buf.resize(static_cast<unsigned int>(size), '\0');
+                    if (fread(buf.data(), 1, size, cv) == size) {
+                        TagLib::MP4::CoverArt cover(
+                                TagLib::MP4::CoverArt::JPEG,
+                                buf
+                        );
+                        TagLib::MP4::CoverArtList covers;
+                        covers.append(cover);
+                        v->setItem("covr", TagLib::MP4::Item(covers));
+                    }
+                }
+            }
             fclose(cv);
-
-            TagLib::MP4::CoverArt cover(
-                    TagLib::MP4::CoverArt::JPEG,
-                    buf
-            );
-            TagLib::MP4::CoverArtList covers;
-            covers.append(cover);
-            v->setItem("covr", TagLib::MP4::Item(covers));
         }
         env->ReleaseStringUTFChars(coverFile, coverFileString);
     }

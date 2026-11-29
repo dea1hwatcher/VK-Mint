@@ -62,12 +62,16 @@ doRotateYBuffer(uint8_t *src_ptr, size_t src_size, int pixel_stride, int &width,
             std::swap(width, height);
             std::swap(left, top);
         }
-    }
-    if (flip) {
-        auto *tmpBuf = resultBuf;
-        resultBuf = new uint8_t[src_size];
-        libyuv::MirrorPlane(tmpBuf, rotated_stride, resultBuf, rotated_stride, width, height);
-        delete[] tmpBuf;
+        if (flip) {
+            auto *tmpBuf = resultBuf;
+            resultBuf = new uint8_t[src_size];
+            libyuv::MirrorPlane(tmpBuf, rotated_stride, resultBuf, rotated_stride, width, height);
+            delete[] tmpBuf;
+        }
+    } else if (flip) {
+        libyuv::MirrorPlane(src_ptr, rotated_stride, resultBuf, rotated_stride, width, height);
+    } else {
+        memcpy(resultBuf, src_ptr, src_size);
     }
     return resultBuf;
 }
@@ -85,6 +89,9 @@ jstring C2JString(JNIEnv *env, const std::string &str) {
 }
 
 std::string J2CString(JNIEnv *env, jstring str) {
+    if (!str) {
+        return {};
+    }
     // Buffer size must be in bytes.
     const jsize size = env->GetStringUTFLength(str);
     std::string res(size, 0);
@@ -139,7 +146,10 @@ static jobject NewFormat(JNIEnv *env, BarcodeFormat format) {
         for (int i = 0, size = env->GetArrayLength(values); i < size; ++i) {
             jobject obj = env->GetObjectArrayElement(values, i);
             cache[BarcodeFormat(env->CallIntMethod(obj, midGetValue))] = env->NewGlobalRef(obj);
+            env->DeleteLocalRef(obj);
         }
+        env->DeleteLocalRef(values);
+        env->DeleteLocalRef(cls);
     }
     if (cache.count(format) == 0)
         throw std::invalid_argument("Invalid BarcodeFormat");
@@ -151,7 +161,17 @@ static jobject NewEnum(JNIEnv *env, int value, const char *type) {
     jclass cls = env->FindClass(className.c_str());
     jmethodID midValues = env->GetStaticMethodID(cls, "values", ("()[L" + className + ";").c_str());
     auto values = static_cast<jobjectArray>(env->CallStaticObjectMethod(cls, midValues));
-    return env->GetObjectArrayElement(values, value);
+    env->DeleteLocalRef(cls);
+    const jsize length = values ? env->GetArrayLength(values) : 0;
+    if (value < 0 || value >= length) {
+        if (values) {
+            env->DeleteLocalRef(values);
+        }
+        throw std::out_of_range("Invalid enum index");
+    }
+    jobject elem = env->GetObjectArrayElement(values, value);
+    env->DeleteLocalRef(values);
+    return elem;
 }
 
 static jobject NewError(JNIEnv *env, const Error &error) {

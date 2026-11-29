@@ -166,14 +166,19 @@ Java_dev_ragnarok_fenrir_module_hls_TSDemuxer_unpack(JNIEnv *env, jobject, jstri
                                                      jstring output) {
     char const *inputString = SafeGetStringUTFChars(env, input, nullptr);
     char const *outputString = SafeGetStringUTFChars(env, output, nullptr);
+    if (!inputString || !outputString) {
+        if (inputString != nullptr) {
+            env->ReleaseStringUTFChars(input, inputString);
+        }
+        if (outputString != nullptr) {
+            env->ReleaseStringUTFChars(output, outputString);
+        }
+        return 0;
+    }
     std::string inputPath = inputString;
     std::string outputPath = outputString;
-    if (inputString != nullptr) {
-        env->ReleaseStringUTFChars(input, inputString);
-    }
-    if (outputString != nullptr) {
-        env->ReleaseStringUTFChars(output, outputString);
-    }
+    env->ReleaseStringUTFChars(input, inputString);
+    env->ReleaseStringUTFChars(output, outputString);
 
     FILE *fileIn = fopen(inputPath.c_str(), "rb");
     if (!fileIn) {

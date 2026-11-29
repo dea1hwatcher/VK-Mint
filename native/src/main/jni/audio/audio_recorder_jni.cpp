@@ -203,11 +203,9 @@ static inline void set_bits(uint8_t *bytes, int32_t bitOffset, int32_t value) {
     bytes[1] |= (uint8_t) (bits >> 8);
 }
 
-int16_t *sampleBuffer = nullptr;
-
 extern "C" JNIEXPORT jbyteArray JNICALL Java_dev_ragnarok_fenrir_module_encoder_AudioRecorderNative_nGetWaveform(JNIEnv *env,
                                                                                                                  jobject clazz, jstring path) {
-    const char *pathStr = env->GetStringUTFChars(path, nullptr);
+    const char *pathStr = SafeGetStringUTFChars(env, path, nullptr);
     if (pathStr == nullptr) {
         return nullptr;
     }
@@ -222,12 +220,10 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_dev_ragnarok_fenrir_module_encoder_
 
         auto *samples = new uint16_t[resultSamples];
 
-        size_t bufferSize = 1024 * 128;
-        if (sampleBuffer == nullptr) {
-            sampleBuffer = new int16_t[bufferSize / sizeof(int16_t)];
-        }
+        const size_t sampleCount = 1024 * 64;
+        std::vector<int16_t> sampleBuffer(sampleCount);
 
-        if (samples != nullptr && sampleBuffer != nullptr) {
+        if (samples != nullptr) {
             uint64_t sampleIndex = 0;
             uint16_t peakSample = 0;
 
@@ -235,7 +231,7 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_dev_ragnarok_fenrir_module_encoder_
             int decodeFailed = 0;
 
             while (true) {
-                int readSamples = op_read(opusFile, sampleBuffer, bufferSize / 2, nullptr);
+                int readSamples = op_read(opusFile, sampleBuffer.data(), static_cast<int>(sampleCount), nullptr);
                 if (readSamples < 0) {
                     LOGE("getWaveform: op_read failed: %d", readSamples);
                     decodeFailed = 1;

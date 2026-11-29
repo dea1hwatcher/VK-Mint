@@ -35,7 +35,14 @@ extern "C" JNIEXPORT jlong JNICALL
 Java_dev_ragnarok_fenrir_module_zstd_ZstdJni_createJniZstd(JNIEnv *env, jobject type) {
     auto zstdCompressorClass = env->FindClass("dev/ragnarok/fenrir/module/zstd/ZstdCompressor");
     auto zstdDecompressorClass = env->FindClass("dev/ragnarok/fenrir/module/zstd/ZstdDecompressor");
+    if (!zstdCompressorClass || !zstdDecompressorClass) {
+        if (zstdCompressorClass) env->DeleteLocalRef(zstdCompressorClass);
+        if (zstdDecompressorClass) env->DeleteLocalRef(zstdDecompressorClass);
+        return 0;
+    }
     auto jniZstd = new JniZstd(env, zstdCompressorClass, zstdDecompressorClass);
+    env->DeleteLocalRef(zstdCompressorClass);
+    env->DeleteLocalRef(zstdDecompressorClass);
     return reinterpret_cast<jlong>(jniZstd);
 }
 
@@ -66,6 +73,9 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdCompressor_compressStream2(JNIEnv *e
                                                                        jint inputStart, jint mode) {
     auto jniZstd = reinterpret_cast<JniZstd *>(jniZstdPointer);
     auto cctx = reinterpret_cast<ZSTD_CCtx *>(cctxPointer);
+    if (!jniZstd || !cctx || !inputByteArray || !outputByteArray || inputStart < 0 || inputEnd < inputStart || outputStart < 0 || outputEnd < outputStart) {
+        return static_cast<jlong>(-ZSTD_error_GENERIC);
+    }
 
     auto inputByteArrayElements = env->GetByteArrayElements(inputByteArray, nullptr);
     ZSTD_inBuffer zstdInput = {inputByteArrayElements, static_cast<size_t>(inputEnd),
@@ -80,7 +90,7 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdCompressor_compressStream2(JNIEnv *e
         result = ZSTD_compressStream2(cctx, &zstdOutput, &zstdInput,
                                       static_cast<ZSTD_EndDirective>(mode));
     } else {
-        result = -ZSTD_error_GENERIC;
+        result = static_cast<size_t>(-ZSTD_error_GENERIC);
     }
 
     env->SetIntField(type, jniZstd->zstdCompressorOutputBytesProcessed,
@@ -88,8 +98,12 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdCompressor_compressStream2(JNIEnv *e
     env->SetIntField(type, jniZstd->zstdCompressorInputBytesProcessed,
                      static_cast<jint>(zstdInput.pos) - inputStart);
 
-    env->ReleaseByteArrayElements(inputByteArray, inputByteArrayElements, JNI_ABORT);
-    env->ReleaseByteArrayElements(outputByteArray, outputByteArrayElements, 0);
+    if (inputByteArrayElements != nullptr) {
+        env->ReleaseByteArrayElements(inputByteArray, inputByteArrayElements, JNI_ABORT);
+    }
+    if (outputByteArrayElements != nullptr) {
+        env->ReleaseByteArrayElements(outputByteArray, outputByteArrayElements, 0);
+    }
 
     return (jlong) result;
 }
@@ -120,6 +134,9 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdDecompressor_decompressStream(JNIEnv
                                                                           jint inputStart) {
     auto jniZstd = reinterpret_cast<JniZstd *>(jniZstdPointer);
     auto dctx = reinterpret_cast<ZSTD_DCtx *>(dctxPointer);
+    if (!jniZstd || !dctx || !inputByteArray || !outputByteArray || inputStart < 0 || inputEnd < inputStart || outputStart < 0 || outputEnd < outputStart) {
+        return static_cast<jlong>(-ZSTD_error_GENERIC);
+    }
 
     auto inputByteArrayElements = env->GetByteArrayElements(inputByteArray, nullptr);
     ZSTD_inBuffer zstdInput = {inputByteArrayElements, static_cast<size_t>(inputEnd),
@@ -133,7 +150,7 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdDecompressor_decompressStream(JNIEnv
     if (inputByteArrayElements != nullptr && outputByteArrayElements != nullptr) {
         result = ZSTD_decompressStream(dctx, &zstdOutput, &zstdInput);
     } else {
-        result = -ZSTD_error_GENERIC;
+        result = static_cast<size_t>(-ZSTD_error_GENERIC);
     }
 
     env->SetIntField(type, jniZstd->zstdDecompressorOutputBytesProcessed,
@@ -141,8 +158,12 @@ Java_dev_ragnarok_fenrir_module_zstd_JniZstdDecompressor_decompressStream(JNIEnv
     env->SetIntField(type, jniZstd->zstdDecompressorInputBytesProcessed,
                      static_cast<jint>(zstdInput.pos) - inputStart);
 
-    env->ReleaseByteArrayElements(inputByteArray, inputByteArrayElements, JNI_ABORT);
-    env->ReleaseByteArrayElements(outputByteArray, outputByteArrayElements, 0);
+    if (inputByteArrayElements != nullptr) {
+        env->ReleaseByteArrayElements(inputByteArray, inputByteArrayElements, JNI_ABORT);
+    }
+    if (outputByteArrayElements != nullptr) {
+        env->ReleaseByteArrayElements(outputByteArray, outputByteArrayElements, 0);
+    }
 
     return (jlong) result;
 }

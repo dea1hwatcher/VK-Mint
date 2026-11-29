@@ -7,6 +7,7 @@
 #include <vector>
 #include <thread>
 #include <map>
+#include <mutex>
 #include <utime.h>
 #include <thorvg.h>
 #include <lz4.h>
@@ -38,7 +39,7 @@ public:
     bool isCanvasPushed = false;
 };
 
-static pthread_mutex_t *lockMutex = nullptr;
+static std::mutex lockMutex;
 static std::map<std::string, uint32_t> customColorsTable;
 
 extern std::string doDecompressResource(size_t length, char *bytes, bool &orig);
@@ -46,13 +47,8 @@ extern std::string doDecompressResource(size_t length, char *bytes, bool &orig);
 extern bool fenrirNativeThorVGInited;
 
 void getCustomColorSVG(const std::string &name, uint8_t &r, uint8_t &g, uint8_t &b) {
-    if (!lockMutex) {
-        lockMutex = new pthread_mutex_t();
-        pthread_mutex_init(lockMutex, nullptr);
-    }
-    pthread_mutex_lock(lockMutex);
+    std::scoped_lock<std::mutex> guard(lockMutex);
     uint32_t clr = customColorsTable[name];
-    pthread_mutex_unlock(lockMutex);
     r = (((uint8_t *) (&(clr)))[2]);
     g = (((uint8_t *) (&(clr)))[1]);
     b = (((uint8_t *) (&(clr)))[0]);
@@ -67,14 +63,11 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGSVGRender_registerColorsN
         return;
     }
     char const *nameString = SafeGetStringUTFChars(env, name, nullptr);
-    if (!lockMutex) {
-        lockMutex = new pthread_mutex_t();
-        pthread_mutex_init(lockMutex, nullptr);
-    }
     if (nameString != nullptr) {
-        pthread_mutex_lock(lockMutex);
-        customColorsTable["[|" + std::string(nameString) + "|]"] = value;
-        pthread_mutex_unlock(lockMutex);
+        {
+            std::scoped_lock<std::mutex> guard(lockMutex);
+            customColorsTable["[|" + std::string(nameString) + "|]"] = value;
+        }
         env->ReleaseStringUTFChars(name, nameString);
     }
 }
@@ -86,10 +79,10 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGSVGRender_createBitmapNat
                                                                                     jobject bitmap,
                                                                                     jint w,
                                                                                     jint h) {
-    if (!bitmap) {
+    if (!bitmap || !res) {
         return;
     }
-    auto u = reinterpret_cast<std::vector<char> *>(res);
+    auto u = reinterpret_cast<std::string *>(res);
     auto canvas = tvg::SwCanvas::gen();
     if (!canvas) {
         return;
@@ -109,8 +102,13 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGSVGRender_createBitmapNat
     }
     float scale;
     float shiftX = 0.0f, shiftY = 0.0f;
-    float w2, h2;
+    float w2 = 0.0f, h2 = 0.0f;
     picture->size(&w2, &h2);
+    if (w <= 0 || h <= 0 || w2 <= 0.0f || h2 <= 0.0f) {
+        delete canvas;
+        tvg::Paint::rel(picture);
+        return;
+    }
 
     if (h >= w) {
         if (w2 >= h2) {
@@ -190,13 +188,23 @@ std::string doDecompressResource(size_t length, char *bytes, bool &orig) {
         }
     }
 #endif
-    if (length >= MY_LZ4_HEADER_LENGTH &&
+    if (length > sizeof(MY_LZ4HDR_PUSH) &&
         memcmp(bytes, MY_LZ4_HEADER, MY_LZ4_HEADER_LENGTH) == 0) {
         MY_LZ4HDR_PUSH hdr = {};
         memcpy(&hdr, bytes, sizeof(MY_LZ4HDR_PUSH));
+        if (hdr.size == 0 || hdr.size > 64U * 1024U * 1024U) {
+            return "";
+        }
         data.resize(hdr.size);
-        LZ4_decompress_safe(((const char *) bytes + sizeof(MY_LZ4HDR_PUSH)), (char *) data.data(),
-                            (int) length - (int) sizeof(MY_LZ4HDR_PUSH), (int) hdr.size);
+        int decompressed = LZ4_decompress_safe(
+                (const char *) bytes + sizeof(MY_LZ4HDR_PUSH),
+                (char *) data.data(),
+                static_cast<int>(length - sizeof(MY_LZ4HDR_PUSH)),
+                static_cast<int>(hdr.size));
+        if (decompressed < 0 || static_cast<uint32_t>(decompressed) > hdr.size) {
+            return "";
+        }
+        data.resize(static_cast<size_t>(decompressed));
     } else {
         orig = true;
     }
@@ -230,10 +238,12 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottieNativeBindings_nLoa
     }
 
     char const *srcString = SafeGetStringUTFChars(env, srcPath, nullptr);
-    std::string path = srcString;
-    if (srcString != nullptr) {
-        env->ReleaseStringUTFChars(srcPath, srcString);
+    if (!srcString) {
+        delete info;
+        return 0;
     }
+    std::string path = srcString;
+    env->ReleaseStringUTFChars(srcPath, srcString);
     std::ifstream f;
     f.open(path);
     if (!f.is_open()) {
@@ -256,7 +266,9 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottieNativeBindings_nLoa
     std::string jsonString = doDecompressResource(length, arr, orig);
     if (orig) {
         info->animation = tvg::Animation::gen();
-        info->animation->picture()->load(arr, length, "lottie", nullptr, true, &colors);
+        if (info->animation) {
+            info->animation->picture()->load(arr, length, "lottie", nullptr, true, &colors);
+        }
     }
     delete[] arr;
     if (!orig) {
@@ -265,15 +277,21 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottieNativeBindings_nLoa
             return 0;
         }
         info->animation = tvg::Animation::gen();
-        info->animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
-                                         true, &colors);
+        if (info->animation) {
+            info->animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
+                                             true, &colors);
+        }
     }
     info->canvas = tvg::SwCanvas::gen();
+    if (!info->animation || !info->canvas) {
+        delete info;
+        return 0;
+    }
     float tmpWidth = 0;
     float tmpHeight = 0;
     info->animation->picture()->size(&tmpWidth, &tmpHeight);
 
-    if (!info->animation || !info->canvas || tmpWidth < 1 || tmpHeight < 1) {
+    if (tmpWidth < 1 || tmpHeight < 1) {
         delete info;
         return 0;
     }
@@ -314,25 +332,40 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottieNativeBindings_nLoa
         }
     }
 
+    if (!json) {
+        return 0;
+    }
     auto *info = new LottieAnimation();
-    auto u = reinterpret_cast<std::vector<char> *>(json);
+    auto u = reinterpret_cast<std::string *>(json);
     bool orig;
     std::string jsonString = doDecompressResource(u->size(), u->data(), orig);
     if (orig) {
         info->animation = tvg::Animation::gen();
-        info->animation->picture()->load(u->data(), u->size(), "lottie", nullptr, true, &colors);
+        if (info->animation) {
+            info->animation->picture()->load(u->data(), u->size(), "lottie", nullptr, true, &colors);
+        }
     } else {
+        if (jsonString.empty()) {
+            delete info;
+            return 0;
+        }
         info->animation = tvg::Animation::gen();
-        info->animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
-                                         true,
-                                         &colors);
+        if (info->animation) {
+            info->animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
+                                             true,
+                                             &colors);
+        }
     }
     info->canvas = tvg::SwCanvas::gen();
+    if (!info->animation || !info->canvas) {
+        delete info;
+        return 0;
+    }
     float tmpWidth = 0;
     float tmpHeight = 0;
     info->animation->picture()->size(&tmpWidth, &tmpHeight);
 
-    if (!info->animation || !info->canvas || tmpWidth < 1 || tmpHeight < 1) {
+    if (tmpWidth < 1 || tmpHeight < 1) {
         delete info;
         return 0;
     }
@@ -442,23 +475,33 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
                                                                              jint fps,
                                                                              jstring gifName,
                                                                              jobject listener) {
+    if (w <= 0 || h <= 0) {
+        return false;
+    }
     auto info = LottieAnimation();
     char const *srcString = SafeGetStringUTFChars(env, srcPath, nullptr);
-    std::string path = srcString;
-    if (srcString != nullptr) {
-        env->ReleaseStringUTFChars(srcPath, srcString);
+    if (!srcString) {
+        return false;
     }
+    std::string path = srcString;
+    env->ReleaseStringUTFChars(srcPath, srcString);
+    char const *gifNameString = SafeGetStringUTFChars(env, gifName, nullptr);
+    if (!gifNameString) {
+        return false;
+    }
+    std::string gifNameStr = gifNameString;
+    env->ReleaseStringUTFChars(gifName, gifNameString);
     std::ifstream f;
     f.open(path);
     if (!f.is_open()) {
-        return 0;
+        return false;
     }
     f.seekg(0, std::ios::end);
     auto length = f.tellg();
     f.seekg(0, std::ios::beg);
     if (length <= 0) {
         f.close();
-        return 0;
+        return false;
     }
     auto *arr = new char[(size_t) length + 1];
     f.read(arr, length);
@@ -468,16 +511,20 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
     std::string jsonString = doDecompressResource(length, arr, orig);
     if (orig) {
         info.animation = tvg::Animation::gen();
-        info.animation->picture()->load(arr, length, "lottie", nullptr, true);
+        if (info.animation) {
+            info.animation->picture()->load(arr, length, "lottie", nullptr, true);
+        }
     }
     delete[] arr;
     if (!orig) {
         if (jsonString.empty()) {
-            return 0;
+            return false;
         }
         info.animation = tvg::Animation::gen();
-        info.animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
-                                        true);
+        if (info.animation) {
+            info.animation->picture()->load(jsonString.data(), jsonString.size(), "lottie", nullptr,
+                                            true);
+        }
     }
     if (!info.animation) {
         return false;
@@ -487,8 +534,8 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
     if (!info.canvas) {
         return false;
     }
-    auto *pixels = new uint32_t[w * h];
-    info.canvas->target(pixels, w, w, h,
+    std::vector<uint32_t> pixels(static_cast<size_t>(w) * static_cast<size_t>(h));
+    info.canvas->target(pixels.data(), w, w, h,
                         tvg::ColorSpace::ABGR8888S);
 
     if (!transparent) {
@@ -504,16 +551,13 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
 
     info.canvas->add(info.animation->picture());
 
-    char const *gifNameString = SafeGetStringUTFChars(env, gifName, nullptr);
-    std::string gifNameStr = gifNameString;
-    if (gifNameString != nullptr) {
-        env->ReleaseStringUTFChars(gifName, gifNameString);
-    }
-
     float scale;
     float shiftX = 0.0f, shiftY = 0.0f;
     float w2, h2;
     info.animation->picture()->size(&w2, &h2);
+    if (w2 <= 0.0f || h2 <= 0.0f) {
+        return false;
+    }
 
     if (h >= w) {
         if (w2 >= h2) {
@@ -536,10 +580,17 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
     info.animation->picture()->scale(scale);
     info.animation->picture()->translate(shiftX, shiftY);
 
+    auto duration = info.animation->duration();
+    if (duration <= 0.0f) {
+        return false;
+    }
     if (fps > 60) {
         fps = 60;
     } else if (fps <= 0) {
-        fps = (jint) (info.animation->totalFrame() / info.animation->duration());
+        fps = (jint) (info.animation->totalFrame() / duration);
+        if (fps <= 0) {
+            fps = 1;
+        }
     }
 
     auto delay = (1.0f / (float) fps);
@@ -547,34 +598,40 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
     if (!gifBegin(&writer, gifNameStr.c_str(), w, h, uint32_t(delay * 100.f))) {
         return false;
     }
-    auto duration = info.animation->duration();
     if (listener != nullptr) {
-        jweak store_Wlistener = env->NewWeakGlobalRef(listener);
-        jclass clazz = env->GetObjectClass(store_Wlistener);
+        jclass clazz = env->GetObjectClass(listener);
+        if (clazz != nullptr) {
+            jmethodID mth_update = env->GetMethodID(clazz, "onProgress", "(II)V");
+            jmethodID mth_start = env->GetMethodID(clazz, "onStarted", "()V");
+            jmethodID mth_end = env->GetMethodID(clazz, "onFinished", "()V");
+            env->DeleteLocalRef(clazz);
 
-        jmethodID mth_update = env->GetMethodID(clazz, "onProgress", "(II)V");
-        jmethodID mth_start = env->GetMethodID(clazz, "onStarted", "()V");
-        jmethodID mth_end = env->GetMethodID(clazz, "onFinished", "()V");
-
-        env->CallVoidMethod(store_Wlistener, mth_start);
-
-        for (auto p = 0.0f; p < duration; p += delay) {
-            auto frameNo = info.animation->totalFrame() * (p / duration);
-            info.animation->frame(frameNo);
-            info.canvas->update();
-            if (info.canvas->draw(true) == tvg::Result::Success) {
-                info.canvas->sync();
-            }
-            if (!gifWriteFrame(&writer, reinterpret_cast<uint8_t *>(pixels), w, h,
-                               uint32_t(delay * 100.0f), transparent)) {
-                break;
+            if (mth_start) {
+                env->CallVoidMethod(listener, mth_start);
             }
 
-            env->CallVoidMethod(store_Wlistener, mth_update, (jint) frameNo,
-                                (jint) info.animation->totalFrame());
+            for (auto p = 0.0f; p < duration; p += delay) {
+                auto frameNo = info.animation->totalFrame() * (p / duration);
+                info.animation->frame(frameNo);
+                info.canvas->update();
+                if (info.canvas->draw(true) == tvg::Result::Success) {
+                    info.canvas->sync();
+                }
+                if (!gifWriteFrame(&writer, reinterpret_cast<uint8_t *>(pixels.data()), w, h,
+                                   uint32_t(delay * 100.0f), transparent)) {
+                    break;
+                }
+
+                if (mth_update && !env->ExceptionCheck()) {
+                    env->CallVoidMethod(listener, mth_update, (jint) frameNo,
+                                        (jint) info.animation->totalFrame());
+                }
+            }
+
+            if (mth_end && !env->ExceptionCheck()) {
+                env->CallVoidMethod(listener, mth_end);
+            }
         }
-
-        env->CallVoidMethod(store_Wlistener, mth_end);
     } else {
         for (auto p = 0.0f; p < duration; p += delay) {
             auto frameNo = info.animation->totalFrame() * (p / duration);
@@ -584,7 +641,7 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
                 info.canvas->sync();
             }
 
-            if (!gifWriteFrame(&writer, reinterpret_cast<uint8_t *>(pixels), w, h,
+            if (!gifWriteFrame(&writer, reinterpret_cast<uint8_t *>(pixels.data()), w, h,
                                uint32_t(delay * 100.0f), transparent)) {
                 break;
             }
@@ -593,6 +650,5 @@ Java_dev_ragnarok_fenrir_module_animation_thorvg_ThorVGLottie2Gif_lottie2gif(JNI
     if (!gifEnd(&writer)) {
         return false;
     }
-    delete[] pixels;
     return true;
 }

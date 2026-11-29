@@ -232,6 +232,9 @@ const AVCodec *getCodecByName(JNIEnv *env, jstring codecName) {
         return nullptr;
     }
     const char *codecNameChars = env->GetStringUTFChars(codecName, nullptr);
+    if (!codecNameChars) {
+        return nullptr;
+    }
     const AVCodec *codec = avcodec_find_decoder_by_name(codecNameChars);
     env->ReleaseStringUTFChars(codecName, codecNameChars);
     return codec;
@@ -331,6 +334,7 @@ int decodePacket(AVCodecContext *context, AVPacket *packet,
             result = swr_init(resampleContext);
             if (result < 0) {
                 logError("swr_init", result);
+                swr_free(&resampleContext);
                 av_frame_free(&frame);
                 return transformError(result);
             }
@@ -378,10 +382,9 @@ int transformError(int errorNumber) {
 }
 
 void logError(const char *functionName, int errorNumber) {
-    char *buffer = (char *) malloc(ERROR_STRING_BUFFER_LENGTH * sizeof(char));
-    av_strerror(errorNumber, buffer, ERROR_STRING_BUFFER_LENGTH);
+    char buffer[ERROR_STRING_BUFFER_LENGTH];
+    av_strerror(errorNumber, buffer, sizeof(buffer));
     LOGE("FFMPEG: Error in %s: %s", functionName, buffer);
-    free(buffer);
 }
 
 void releaseContext(AVCodecContext *context) {

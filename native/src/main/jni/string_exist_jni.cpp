@@ -175,9 +175,9 @@ Java_dev_ragnarok_fenrir_module_StringExist_lockMutex(JNIEnv *, jobject, jlong p
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_dev_ragnarok_fenrir_module_BufferWriteNative_allocateBuffer(JNIEnv *, jobject, jint size) {
-    auto buf = new std::vector<char>;
+    auto *buf = new std::string();
     if (size > 0) {
-        buf->reserve(size);
+        buf->reserve(static_cast<size_t>(size));
     }
     return reinterpret_cast<jlong>(buf);
 }
@@ -185,25 +185,25 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_allocateBuffer(JNIEnv *, jobje
 extern "C" JNIEXPORT void JNICALL
 Java_dev_ragnarok_fenrir_module_BufferWriteNative_putByteArray(JNIEnv *env, jobject, jlong pointer,
                                                                jbyteArray array, jint size) {
-    if (!pointer || size <= 0) {
+    if (!pointer || !array || size <= 0) {
         return;
     }
-    jboolean isCopy;
     jint length = env->GetArrayLength(array);
-    jbyte *buf = env->GetByteArrayElements(array, &isCopy);
-    if (!buf) {
-        return;
-    }
     if (length < size) {
         LOGE("%s %d %d", "Size error", length, size);
         return;
     }
-
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
-    if (bufPointer->capacity() < bufPointer->size() + size) {
-        bufPointer->reserve(bufPointer->size() + size + 8196);
+    jboolean isCopy = JNI_FALSE;
+    jbyte *buf = env->GetByteArrayElements(array, &isCopy);
+    if (!buf) {
+        return;
     }
-    bufPointer->insert(bufPointer->end(), buf, buf + size);
+
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
+    if (bufPointer->capacity() < bufPointer->size() + static_cast<size_t>(size)) {
+        bufPointer->reserve(bufPointer->size() + static_cast<size_t>(size) + 8196);
+    }
+    bufPointer->append(reinterpret_cast<const char *>(buf), static_cast<size_t>(size));
     env->ReleaseByteArrayElements(array, buf, JNI_ABORT);
 }
 
@@ -213,24 +213,34 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_compressLZ4Buffer(JNIEnv *env,
     if (!pointer) {
         return nullptr;
     }
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
-    if (bufPointer->empty()) {
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
+    if (bufPointer->empty() || bufPointer->size() > 64U * 1024U * 1024U) {
         return nullptr;
     }
-    std::vector<char> out;
-    auto cnt = LZ4_compressBound((int) bufPointer->size());
+    int srcSize = static_cast<int>(bufPointer->size());
+    int cnt = LZ4_compressBound(srcSize);
+    if (cnt <= 0) {
+        return nullptr;
+    }
     MY_LZ4HDR_PUSH hdr = {};
     memcpy(hdr.hdr, MY_LZ4_HEADER, MY_LZ4_HEADER_LENGTH);
-    hdr.size = (int) bufPointer->size();
+    hdr.size = static_cast<uint32_t>(bufPointer->size());
 
-    out.resize(cnt + sizeof(MY_LZ4HDR_PUSH));
-    auto size = (uint32_t) LZ4_compress_default(bufPointer->data(),
-                                                ((char *) out.data() + sizeof(MY_LZ4HDR_PUSH)),
-                                                (int) bufPointer->size(), cnt);
-    memcpy((char *) out.data(), &hdr, sizeof(MY_LZ4HDR_PUSH));
-    auto d = env->NewByteArray((int) size + (int) sizeof(MY_LZ4HDR_PUSH));
-    env->SetByteArrayRegion(d, 0, (int) size + (int) sizeof(MY_LZ4HDR_PUSH),
-                            reinterpret_cast<const jbyte *>(out.data()));
+    std::vector<char> out;
+    out.resize(static_cast<size_t>(cnt) + sizeof(MY_LZ4HDR_PUSH));
+    int compressed = LZ4_compress_default(bufPointer->data(),
+                                          out.data() + sizeof(MY_LZ4HDR_PUSH),
+                                          srcSize, cnt);
+    if (compressed <= 0) {
+        return nullptr;
+    }
+    memcpy(out.data(), &hdr, sizeof(MY_LZ4HDR_PUSH));
+    auto totalSize = static_cast<jsize>(compressed) + static_cast<jsize>(sizeof(MY_LZ4HDR_PUSH));
+    auto d = env->NewByteArray(totalSize);
+    if (!d) {
+        return nullptr;
+    }
+    env->SetByteArrayRegion(d, 0, totalSize, reinterpret_cast<const jbyte *>(out.data()));
     return d;
 }
 
@@ -240,21 +250,30 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_deCompressLZ4Buffer(JNIEnv *en
     if (!pointer) {
         return nullptr;
     }
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
-    if (bufPointer->size() < 4 &&
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
+    if (bufPointer->size() <= sizeof(MY_LZ4HDR_PUSH) ||
         memcmp(bufPointer->data(), MY_LZ4_HEADER, MY_LZ4_HEADER_LENGTH) != 0) {
         return nullptr;
     }
     MY_LZ4HDR_PUSH hdr = {};
     memcpy(&hdr, bufPointer->data(), sizeof(MY_LZ4HDR_PUSH));
-    std::vector<char> out;
-    out.resize(hdr.size);
-    LZ4_decompress_safe(((const char *) bufPointer->data() + sizeof(MY_LZ4HDR_PUSH)),
-                        (char *) out.data(),
-                        (int) bufPointer->size() - (int) sizeof(MY_LZ4HDR_PUSH), (int) hdr.size);
+    if (hdr.size == 0 || hdr.size > 64U * 1024U * 1024U) {
+        return nullptr;
+    }
+    std::vector<char> out(hdr.size);
+    int decompressed = LZ4_decompress_safe(bufPointer->data() + sizeof(MY_LZ4HDR_PUSH),
+                                           out.data(),
+                                           static_cast<int>(bufPointer->size() - sizeof(MY_LZ4HDR_PUSH)),
+                                           static_cast<int>(hdr.size));
+    if (decompressed < 0 || static_cast<uint32_t>(decompressed) > hdr.size) {
+        return nullptr;
+    }
 
-    auto d = env->NewByteArray((int) hdr.size);
-    env->SetByteArrayRegion(d, 0, (int) hdr.size,
+    auto d = env->NewByteArray(static_cast<jsize>(decompressed));
+    if (!d) {
+        return nullptr;
+    }
+    env->SetByteArrayRegion(d, 0, static_cast<jsize>(decompressed),
                             reinterpret_cast<const jbyte *>(out.data()));
     return d;
 }
@@ -266,11 +285,11 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_putChar(JNIEnv *, jobject, jlo
         return;
     }
 
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
     if (bufPointer->capacity() < bufPointer->size() + 1) {
         bufPointer->reserve(bufPointer->size() + 1 + 8196);
     }
-    bufPointer->push_back(value);
+    bufPointer->push_back(static_cast<char>(value));
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -278,12 +297,9 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_endString(JNIEnv *, jobject, j
     if (!pointer) {
         return;
     }
-
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
-    if (bufPointer->capacity() < bufPointer->size() + 1) {
-        bufPointer->reserve(bufPointer->size() + 1 + 8196);
-    }
-    (*bufPointer)[bufPointer->size()] = '\0';
+    // std::string guarantees a trailing '\0' at data()[size()] without altering size().
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
+    bufPointer->c_str();
 }
 
 extern "C" JNIEXPORT jint JNICALL
@@ -292,8 +308,8 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_bufferSize(JNIEnv *, jobject, 
         return 0;
     }
 
-    auto *bufPointer = reinterpret_cast<std::vector<char> *>(pointer);
-    return (int) bufPointer->size();
+    auto *bufPointer = reinterpret_cast<std::string *>(pointer);
+    return static_cast<jint>(bufPointer->size());
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -302,7 +318,7 @@ Java_dev_ragnarok_fenrir_module_BufferWriteNative_releaseBuffer(JNIEnv *, jobjec
         return;
     }
 
-    delete reinterpret_cast<std::vector<char> *>(pointer);
+    delete reinterpret_cast<std::string *>(pointer);
 }
 
 extern "C" JNIEXPORT jstring JNICALL
@@ -319,16 +335,20 @@ Java_dev_ragnarok_fenrir_module_StringHash_getSha1(JNIEnv *env, jobject, jstring
 extern "C" JNIEXPORT jstring JNICALL
 Java_dev_ragnarok_fenrir_module_StringHash_getSha1ByteArray(JNIEnv *env, jobject,
                                                             jbyteArray value) {
-    jboolean isCopy;
+    if (!value) {
+        return env->NewStringUTF("error");
+    }
+    jboolean isCopy = JNI_FALSE;
     jint length = env->GetArrayLength(value);
+    if (length < 0) {
+        return env->NewStringUTF("error");
+    }
     jbyte *buf = env->GetByteArrayElements(value, &isCopy);
 
     if (!buf) {
         return env->NewStringUTF("error");
     }
-    std::string v;
-    v.resize(length);
-    memcpy((char *) v.data(), buf, length);
+    std::string v(reinterpret_cast<const char *>(buf), static_cast<size_t>(length));
     env->ReleaseByteArrayElements(value, buf, JNI_ABORT);
     return env->NewStringUTF(SHA1::from_string(v).c_str());
 }
