@@ -23,10 +23,10 @@ import com.vkmint.android.fragment.base.AttachmentsViewBinder
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter.OnMessageActionListener
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
-import com.vkmint.android.materialpopupmenu.popupMenu
+import com.vkmint.common.materialpopupmenu.popupMenu
 import com.vkmint.android.model.FwdMessages
 import com.vkmint.android.model.Keyboard
 import com.vkmint.android.model.LastReadId
@@ -34,8 +34,8 @@ import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
 import com.vkmint.android.model.VoiceMessage
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.PlaceFactory
@@ -162,7 +162,7 @@ class NotReadMessagesFragment :
                             }
                         }
                         item(R.string.copy_data) {
-                            icon = R.drawable.content_copy
+                            icon = com.vkmint.common.R.drawable.content_copy
                             iconColor = CurrentTheme.getColorSecondary(requireActivity())
                             onSelect {
                                 presenter?.fireActionModeCopyClick()
@@ -186,7 +186,7 @@ class NotReadMessagesFragment :
                             }
                         }
                         item(R.string.delete) {
-                            icon = R.drawable.ic_outline_delete
+                            icon = com.vkmint.common.R.drawable.ic_outline_delete
                             iconColor = CurrentTheme.getColorSecondary(requireActivity())
                             onSelect {
                                 presenter?.fireActionModeDeleteClick()

@@ -44,8 +44,8 @@ import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.media.music.MusicPlaybackController.currentAudio
 import com.vkmint.android.media.music.MusicPlaybackService
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
 import com.vkmint.android.model.Article
@@ -72,8 +72,8 @@ import com.vkmint.android.model.catalog_v2_audio.CatalogV2Layout.CATALOG_V2_HOLD
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2RecommendationPlaylist
 import com.vkmint.android.model.menu.options.AudioOption
 import dev.ragnarok.fenrir.module.StringHash
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.ImageHelper
 import com.vkmint.android.picasso.transforms.PolyTransformation
@@ -81,24 +81,24 @@ import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.Mp3InfoHelper
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
-import com.vkmint.android.util.coroutines.CancelableJob
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.hls.M3U8
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast
 import com.vkmint.android.view.AudioContainer
 import com.vkmint.android.view.VP2NestedRecyclerView
-import com.vkmint.android.view.WeakViewAnimatorAdapter
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.lang.ref.WeakReference
 
 class CatalogV2SectionAdapter(
@@ -720,7 +720,7 @@ class CatalogV2SectionAdapter(
     private fun onAudioLyricsReceived(context: Context, lyricText: String, audio: Audio) {
         val title = audio.artistAndTitle
         MaterialAlertDialogBuilder(context)
-            .setIcon(R.drawable.dir_song)
+            .setIcon(com.vkmint.common.R.drawable.dir_song)
             .setMessage(lyricText)
             .setTitle(title)
             .setPositiveButton(R.string.button_ok, null)
@@ -764,7 +764,7 @@ class CatalogV2SectionAdapter(
 
     @get:DrawableRes
     internal val audioCoverSimple: Int
-        get() = if (isAudioRoundIcon) R.drawable.audio_button else R.drawable.audio_button_material
+        get() = if (isAudioRoundIcon) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     internal val transformCover: Transformation by lazy {
         if (isAudioRoundIcon) RoundTransformation() else PolyTransformation()
@@ -791,10 +791,10 @@ class CatalogV2SectionAdapter(
 
     internal fun updateDownloadState(holder: AudioHolder, audio: Audio) {
         if (audio.downloadIndicator == 2) {
-            holder.saved.setImageResource(R.drawable.remote_cloud)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.remote_cloud)
             Utils.setColorFilter(holder.saved, CurrentTheme.getColorSecondary(holder.saved.context))
         } else {
-            holder.saved.setImageResource(R.drawable.save)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.save)
             Utils.setColorFilter(holder.saved, CurrentTheme.getColorPrimary(holder.saved.context))
         }
         holder.saved.visibility =
@@ -837,7 +837,7 @@ class CatalogV2SectionAdapter(
             OptionRequest(
                 AudioOption.play_item_audio,
                 holder.play.context.getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -846,7 +846,7 @@ class CatalogV2SectionAdapter(
                 OptionRequest(
                     AudioOption.play_item_after_current_audio,
                     holder.play.context.getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -873,7 +873,7 @@ class CatalogV2SectionAdapter(
                 OptionRequest(
                     AudioOption.add_item_audio,
                     holder.play.context.getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )
@@ -881,7 +881,7 @@ class CatalogV2SectionAdapter(
                 OptionRequest(
                     AudioOption.edit_track,
                     holder.play.context.getString(R.string.edit),
-                    R.drawable.about_writed,
+                    com.vkmint.common.R.drawable.about_writed,
                     true
                 )
             )
@@ -898,7 +898,7 @@ class CatalogV2SectionAdapter(
             OptionRequest(
                 AudioOption.save_item_audio,
                 holder.play.context.getString(R.string.save),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -938,7 +938,7 @@ class CatalogV2SectionAdapter(
             OptionRequest(
                 AudioOption.bitrate_item_audio,
                 holder.play.context.getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -946,7 +946,7 @@ class CatalogV2SectionAdapter(
             OptionRequest(
                 AudioOption.search_by_artist,
                 holder.play.context.getString(R.string.search_by_artist),
-                R.drawable.magnify,
+                com.vkmint.common.R.drawable.magnify,
                 true
             )
         )
@@ -954,13 +954,13 @@ class CatalogV2SectionAdapter(
             OptionRequest(
                 AudioOption.copy_url,
                 holder.play.context.getString(R.string.copy_url),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 false
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image_little
         )
         menus.columns(2)
@@ -1238,7 +1238,7 @@ class CatalogV2SectionAdapter(
             if (!audio.isLocal && !audio.isLocalServer && Constants.DEFAULT_ACCOUNT_TYPE == AccountType.VK_ANDROID && !audio.isHLS) {
                 quality.visibility = View.VISIBLE
                 if (audio.isHq) {
-                    quality.setImageResource(R.drawable.high_quality)
+                    quality.setImageResource(com.vkmint.common.R.drawable.high_quality)
                 } else {
                     quality.setImageResource(R.drawable.low_quality)
                 }

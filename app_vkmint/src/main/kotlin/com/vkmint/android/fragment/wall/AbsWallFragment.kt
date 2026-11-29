@@ -46,15 +46,15 @@ import com.vkmint.android.fragment.videos.IVideosListView
 import com.vkmint.android.fragment.wall.WallAdapter.NonPublishedPostActionListener
 import com.vkmint.android.fragment.wall.groupwall.GroupWallFragment
 import com.vkmint.android.fragment.wall.userwall.UserWallFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.link.LinkHelper
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.LoadMoreState
@@ -72,7 +72,7 @@ import com.vkmint.android.model.selection.LocalVideosSelectableSource
 import com.vkmint.android.model.selection.Sources
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.fenrir.module.animation.thorvg.ThorVGSVGRender
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceFactory.getAudiosPlace
 import com.vkmint.android.place.PlaceFactory.getNarrativesPlace
@@ -97,11 +97,11 @@ import com.vkmint.android.util.Utils.dp
 import com.vkmint.android.util.Utils.is600dp
 import com.vkmint.android.util.Utils.isLandscape
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.LoadMoreFooterHelper
 import com.vkmint.android.view.LoadMoreFooterHelper.Companion.createFrom
 import com.vkmint.android.view.UpEditFab
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import me.minetsh.imaging.IMGEditActivity
 import java.io.File
 
@@ -451,7 +451,7 @@ abstract class AbsWallFragment<V : IWallView, P : AbsWallPresenter<V>> :
                 true
             )
         )
-        menus.add(OptionRequest(1, getString(R.string.posts_with_query), R.drawable.magnify, false))
+        menus.add(OptionRequest(1, getString(R.string.posts_with_query), com.vkmint.common.R.drawable.magnify, false))
         menus.show(
             childFragmentManager,
             "attachments_select"

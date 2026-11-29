@@ -27,7 +27,7 @@ import com.vkmint.android.activity.AudioSelectActivity.Companion.createIntent
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.activity.SendAttachmentsActivity.Companion.startForSendAttachments
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
@@ -40,8 +40,8 @@ import com.vkmint.android.util.HelperSimple
 import com.vkmint.android.util.HelperSimple.needHelp
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
 import com.vkmint.android.view.navigation.AbsNavigationView
 import kotlin.math.max
 
@@ -135,7 +135,7 @@ class AudioPlaylistsFragment : BaseMvpFragment<AudioPlaylistsPresenter, IAudioPl
         })
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

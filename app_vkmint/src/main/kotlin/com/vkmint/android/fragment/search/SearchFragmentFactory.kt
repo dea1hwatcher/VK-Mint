@@ -29,7 +29,7 @@ import com.vkmint.android.fragment.search.peoplesearch.PeopleSearchFragment.Comp
 import com.vkmint.android.fragment.search.photosearch.PhotoSearchFragment.Companion.newInstance
 import com.vkmint.android.fragment.search.videosearch.VideoSearchFragment
 import com.vkmint.android.fragment.search.wallsearch.WallSearchFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 
 object SearchFragmentFactory {
     fun buildArgs(

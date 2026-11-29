@@ -8,7 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.Icon
 import com.vkmint.android.model.menu.Item
 import com.vkmint.android.picasso.PicassoInstance.Companion.with

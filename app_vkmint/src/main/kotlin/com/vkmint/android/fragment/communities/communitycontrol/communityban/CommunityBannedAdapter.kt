@@ -13,7 +13,7 @@ import com.vkmint.android.R
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.Banned
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.FormatUtil
 import com.vkmint.android.util.ViewUtils.displayAvatar

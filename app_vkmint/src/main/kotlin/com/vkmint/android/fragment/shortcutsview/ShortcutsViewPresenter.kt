@@ -8,7 +8,7 @@ import com.vkmint.android.domain.FetchMode
 import com.vkmint.android.domain.Repository
 import com.vkmint.android.fragment.base.RxSupportPresenter
 import com.vkmint.android.model.ShortcutStored
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.ShortcutUtils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO

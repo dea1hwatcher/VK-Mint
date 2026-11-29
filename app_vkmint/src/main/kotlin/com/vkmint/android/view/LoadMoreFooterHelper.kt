@@ -8,84 +8,114 @@ import com.vkmint.android.R
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
-class LoadMoreFooterHelper {
-    private var callback: Callback? = null
-    private var holder: Holder? = null
-    private var state = LoadMoreState.INVISIBLE
-    private var animation_id = 0
+abstract class AbsLoadMoreFooterHelper {
+    var state = LoadMoreState.INVISIBLE
+
+    protected abstract val rootContainer: View?
+    protected abstract val progressView: LoadingIndicator?
+    protected abstract val loadMoreActionView: View?
+    protected abstract val endOfListView: View?
+
+    protected open fun onShowEndOfList() {}
+    protected open fun onHideEndOfList() {}
+
     fun switchToState(@LoadMoreState state: Int, force: Boolean = false) {
         if (!force && this.state == state) {
             return
         }
         this.state = state
-        holder?.container?.visibility =
+        rootContainer?.visibility =
             if (state == LoadMoreState.INVISIBLE) View.GONE else View.VISIBLE
         when (state) {
             LoadMoreState.LOADING -> {
-                holder?.tvEndOfList?.setImageDrawable(null)
-                holder?.tvEndOfList?.visibility = View.INVISIBLE
-                holder?.currentLoadMore?.visibility = View.INVISIBLE
-                holder?.progress?.visibility = View.VISIBLE
+                onHideEndOfList()
+                endOfListView?.visibility = View.INVISIBLE
+                loadMoreActionView?.visibility = View.INVISIBLE
+                progressView?.visibility = View.VISIBLE
             }
 
             LoadMoreState.END_OF_LIST -> {
-                holder?.tvEndOfList?.visibility = View.VISIBLE
-                holder?.tvEndOfList?.setRepeat(false)
-                when (animation_id) {
-                    0 -> {
-                        holder?.tvEndOfList?.setRepeat(false)
-                        holder?.tvEndOfList?.fromRes(
-                            com.vkmint.common.R.raw.end_list_succes,
-                            intArrayOf(
-                                0xffffff, CurrentTheme.getColorControlNormal(
-                                    holder?.currentLoadMore?.context
-                                )
-                            )
-                        )
-                    }
-
-                    1 -> {
-                        holder?.tvEndOfList?.setRepeat(false)
-                        holder?.tvEndOfList?.fromRes(
-                            com.vkmint.common.R.raw.end_list_balls,
-                            intArrayOf(
-                                0xffffff, CurrentTheme.getColorControlNormal(
-                                    holder?.currentLoadMore?.context
-                                )
-                            )
-                        )
-                    }
-
-                    else -> {
-                        holder?.tvEndOfList?.setRepeat(true)
-                        holder?.tvEndOfList?.fromRes(
-                            com.vkmint.common.R.raw.end_list_wave,
-                            intArrayOf(
-                                0x777777, CurrentTheme.getColorPrimary(
-                                    holder?.currentLoadMore?.context
-                                ), 0x333333, CurrentTheme.getColorSecondary(
-                                    holder?.currentLoadMore?.context
-                                )
-                            )
-                        )
-                    }
-                }
-                holder?.tvEndOfList?.startAnimation()
-                holder?.currentLoadMore?.visibility = View.INVISIBLE
-                holder?.progress?.visibility = View.INVISIBLE
+                endOfListView?.visibility = View.VISIBLE
+                onShowEndOfList()
+                loadMoreActionView?.visibility = View.INVISIBLE
+                progressView?.visibility = View.INVISIBLE
             }
 
             LoadMoreState.CAN_LOAD_MORE -> {
-                holder?.tvEndOfList?.setImageDrawable(null)
-                holder?.tvEndOfList?.visibility = View.INVISIBLE
-                holder?.currentLoadMore?.visibility = View.VISIBLE
-                holder?.progress?.visibility = View.INVISIBLE
+                onHideEndOfList()
+                endOfListView?.visibility = View.INVISIBLE
+                loadMoreActionView?.visibility = View.VISIBLE
+                progressView?.visibility = View.INVISIBLE
             }
 
             LoadMoreState.INVISIBLE -> {}
         }
+    }
+}
+
+class LoadMoreFooterHelper : AbsLoadMoreFooterHelper() {
+    private var callback: Callback? = null
+    private var holder: Holder? = null
+    private var animation_id = 0
+
+    override val rootContainer: View?
+        get() = holder?.container
+    override val progressView: LoadingIndicator?
+        get() = holder?.progress
+    override val loadMoreActionView: View?
+        get() = holder?.currentLoadMore
+    override val endOfListView: View?
+        get() = holder?.tvEndOfList
+
+    override fun onHideEndOfList() {
+        holder?.tvEndOfList?.setImageDrawable(null)
+    }
+
+    override fun onShowEndOfList() {
+        val lottie = holder?.tvEndOfList ?: return
+        lottie.setRepeat(false)
+        when (animation_id) {
+            0 -> {
+                lottie.setRepeat(false)
+                lottie.fromRes(
+                    com.vkmint.common.R.raw.end_list_succes,
+                    intArrayOf(
+                        0xffffff, CurrentTheme.getColorControlNormal(
+                            holder?.currentLoadMore?.context
+                        )
+                    )
+                )
+            }
+
+            1 -> {
+                lottie.setRepeat(false)
+                lottie.fromRes(
+                    com.vkmint.common.R.raw.end_list_balls,
+                    intArrayOf(
+                        0xffffff, CurrentTheme.getColorControlNormal(
+                            holder?.currentLoadMore?.context
+                        )
+                    )
+                )
+            }
+
+            else -> {
+                lottie.setRepeat(true)
+                lottie.fromRes(
+                    com.vkmint.common.R.raw.end_list_wave,
+                    intArrayOf(
+                        0x777777, CurrentTheme.getColorPrimary(
+                            holder?.currentLoadMore?.context
+                        ), 0x333333, CurrentTheme.getColorSecondary(
+                            holder?.currentLoadMore?.context
+                        )
+                    )
+                )
+            }
+        }
+        lottie.startAnimation()
     }
 
     fun updateLoadMoreButton(isFab: Boolean) {

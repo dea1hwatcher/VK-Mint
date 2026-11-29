@@ -25,7 +25,7 @@ import com.vkmint.android.settings.theme.ThemesController.currentStyle
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import okio.BufferedSource
 import okio.buffer
 import okio.sink

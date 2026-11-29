@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 fun isDevelopBuild() = libs.versions.developerBuild.get().toBoolean()
@@ -35,10 +36,28 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
+        freeCompilerArgs.addAll(
+            listOf(
+                "-opt-in=kotlin.contracts.ExperimentalContracts",
+                "-opt-in=kotlinx.serialization.ExperimentalSerializationApi",
+                "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+                "-opt-in=kotlinx.serialization.internal.CoreFriendModuleApi",
+                "-opt-in=kotlinx.serialization.SealedSerializationApi",
+                "-opt-in=kotlinx.serialization.InternalSerializationApi",
+                "-opt-in=kotlin.RequiresOptIn",
+                "-opt-in=kotlin.ExperimentalStdlibApi"
+            )
+        )
     }
 }
 
 dependencies {
+    compileOnly(fileTree("../compiled_native") { include("*.jar", "*.aar") })
+    compileOnly(libs.okhttp)
+    compileOnly(project(":camera2"))
+    implementation(libs.okio)
+    implementation(libs.kotlinx.serialization.core)
+    implementation(project(":picasso3"))
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlin.parcelize.runtime)
     implementation(libs.kotlinx.coroutines.core)
@@ -46,6 +65,9 @@ dependencies {
     compileOnly(libs.kotlin.annotations)
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.cardview)
+    implementation(libs.androidx.customview)
+    implementation(libs.androidx.coordinatorlayout)
     implementation(project(":recyclerview"))
     implementation(libs.androidx.core)
     implementation(libs.androidx.activity)

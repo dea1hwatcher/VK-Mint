@@ -23,7 +23,7 @@
             app:subtitleTextAppearance="@style/TextAppearance.Material3.BodySmall"
             app:titleTextAppearance="@style/TextAppearance.Toolbar.Title" />
 
-        <com.vkmint.android.view.RoundCornerLinearView
+        <com.vkmint.common.view.RoundCornerLinearView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="4dp"
@@ -45,9 +45,9 @@
                 android:paddingEnd="12dp"
                 android:paddingBottom="4dp"
                 android:textColor="#ffffff" />
-        </com.vkmint.android.view.RoundCornerLinearView>
+        </com.vkmint.common.view.RoundCornerLinearView>
 
-        <com.vkmint.android.view.MySearchView
+        <com.vkmint.common.view.MySearchView
             android:id="@+id/searchview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="@string/music"
         android:src="@drawable/audio_player"
-        app:layout_behavior="com.vkmint.android.view.FABBehavior"
+        app:layout_behavior="com.vkmint.common.view.FABBehavior"
         app:maxImageSize="30dp" />
 
     <com.google.android.material.textview.MaterialTextView
@@ -89,7 +89,7 @@
         android:text="@string/directory_is_empty"
         android:textColor="?android:textColorPrimary" />
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/loading"
         android:layout_width="120dp"
         android:layout_height="120dp"

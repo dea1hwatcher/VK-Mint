@@ -24,7 +24,7 @@ import com.vkmint.android.fragment.base.holder.IdentificableHolder
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.News
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils

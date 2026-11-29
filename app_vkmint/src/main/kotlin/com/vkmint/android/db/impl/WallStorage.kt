@@ -18,16 +18,16 @@ import com.vkmint.android.db.model.entity.DboEntity
 import com.vkmint.android.db.model.entity.OwnerEntities
 import com.vkmint.android.db.model.entity.PostDboEntity
 import com.vkmint.android.db.model.entity.PostDboEntity.SourceDbo
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.criteria.WallCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -162,11 +162,10 @@ internal class WallStorage(base: AppStorages) : AbsStorage(base), IWallStorage {
             val args = arrayOf(dbid.toString())
             val cursor = contentResolver.query(uri, null, where, args, null)
             var dbo: PostDboEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    dbo = mapDbo(cursor = cursor, includeAttachments = true)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    dbo = mapDbo(cursor = c, includeAttachments = true)
                 }
-                cursor.close()
             }
             emit(dbo)
         }
@@ -188,11 +187,10 @@ internal class WallStorage(base: AppStorages) : AbsStorage(base), IWallStorage {
                 null
             )
             var dbo: PostDboEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    dbo = mapDbo(cursor, includeAttachment)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    dbo = mapDbo(c, includeAttachment)
                 }
-                cursor.close()
             }
             emit(dbo)
         }
@@ -202,16 +200,15 @@ internal class WallStorage(base: AppStorages) : AbsStorage(base), IWallStorage {
         return flow {
             val cursor = buildCursor(criteria)
             val dbos: MutableList<PostDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
                     dbos.add(
-                        mapDbo(cursor = cursor, includeAttachments = true)
+                        mapDbo(cursor = c, includeAttachments = true)
                     )
                 }
-                cursor.close()
             }
             emit(dbos)
         }

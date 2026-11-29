@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.Extra
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.PeopleSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace

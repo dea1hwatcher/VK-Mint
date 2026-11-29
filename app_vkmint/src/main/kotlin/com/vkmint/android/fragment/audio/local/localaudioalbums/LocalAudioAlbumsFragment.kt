@@ -16,10 +16,10 @@ import com.vkmint.android.fragment.base.BaseMvpBottomSheetDialogFragment
 import com.vkmint.android.fragment.photos.localimagealbums.LocalPhotoAlbumsAdapter
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
 import com.vkmint.android.model.LocalImageAlbum
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class LocalAudioAlbumsFragment :
     BaseMvpBottomSheetDialogFragment<LocalAudioAlbumsPresenter, ILocalAudioAlbumsView>(),
@@ -56,7 +56,7 @@ class LocalAudioAlbumsFragment :
             Settings.get().main().isRememberLocalAudioAlbum = mRememberAudioAlbum.isChecked
         }
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

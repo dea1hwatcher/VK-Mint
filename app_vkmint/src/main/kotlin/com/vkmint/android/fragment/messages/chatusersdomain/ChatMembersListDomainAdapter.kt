@@ -13,17 +13,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.AppChatUser
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserPlatform
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.getOnlineIcon
 import com.vkmint.android.view.OnlineView
-import com.vkmint.android.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.WeakViewAnimatorAdapter
 
 class ChatMembersListDomainAdapter(context: Context, private var data: List<AppChatUser>) :
     RecyclerView.Adapter<ChatMembersListDomainAdapter.ViewHolder>() {

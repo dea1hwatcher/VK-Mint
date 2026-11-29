@@ -16,7 +16,7 @@ import androidx.core.content.PermissionChecker
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import com.vkmint.android.R
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 
 object AppPerms {
     @SuppressLint("BatteryLife")

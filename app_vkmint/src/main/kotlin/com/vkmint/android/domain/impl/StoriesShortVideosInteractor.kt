@@ -17,8 +17,8 @@ import com.vkmint.android.model.Narratives
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.listEmptyIfNull

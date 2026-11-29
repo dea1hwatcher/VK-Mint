@@ -11,7 +11,7 @@ import com.vkmint.android.R
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.VideoSearchCriteria
 import com.vkmint.android.fragment.videos.VideosAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Video
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils

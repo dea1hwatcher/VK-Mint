@@ -1,5 +1,7 @@
 package com.vkmint.android.view
 
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+
 import android.animation.Animator
 import android.animation.ObjectAnimator
 import android.content.Context
@@ -28,7 +30,7 @@ import com.vkmint.android.fragment.comments.CommentsAdapter.OnCommentActionListe
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.link.internal.TopicLink
 import com.vkmint.android.model.Comment
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils

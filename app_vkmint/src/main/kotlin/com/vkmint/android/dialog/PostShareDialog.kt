@@ -8,12 +8,12 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.domain.Repository.owners
 import com.vkmint.android.fragment.base.MenuAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.Text
 import com.vkmint.android.model.menu.Item
-import com.vkmint.android.util.AssertUtils.assertTrue
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.AssertUtils.assertTrue
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class PostShareDialog : DialogFragment() {
@@ -48,12 +48,12 @@ class PostShareDialog : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val interactor = owners
         val items: MutableList<Item> = ArrayList()
-        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         val canRepostYourself =
             mPost?.ownerId != mAccountId && mPost?.isFriendsOnly == false && mPost?.authorId != mAccountId

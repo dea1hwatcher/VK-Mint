@@ -1,6 +1,6 @@
 package com.vkmint.android.api.exceptions
 
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 class AuthException(val code: String, message: String?) : Exception(message) {
     override val message: String

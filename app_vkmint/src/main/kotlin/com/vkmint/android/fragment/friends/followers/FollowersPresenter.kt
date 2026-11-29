@@ -10,7 +10,7 @@ import com.vkmint.android.model.User
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.indexOf
 import com.vkmint.android.util.Utils.indexOfOwner
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class FollowersPresenter(accountId: Long, private val userId: Long, savedInstanceState: Bundle?) :

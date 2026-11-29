@@ -1,8 +1,8 @@
 package dev.ragnarok.filegallery.api.rest
 
-import dev.ragnarok.filegallery.ifNonNull
-import dev.ragnarok.filegallery.isMsgPack
-import dev.ragnarok.filegallery.kJson
+import com.vkmint.common.ifNonNull
+import com.vkmint.common.isMsgPack
+import com.vkmint.common.kJson
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.KSerializer

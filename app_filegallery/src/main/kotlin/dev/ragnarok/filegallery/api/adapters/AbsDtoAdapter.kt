@@ -1,8 +1,8 @@
 package dev.ragnarok.filegallery.api.adapters
 
 import dev.ragnarok.filegallery.Constants
-import dev.ragnarok.filegallery.kJson
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.kJson
+import com.vkmint.common.orZero
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
@@ -21,15 +21,15 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.msgpack.internal.BasicMsgPackDecoder
+import kotlinx.serialization.msgpack.internal.MsgPackTypeDecoder
 import kotlin.contracts.contract
 
 abstract class AbsDtoAdapter<T>(name: String) : KSerializer<T> {
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor(name)
 
     override fun deserialize(decoder: Decoder): T {
-        require(decoder is JsonDecoder || decoder is BasicMsgPackDecoder)
-        return deserialize(if (decoder is JsonDecoder) decoder.decodeJsonElement() else (decoder as BasicMsgPackDecoder).decodeMsgPackElement())
+        require(decoder is JsonDecoder || decoder is MsgPackTypeDecoder)
+        return deserialize(if (decoder is JsonDecoder) decoder.decodeJsonElement() else (decoder as MsgPackTypeDecoder).decodeMsgPackElement())
     }
 
     abstract fun deserialize(json: JsonElement): T

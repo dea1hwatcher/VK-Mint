@@ -19,19 +19,19 @@ import com.vkmint.android.db.model.entity.MessageDboEntity
 import com.vkmint.android.db.model.entity.ReactionEntity
 import com.vkmint.android.exception.DatabaseException
 import com.vkmint.android.exception.NotFoundException
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.ChatAction
 import com.vkmint.android.model.DraftMessage
 import com.vkmint.android.model.MessageStatus
 import com.vkmint.android.model.criteria.MessagesCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.Utils.safeCountOf
@@ -128,14 +128,13 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                 MessagesColumns.FULL_CONVERSATION_MESSAGE_ID + " DESC LIMIT 1"
             )
             var found: Pair<Int, Int>? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
+            cursor?.use { c ->
+                if (c.moveToNext()) {
                     found = Pair(
-                        cursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID),
-                        cursor.getInt(MessagesColumns.MESSAGE_ID)
+                        c.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID),
+                        c.getInt(MessagesColumns.MESSAGE_ID)
                     )
                 }
-                cursor.close()
             }
             emit(found)
         }
@@ -174,21 +173,20 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
             val start = System.currentTimeMillis()
             val cursor = queryMessagesByCriteria(criteria)
             val dbos = ArrayList<MessageDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
                     val dbo = fullMapDbo(
                         accountId = criteria.accountId,
-                        cursor = cursor,
+                        cursor = c,
                         withAttachments = withAtatchments,
                         withForwardMessages = withForwardMessages
                     )
-                    val position = dbos.size - cursor.position
+                    val position = dbos.size - c.position
                     dbos.add(position, dbo)
                 }
-                cursor.close()
             }
             log("MessagesStorage.getByCriteria", start, "count: " + dbos.size)
             emit(dbos)
@@ -198,24 +196,19 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
     override fun insert(accountId: Long, peerId: Long, patch: MessageEditEntity): Flow<Int> {
         return flow {
             val uri = getMessageContentUriFor(accountId)
-            val tmpCursor = contentResolver.query(
+            val dbId = contentResolver.query(
                 uri,
                 arrayOf(MessagesColumns.CONVERSATION_MESSAGE_ID),
                 null,
                 null,
                 MessagesColumns.CONVERSATION_MESSAGE_ID + " ASC LIMIT 1"
-            )
-            val dbId = if (tmpCursor != null) {
-                val minCmId = if (tmpCursor.moveToNext()) {
+            )?.use { tmpCursor ->
+                if (tmpCursor.moveToNext()) {
                     tmpCursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID) - 1
                 } else {
                     0
                 }
-                tmpCursor.close()
-                minCmId
-            } else {
-                0
-            }
+            } ?: 0
             if (dbId == 0) {
                 throw DatabaseException("Saved message id = 0")
             }
@@ -393,16 +386,15 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                 args,
                 null
             )
-            if (isActive()) {
-                var message: DraftMessage? = null
-                if (cursor != null) {
-                    if (cursor.moveToNext()) {
-                        val cmId = cursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID)
-                        val body = cursor.getString(MessagesColumns.TEXT)
-                        message = DraftMessage(cmId, body)
-                    }
-                    cursor.close()
+            var message: DraftMessage? = null
+            cursor?.use { c ->
+                if (isActive() && c.moveToNext()) {
+                    val cmId = c.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID)
+                    val body = c.getString(MessagesColumns.TEXT)
+                    message = DraftMessage(cmId, body)
                 }
+            }
+            if (isActive()) {
                 if (message != null) {
                     val count = stores.attachments()
                         .getAttachmentsCount(
@@ -436,24 +428,19 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                     arrayOf(peerId.toString(), existDraftCmId.toString())
                 )
             } else {
-                val tmpCursor = contentResolver.query(
+                val dbId = contentResolver.query(
                     uri,
                     arrayOf(MessagesColumns.CONVERSATION_MESSAGE_ID),
                     null,
                     null,
                     MessagesColumns.CONVERSATION_MESSAGE_ID + " ASC LIMIT 1"
-                )
-                val dbId = if (tmpCursor != null) {
-                    val minCmId = if (tmpCursor.moveToNext()) {
+                )?.use { tmpCursor ->
+                    if (tmpCursor.moveToNext()) {
                         tmpCursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID) - 1
                     } else {
                         0
                     }
-                    tmpCursor.close()
-                    minCmId
-                } else {
-                    0
-                }
+                } ?: 0
                 if (dbId == 0) {
                     throw DatabaseException("Saved message id = 0")
                 }
@@ -529,11 +516,10 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                 null
             )
             var result: Int? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    result = cursor.getInt(MessagesColumns.STATUS)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    result = c.getInt(MessagesColumns.STATUS)
                 }
-                cursor.close()
             }
             if (result == null) {
                 throw RecordNotFoundException("Message with id $cmId not found")
@@ -553,11 +539,10 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
             null
         )
         var id: Int? = null
-        if (cursor != null) {
-            if (cursor.moveToNext()) {
-                id = cursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID)
+        cursor?.use { c ->
+            if (c.moveToNext()) {
+                id = c.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID)
             }
-            cursor.close()
         }
         return id
     }
@@ -664,9 +649,7 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                 "(${MessagesColumns.FULL_PEER_ID} = ${it.first} AND " +
                         "${MessagesColumns.FULL_CONVERSATION_MESSAGE_ID} = ${it.second})"
             }
-            val cursor =
-                contentResolver.query(uri, projection, where, null, null)
-            if (cursor != null) {
+            contentResolver.query(uri, projection, where, null, null)?.use { cursor ->
                 while (cursor.moveToNext()) {
                     val id = cursor.getInt(MessagesColumns.CONVERSATION_MESSAGE_ID)
                     val peerId = cursor.getLong(MessagesColumns.PEER_ID)
@@ -674,7 +657,6 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                         it.first == peerId && it.second == id
                     }
                 }
-                cursor.close()
             }
             emit(ArrayList(copy))
         }
@@ -703,21 +685,20 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val dbos = ArrayList<MessageDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
                     val dbo = fullMapDbo(
                         accountId = accountId,
-                        cursor = cursor,
+                        cursor = c,
                         withAttachments = withAttachments,
                         withForwardMessages = withForwardMessages
                     )
-                    val position = dbos.size - cursor.position
+                    val position = dbos.size - c.position
                     dbos.add(position, dbo)
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -737,18 +718,17 @@ internal class MessagesStorage(base: AppStorages) : AbsStorage(base), IMessagesS
                     break
                 }
                 val uri = getMessageContentUriFor(accountId)
-                val cursor = contentResolver.query(uri, null, where, args, orderBy)
-                var entity: MessageDboEntity? = null
-                if (cursor != null) {
+                val entity = contentResolver.query(uri, null, where, args, orderBy)?.use { cursor ->
                     if (cursor.moveToNext()) {
-                        entity = fullMapDbo(
+                        fullMapDbo(
                             accountId = accountId,
                             cursor = cursor,
                             withAttachments = withAttachments,
                             withForwardMessages = withForwardMessages
                         )
+                    } else {
+                        null
                     }
-                    cursor.close()
                 }
                 if (entity != null) {
                     emit(Pair(accountId, entity))

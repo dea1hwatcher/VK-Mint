@@ -23,21 +23,33 @@ internal class AndroidSensorListener<T : SensorData>(
     private var onSensorChangedListener: (T) -> Unit = {}
     private val sensorManager = context.getSensorManager()
     private val sensor = sensorManager?.getDefaultSensor(sensorType)
+    private var isListening = false
 
     override fun startListening(periodMs: PeriodMs) {
+        if (isListening) return
         sensor?.let { sensor ->
-            sensorManager?.registerListener(
+            val handler = Handler(handlerThreadProvider.provide().looper)
+            val registered = sensorManager?.registerListener(
                 this,
                 sensor,
                 periodMs.toUs().value,
-                Handler(handlerThreadProvider.provide().looper)
-            )
+                handler
+            ) == true
+            if (registered) {
+                isListening = true
+            } else {
+                handlerThreadProvider.release()
+            }
         }
     }
 
     override fun stopListening() {
-        sensorManager?.unregisterListener(this)
-        provider.release()
+        if (isListening) {
+            isListening = false
+            sensorManager?.unregisterListener(this)
+            handlerThreadProvider.release()
+        }
+        onSensorChangedListener = {}
     }
 
     override fun setOnSensorChangedListener(listener: (T) -> Unit) {

@@ -106,19 +106,19 @@ import com.vkmint.android.api.model.SlidrSettings
 import com.vkmint.android.db.DBHelper
 import com.vkmint.android.db.TempDataHelper
 import com.vkmint.android.domain.InteractorFactory
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.listener.BackPressCallback
-import com.vkmint.android.listener.CanBackPressedCallback
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import com.vkmint.android.listener.OnSectionResumeCallback
-import com.vkmint.android.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import com.vkmint.android.longpoll.AppNotificationChannels
 import com.vkmint.android.media.record.AudioRecordWrapper
 import com.vkmint.android.model.DrawerCategory
 import com.vkmint.android.model.LocalPhoto
 import com.vkmint.android.model.SwitchableCategory
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.EllipseTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
@@ -132,25 +132,25 @@ import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.backup.SettingsBackup
-import com.vkmint.android.toColor
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.toColor
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
-import com.vkmint.android.util.CoverSafeResize
+import com.vkmint.common.util.CoverSafeResize
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingleSafe
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
 import com.vkmint.android.util.refresh.RefreshToken
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import com.vkmint.android.view.navigation.AbsNavigationView
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.prefs.Preferences
 import java.io.File
 import java.io.FileOutputStream
@@ -245,7 +245,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
         searchView = root.findViewById(R.id.searchview)
         searchView?.setRightButtonVisibility(false)
-        searchView?.setLeftIcon(R.drawable.magnify)
+        searchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         layoutManager = LinearLayoutManager(requireActivity())
         val isNull = createPreferenceAdapter()
         preferencesView = (root.findViewById<RecyclerView>(R.id.recycler_view)).apply {
@@ -253,7 +253,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             adapter = preferencesAdapter
             layoutAnimation = AnimationUtils.loadLayoutAnimation(
                 requireActivity(),
-                R.anim.preference_layout_fall_down
+                com.vkmint.common.R.anim.preference_layout_fall_down
             )
         }
         if (isNull) {
@@ -504,7 +504,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
     private fun createRootScreen() = screen(requireActivity()) {
         subScreen("general_preferences") {
             titleRes = R.string.general_settings
-            iconRes = R.drawable.preferences_settings
+            iconRes = com.vkmint.common.R.drawable.preferences_settings
             pref("proxy") {
                 titleRes = R.string.http_proxy
                 onClick {
@@ -542,7 +542,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 selItems(R.array.array_language_names, R.array.array_language_items),
                 parentFragmentManager
             ) {
-                iconRes = R.drawable.lang_settings
+                iconRes = com.vkmint.common.R.drawable.lang_settings
                 initialSelection = "0"
                 titleRes = R.string.language_ui
                 onSelectionChange {
@@ -590,7 +590,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             }
             pref(KEY_SECURITY) {
                 titleRes = R.string.security
-                iconRes = R.drawable.security_settings
+                iconRes = com.vkmint.common.R.drawable.security_settings
                 onClick {
                     onSecurityClick()
                     true
@@ -654,7 +654,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             }
             pref("refresh_audio_token") {
                 titleRes = R.string.refresh_audio_token
-                iconRes = R.drawable.dir_song
+                iconRes = com.vkmint.common.R.drawable.dir_song
                 onClick {
                     Settings.get().accounts().getAccessToken(accountId)?.let { ito ->
                         disposables.add(
@@ -682,10 +682,10 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
         subScreen("appearance_settings") {
             titleRes = R.string.appearance_settings
-            iconRes = R.drawable.select_colored
+            iconRes = com.vkmint.common.R.drawable.select_colored
 
             pref(KEY_APP_THEME) {
-                iconRes = R.drawable.select_colored
+                iconRes = com.vkmint.common.R.drawable.select_colored
                 titleRes = R.string.choose_theme_title
                 onClick {
                     PlaceFactory.settingsThemePlace.tryOpenWith(requireActivity())
@@ -709,7 +709,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             ) {
                 initialSelection = "1"
                 titleRes = R.string.night_mode_title
-                iconRes = R.drawable.night_mode_pref
+                iconRes = com.vkmint.common.R.drawable.night_mode_pref
                 onSelectionChange {
                     AppCompatDelegate.setDefaultNightMode(it.toInt())
                 }
@@ -1229,7 +1229,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 val bitmap = CurrentTheme.getDrawerBackgroundFile(requireActivity(), true)
                 if (bitmap.exists()) {
                     icon(Drawable.createFromPath(bitmap.absolutePath))
-                } else icon(R.drawable.dir_photo)
+                } else icon(com.vkmint.common.R.drawable.dir_photo)
             }
 
             pref("chat_dark_background") {
@@ -1241,7 +1241,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 val bitmap = CurrentTheme.getDrawerBackgroundFile(requireActivity(), false)
                 if (bitmap.exists()) {
                     icon(Drawable.createFromPath(bitmap.absolutePath))
-                } else icon(R.drawable.dir_photo)
+                } else icon(com.vkmint.common.R.drawable.dir_photo)
             }
 
             pref("reset_chat_background") {
@@ -1260,7 +1260,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                         val bitmap = CurrentTheme.getDrawerBackgroundFile(requireActivity(), true)
                         if (bitmap.exists()) {
                             it.icon(Drawable.createFromPath(bitmap.absolutePath))
-                        } else it.icon(R.drawable.dir_photo)
+                        } else it.icon(com.vkmint.common.R.drawable.dir_photo)
                         it.requestRebind()
                     }
 
@@ -1268,7 +1268,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                         val bitmap = CurrentTheme.getDrawerBackgroundFile(requireActivity(), false)
                         if (bitmap.exists()) {
                             it.icon(Drawable.createFromPath(bitmap.absolutePath))
-                        } else it.icon(R.drawable.dir_photo)
+                        } else it.icon(com.vkmint.common.R.drawable.dir_photo)
                         it.requestRebind()
                     }
                     true
@@ -1421,7 +1421,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
         subScreen("music_settings") {
             titleRes = R.string.music_settings
-            iconRes = R.drawable.player_settings
+            iconRes = com.vkmint.common.R.drawable.player_settings
             collapseIcon = true
             subScreen("audio_catalog_v2") {
                 titleRes = R.string.audio_catalog_v2
@@ -1623,10 +1623,10 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
         subScreen("download_directory") {
             titleRes = R.string.download_directory
-            iconRes = R.drawable.save_settings
+            iconRes = com.vkmint.common.R.drawable.save_settings
             pref("scoped_storage") {
                 titleRes = R.string.scoped_storage
-                iconRes = R.drawable.security_settings
+                iconRes = com.vkmint.common.R.drawable.security_settings
                 val hasScoped = Utils.hasScopedStorage()
                 visible = hasScoped
                 if (hasScoped) {
@@ -1639,7 +1639,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             customText("music_dir", parentFragmentManager) {
                 titleRes = R.string.music_dir
-                iconRes = R.drawable.dir_song
+                iconRes = com.vkmint.common.R.drawable.dir_song
                 onClick {
                     if (!AppPerms.hasReadStoragePermission(requireActivity())) {
                         requestReadPermission.launch()
@@ -1658,7 +1658,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             customText("photo_dir", parentFragmentManager) {
                 titleRes = R.string.photo_dir
-                iconRes = R.drawable.dir_photo
+                iconRes = com.vkmint.common.R.drawable.dir_photo
                 onClick {
                     if (!AppPerms.hasReadStoragePermission(requireActivity())) {
                         requestReadPermission.launch()
@@ -1677,7 +1677,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             customText("video_dir", parentFragmentManager) {
                 titleRes = R.string.video_dir
-                iconRes = R.drawable.dir_video
+                iconRes = com.vkmint.common.R.drawable.dir_video
                 onClick {
                     if (!AppPerms.hasReadStoragePermission(requireActivity())) {
                         requestReadPermission.launch()
@@ -1736,7 +1736,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             switch("photo_to_user_dir") {
                 defaultValue = true
                 titleRes = R.string.photo_to_user_dir
-                iconRes = R.drawable.dir_groups
+                iconRes = com.vkmint.common.R.drawable.dir_groups
             }
 
             switch("download_voice_ogg") {
@@ -1749,7 +1749,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         subScreen("settings_show_logs_title") {
             titleRes = R.string.settings_show_logs_title
             collapseIcon = true
-            iconRes = R.drawable.developer_mode
+            iconRes = com.vkmint.common.R.drawable.developer_mode
             switch("do_logs") {
                 defaultValue = false
                 dependency = "developer_mode"
@@ -1774,12 +1774,12 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
 
         subScreen("dev_settings") {
-            iconRes = R.drawable.developer_mode
+            iconRes = com.vkmint.common.R.drawable.developer_mode
             titleRes = R.string.dev_settings
             switch("developer_mode") {
                 defaultValue = Constants.forceDeveloperMode
                 titleRes = R.string.developer_mode
-                iconRes = R.drawable.developer_mode
+                iconRes = com.vkmint.common.R.drawable.developer_mode
             }
 
             pref("request_executor") {
@@ -1795,12 +1795,12 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             collapse("domains") {
                 titleRes = R.string.settings_domain
-                iconRes = R.drawable.web_settings
+                iconRes = com.vkmint.common.R.drawable.web_settings
 
                 editText("vk_api_domain", parentFragmentManager) {
                     defaultValue = "api.vk.ru"
                     titleRes = R.string.settings_domain
-                    iconRes = R.drawable.web_settings
+                    iconRes = com.vkmint.common.R.drawable.web_settings
                     isTrim = true
                     onTextChanged {
                         if (it.isNullOrEmpty()) {
@@ -1814,7 +1814,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 editText("vk_auth_domain", parentFragmentManager) {
                     defaultValue = "api.vk.ru/oauth"
                     titleRes = R.string.settings_vk_auth_domain
-                    iconRes = R.drawable.web_settings
+                    iconRes = com.vkmint.common.R.drawable.web_settings
                     isTrim = true
                     onTextChanged {
                         if (it.isNullOrEmpty()) {
@@ -1828,7 +1828,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 editText("vk_web_auth_domain", parentFragmentManager) {
                     defaultValue = "oauth.vk.ru"
                     titleRes = R.string.settings_vk_web_auth_domain
-                    iconRes = R.drawable.web_settings
+                    iconRes = com.vkmint.common.R.drawable.web_settings
                     isTrim = true
                     onTextChanged {
                         if (it.isNullOrEmpty()) {
@@ -1842,7 +1842,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 editText("vk_domain", parentFragmentManager) {
                     defaultValue = "vk.ru"
                     titleRes = R.string.settings_vk_domain
-                    iconRes = R.drawable.web_settings
+                    iconRes = com.vkmint.common.R.drawable.web_settings
                     isTrim = true
                     onTextChanged {
                         if (it.isNullOrEmpty()) {
@@ -2031,7 +2031,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 pref("account_cache_cleaner") {
                     titleRes = R.string.account_cache_cleaner
                     onClick {
-                        MaterialAlertDialogBuilder(requireActivity()).setIcon(R.drawable.ic_outline_delete)
+                        MaterialAlertDialogBuilder(requireActivity()).setIcon(com.vkmint.common.R.drawable.ic_outline_delete)
                             .setTitle(R.string.select)
                             .setMessage(R.string.ask_account_cache_cleaner)
                             .setPositiveButton(R.string.button_yes) { _, _ ->
@@ -2134,7 +2134,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
 
         subScreen("about_section") {
-            iconRes = R.drawable.app_info_settings
+            iconRes = com.vkmint.common.R.drawable.app_info_settings
             titleRes = R.string.about_settings
             collapseIcon = true
             singleChoice(
@@ -2277,26 +2277,30 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         val photo = photos[0]
         val light = !isDark
         val file = CurrentTheme.getDrawerBackgroundFile(requireActivity(), light)
-        try {
-            val bitmap = runBlocking(NotificationScheduler.INSTANCE.coroutineContext) {
-                PicassoInstance.with().load(photo.fullImageUri?.toString()).centerCrop()
+        disposables.add(
+            flow {
+                val bitmap = PicassoInstance.with().load(photo.fullImageUri?.toString())
+                    .centerCrop()
                     .resize(x, y)
                     .get()?.copy(
                         Bitmap.Config.ARGB_8888,
                         true
                     )
-            }
-            bitmap?.let {
-                FileOutputStream(file).use { fos ->
-                    it.compress(
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Bitmap.CompressFormat.WEBP_LOSSLESS else Bitmap.CompressFormat.WEBP,
-                        100,
-                        fos
-                    )
-                    fos.flush()
-                    fos.close()
+                val drawable = bitmap?.let {
+                    FileOutputStream(file).use { fos ->
+                        it.compress(
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Bitmap.CompressFormat.WEBP_LOSSLESS else Bitmap.CompressFormat.WEBP,
+                            100,
+                            fos
+                        )
+                        fos.flush()
+                    }
                     it.recycle()
-                    val d = Drawable.createFromPath(file.absolutePath)
+                    Drawable.createFromPath(file.absolutePath)
+                }
+                emit(drawable)
+            }.fromIOToMain({ d ->
+                if (isAdded && d != null) {
                     if (light) {
                         preferencesAdapter?.applyToPreference("chat_light_background") { p ->
                             p.icon(d)
@@ -2309,11 +2313,13 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                         }
                     }
                 }
-            }
-        } catch (e: Exception) {
-            createCustomToast(requireActivity(), view)?.setDuration(Toast.LENGTH_LONG)
-                ?.showToastError(e.message)
-        }
+            }, { e ->
+                if (isAdded) {
+                    createCustomToast(requireActivity(), view)?.setDuration(Toast.LENGTH_LONG)
+                        ?.showToastError(e.message)
+                }
+            })
+        )
     }
 
     private fun pushToken(): String? {

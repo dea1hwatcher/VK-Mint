@@ -3,11 +3,11 @@ package com.vkmint.android.model.catalog_v2_audio
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2ArtistItem
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.putBoolean
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.putBoolean
 import com.vkmint.android.util.Utils
 import kotlin.math.abs
 

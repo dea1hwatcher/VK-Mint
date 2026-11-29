@@ -17,7 +17,7 @@ import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.activity.SendAttachmentsActivity.Companion.startForSendAttachments
 import com.vkmint.android.activity.SendAttachmentsActivity.Companion.startForSendAttachmentsFor
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.Market
@@ -27,10 +27,10 @@ import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.place.PlaceFactory.getTmpSourceGalleryPlace
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils.getDateFromUnixTime
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 import com.vkmint.android.view.CircleCounterButton
 
 class MarketViewFragment : BaseMvpFragment<MarketViewPresenter, IMarketViewView>(),

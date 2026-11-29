@@ -7,7 +7,7 @@ import android.widget.TextView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.vkmint.android.R
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 class InputTextDialog internal constructor(val context: Context) {
     private var inputType = 0

@@ -19,13 +19,13 @@ import com.vkmint.android.R
 import com.vkmint.android.UserAgentTool.getUserAgentByType
 import com.vkmint.android.api.Auth
 import com.vkmint.android.api.util.VKStringUtils
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.model.Token
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.theme.ThemesController.currentStyle
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import java.io.UnsupportedEncodingException
 import kotlin.math.max
 

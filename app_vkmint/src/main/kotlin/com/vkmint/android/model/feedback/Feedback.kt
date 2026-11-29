@@ -4,8 +4,8 @@ import android.os.Parcel
 import android.os.Parcelable
 import androidx.annotation.CallSuper
 import com.vkmint.android.model.Comment
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 abstract class Feedback : Parcelable {
     @FeedbackType

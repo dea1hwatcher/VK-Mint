@@ -43,7 +43,7 @@ import com.vkmint.android.place.PlaceUtil.goToPostEditor
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.RecyclerViewSavedScroll
 
 class WallMultiAttachmentsFragment :
@@ -397,7 +397,7 @@ class WallMultiAttachmentsFragment :
 
     override fun onSetLoadingStatus(isLoad: Int) {
         when (isLoad) {
-            1 -> mLoadMore?.setImageResource(R.drawable.audio_died)
+            1 -> mLoadMore?.setImageResource(com.vkmint.common.R.drawable.audio_died)
             2 -> mLoadMore?.setImageResource(R.drawable.view)
             else -> mLoadMore?.setImageResource(R.drawable.ic_arrow_down)
         }

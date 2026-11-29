@@ -6,9 +6,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import com.vkmint.android.R
 import com.vkmint.android.api.model.VKApiAudio
-import com.vkmint.android.getBoolean
-import com.vkmint.android.kJson
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.kJson
+import com.vkmint.common.putBoolean
 import com.vkmint.android.util.DownloadWorkUtils.TrackIsDownloaded
 import com.vkmint.android.util.Utils.readStringMap
 import com.vkmint.android.util.Utils.stringEmptyIfNull
@@ -197,11 +197,11 @@ class Audio : AbsModel {
     val songIcon: Int
         get() {
             if (url.isNullOrEmpty()) {
-                return R.drawable.audio_died
+                return com.vkmint.common.R.drawable.audio_died
             } else if (url?.contains("audio_api_unavailable") == true) {
                 return R.drawable.report
             }
-            return R.drawable.song
+            return com.vkmint.common.R.drawable.song
         }
 
     fun setUrl(url: String?): Audio {

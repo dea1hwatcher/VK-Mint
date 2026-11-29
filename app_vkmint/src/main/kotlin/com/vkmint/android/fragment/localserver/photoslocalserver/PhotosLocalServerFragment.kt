@@ -27,8 +27,8 @@ import com.vkmint.android.place.PlaceFactory.getPhotoAlbumGalleryPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.MySearchView.OnAdditionalButtonClickListener
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnAdditionalButtonClickListener
 import com.vkmint.android.view.navigation.AbsNavigationView
 
 class PhotosLocalServerFragment :
@@ -79,8 +79,8 @@ class PhotosLocalServerFragment :
         val searchView: MySearchView = root.findViewById(R.id.searchview)
         searchView.setOnQueryTextListener(this)
         searchView.setRightButtonVisibility(true)
-        searchView.setRightIcon(R.drawable.ic_recent)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setRightIcon(com.vkmint.common.R.drawable.ic_recent)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnAdditionalButtonClickListener(object : OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
                 presenter?.toggleReverse()

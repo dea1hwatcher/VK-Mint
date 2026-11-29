@@ -4,7 +4,7 @@ import android.os.Bundle
 import com.vkmint.android.db.Stores
 import com.vkmint.android.fragment.base.RxSupportPresenter
 import com.vkmint.android.model.LocalImageAlbum
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.AppPerms.hasReadStoragePermission
 import com.vkmint.android.util.PersistentLogger
 import com.vkmint.android.util.Utils

@@ -7,46 +7,25 @@ import com.google.android.material.loadingindicator.LoadingIndicator
 import com.vkmint.android.R
 import com.vkmint.android.model.LoadMoreState
 
-class LoadMoreFooterHelperComment {
+class LoadMoreFooterHelperComment : AbsLoadMoreFooterHelper() {
     var callback: Callback? = null
     var holder: Holder? = null
-    var state = LoadMoreState.INVISIBLE
+
+    override val rootContainer: View?
+        get() = holder?.container
+    override val progressView: LoadingIndicator?
+        get() = holder?.progress
+    override val loadMoreActionView: View?
+        get() = holder?.bLoadMore
+    override val endOfListView: View?
+        get() = holder?.tvEndOfList
+
     fun setEndOfListTextRes(@StringRes res: Int) {
         holder?.tvEndOfList?.setText(res)
     }
 
     fun setEndOfListText(text: String?) {
         holder?.tvEndOfList?.text = text
-    }
-
-    fun switchToState(@LoadMoreState state: Int, force: Boolean = false) {
-        if (!force && this.state == state) {
-            return
-        }
-        this.state = state
-        holder?.container?.visibility =
-            if (state == LoadMoreState.INVISIBLE) View.GONE else View.VISIBLE
-        when (state) {
-            LoadMoreState.LOADING -> {
-                holder?.tvEndOfList?.visibility = View.INVISIBLE
-                holder?.bLoadMore?.visibility = View.INVISIBLE
-                holder?.progress?.visibility = View.VISIBLE
-            }
-
-            LoadMoreState.END_OF_LIST -> {
-                holder?.tvEndOfList?.visibility = View.VISIBLE
-                holder?.bLoadMore?.visibility = View.INVISIBLE
-                holder?.progress?.visibility = View.INVISIBLE
-            }
-
-            LoadMoreState.CAN_LOAD_MORE -> {
-                holder?.tvEndOfList?.visibility = View.INVISIBLE
-                holder?.bLoadMore?.visibility = View.VISIBLE
-                holder?.progress?.visibility = View.INVISIBLE
-            }
-
-            LoadMoreState.INVISIBLE -> {}
-        }
     }
 
     interface Callback {

@@ -3,7 +3,7 @@ package com.vkmint.android.longpoll
 import android.content.Context
 import com.vkmint.android.model.Message
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.util.Logger.d
 
 object LongPollNotificationHelper {
     val TAG: String = LongPollNotificationHelper::class.simpleName.orEmpty()

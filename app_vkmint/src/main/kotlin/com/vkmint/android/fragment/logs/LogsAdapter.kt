@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.model.LogEventWrapper
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
 

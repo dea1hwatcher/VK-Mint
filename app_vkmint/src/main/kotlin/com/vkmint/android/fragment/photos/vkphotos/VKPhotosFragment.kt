@@ -31,8 +31,8 @@ import com.vkmint.android.dialog.ImageSizeAlertDialog
 import com.vkmint.android.dialog.ImageSizeAlertDialog.Companion.showUploadPhotoSizeIfNeed
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.photos.vkphotos.BigVKPhotosAdapter.UploadActionListener
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
@@ -42,7 +42,7 @@ import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.TmpSource
 import com.vkmint.android.model.wrappers.SelectablePhotoWrapper
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getPhotoAlbumGalleryPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.Upload

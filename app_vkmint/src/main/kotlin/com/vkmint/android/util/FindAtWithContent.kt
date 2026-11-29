@@ -1,7 +1,7 @@
 package com.vkmint.android.util
 
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.coroutines.flow.Flow
 

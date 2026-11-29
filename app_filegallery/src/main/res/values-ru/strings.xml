@@ -58,7 +58,6 @@
     </string-array>
 
     <string name="files">Файлы</string>
-    <string name="button_back">Назад</string>
     <string name="search_hint">Найти</string>
     <string name="close">Закрыть</string>
     <string name="search_options">Опции поиска</string>

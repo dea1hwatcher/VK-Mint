@@ -1,7 +1,8 @@
 package com.vkmint.android.util.existfile
 
 import android.content.Context
-import com.vkmint.android.kJson
+import com.vkmint.common.forEachJsonArrayString
+import com.vkmint.common.kJson
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.wrappers.SelectablePhotoWrapper
 import dev.ragnarok.fenrir.module.FileUtils
@@ -12,9 +13,6 @@ import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.emptyTaskFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.json.internal.LexerMode
-import kotlinx.serialization.json.internal.OkioReader
-import kotlinx.serialization.json.internal.lexer.BufferedJsonLexer
 import okio.buffer
 import okio.source
 import java.io.File
@@ -36,17 +34,12 @@ class FileExistNative : AbsFileExist {
         if (!audios.exists()) {
             return
         }
-        val reader = BufferedJsonLexer(
-            reader = OkioReader(audios.source().buffer()),
-            configuration = kJson.configuration
-        )
-        reader.consumeNextToken(LexerMode.LIST.begin)
         val locale = Utils.appLocale
-        while (reader.canConsumeValue()) {
-            RemoteAudios.insert(reader.consumeStringLenient().lowercase(locale))
-            reader.tryConsumeComma()
+        audios.source().buffer().use { buffered ->
+            kJson.forEachJsonArrayString(buffered) {
+                RemoteAudios.insert(it.lowercase(locale))
+            }
         }
-        reader.consumeNextToken(LexerMode.LIST.end)
     }
 
     @Throws(IOException::class)

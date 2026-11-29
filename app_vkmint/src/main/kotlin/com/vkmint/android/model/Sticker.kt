@@ -3,8 +3,8 @@ package com.vkmint.android.model
 import android.content.Context
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.filePathToUrl
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.filePathToUrl
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings.get
 import java.io.File
 import kotlin.math.abs

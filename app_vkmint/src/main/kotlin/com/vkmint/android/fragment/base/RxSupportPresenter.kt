@@ -15,7 +15,7 @@ import com.vkmint.android.fragment.base.core.IToastView
 import com.vkmint.android.service.ErrorLocalizer
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import kotlinx.coroutines.Job
 import java.util.concurrent.atomic.AtomicLong

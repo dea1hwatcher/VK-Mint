@@ -27,8 +27,8 @@ import com.vkmint.android.model.SwitchableCategory
 import com.vkmint.android.model.drawer.AbsMenuItem
 import com.vkmint.android.model.drawer.DividerMenuItem
 import com.vkmint.android.model.drawer.RecentChat
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.BlurTransformation
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
@@ -37,17 +37,17 @@ import com.vkmint.android.settings.AvatarStyle
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils.firstNonEmptyString
 import com.vkmint.android.util.Utils.getVerifiedColor
 import com.vkmint.android.util.Utils.setBackgroundTint
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.myEmit
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import kotlinx.coroutines.flow.SharedFlow
 
 class SideNavigationView : AbsNavigationView, MenuListAdapter.ActionListener {
@@ -194,7 +194,7 @@ class SideNavigationView : AbsNavigationView, MenuListAdapter.ActionListener {
             if (Settings.get().ui().nightMode == AppCompatDelegate.MODE_NIGHT_YES || Settings.get()
                     .ui().nightMode == AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY || Settings.get()
                     .ui().nightMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            ) R.drawable.ic_outline_wb_sunny else R.drawable.ic_outline_nights_stay
+            ) com.vkmint.common.R.drawable.ic_outline_wb_sunny else com.vkmint.common.R.drawable.ic_outline_nights_stay
         )
 
         vHeader.findViewById<ImageView>(R.id.header_navi_menu_offline).setOnClickListener {

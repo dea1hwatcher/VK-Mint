@@ -4,8 +4,8 @@ import android.content.Context
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.fragment.base.horizontal.Entry
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 
 class PostFilter : Entry, Parcelable {
     private val mode: Int

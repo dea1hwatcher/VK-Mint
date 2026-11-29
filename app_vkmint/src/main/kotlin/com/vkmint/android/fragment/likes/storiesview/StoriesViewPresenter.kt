@@ -5,8 +5,8 @@ import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IStoriesShortVideosInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.Owner
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class StoriesViewPresenter(

@@ -3,7 +3,7 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.api.model.interfaces.IdentificableOwner
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
 
 class Account : Parcelable, IdentificableOwner {
     private val id: Long

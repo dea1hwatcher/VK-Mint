@@ -3,10 +3,10 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class Document : AbsModel, ParcelNative.ParcelableNative {
     val id: Int

@@ -377,7 +377,6 @@
     <string name="offline">Offline</string>
     <string name="offline_hidden">Offline: hidden</string>
 
-
     <string name="notif_setting_title">Notifications</string>
     <string name="notifications_sync">Sync from VK</string>
 
@@ -654,7 +653,6 @@
     <string name="and_users_count_more">and %1$d more person</string>
     <string name="from_date">from %1$s</string>
     <string name="for_post">to the post</string>
-
 
     <string name="keyword_for">to</string>
     <string name="liked_your_photo_without_photo">liked your</string>
@@ -1105,7 +1103,6 @@
     <string name="description_hint">Description</string>
     <string name="finish">End</string>
     <string name="photos_can_be_added_only_to_editors_and_administrators">Photos can only be added by editors and administrators</string>
-    <string name="button_back">Back</string>
     <string name="enter_main_album_info">Main information</string>
     <string name="title_hint">Title</string>
     <string name="who_can_have_access">Who is allowed to access?</string>

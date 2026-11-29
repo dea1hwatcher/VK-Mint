@@ -12,8 +12,8 @@ import com.squareup.picasso3.Picasso
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.api.HttpLoggerAndParser
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.util.CoverSafeResize
-import dev.ragnarok.filegallery.util.Logger
+import com.vkmint.common.util.CoverSafeResize
+import com.vkmint.common.util.Logger
 import okhttp3.Cache
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient

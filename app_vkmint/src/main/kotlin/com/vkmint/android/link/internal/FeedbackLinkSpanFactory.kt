@@ -5,7 +5,7 @@ import android.content.Context
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import androidx.core.util.PatternsCompat
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 
 object FeedbackLinkSpanFactory {

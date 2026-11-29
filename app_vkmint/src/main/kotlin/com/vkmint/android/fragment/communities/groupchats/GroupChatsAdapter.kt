@@ -16,7 +16,7 @@ import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 
 class GroupChatsAdapter(
     context: Context,

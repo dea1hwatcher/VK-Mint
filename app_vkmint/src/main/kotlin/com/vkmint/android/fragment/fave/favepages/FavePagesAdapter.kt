@@ -17,14 +17,14 @@ import com.vkmint.android.model.FavePage
 import com.vkmint.android.model.FavePageType
 import com.vkmint.android.model.Owner
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar
 import com.vkmint.android.util.ViewUtils.getOnlineIcon
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 import com.vkmint.android.view.OnlineView
 
 class FavePagesAdapter(private var data: List<FavePage>) :
@@ -81,7 +81,7 @@ class FavePagesAdapter(private var data: List<FavePage>) :
             holder.ivOnline.visibility = View.VISIBLE
             if (user?.blacklisted == true) {
                 holder.blacklisted.visibility = View.VISIBLE
-                holder.blacklisted.setImageResource(R.drawable.audio_died)
+                holder.blacklisted.setImageResource(com.vkmint.common.R.drawable.audio_died)
                 Utils.setColorFilter(holder.blacklisted, "#ff0000".toColor())
             } else if (user?.isFriend == true && FenrirNative.isNativeLoaded) {
                 holder.blacklisted.visibility = View.VISIBLE
@@ -124,7 +124,7 @@ class FavePagesAdapter(private var data: List<FavePage>) :
             holder.name.setTextColor(Utils.getVerifiedColor(holder.name.context, false))
             holder.ivOnline.visibility = View.GONE
             if (group?.isBlacklisted == true) {
-                holder.blacklisted.setImageResource(R.drawable.audio_died)
+                holder.blacklisted.setImageResource(com.vkmint.common.R.drawable.audio_died)
                 holder.blacklisted.visibility = View.VISIBLE
                 Utils.setColorFilter(holder.blacklisted, "#ff0000".toColor())
             } else {

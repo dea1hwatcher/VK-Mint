@@ -14,11 +14,18 @@ import kotlin.random.Random
 
 object FileUtil {
     private val random = Random(System.nanoTime())
-    private var PHOTO_DATE_FORMAT: DateFormat =
-        SimpleDateFormat("yyyyMMdd_HHmmss", Utils.appLocale)
+
+    @Volatile
+    private var dateLocale = Utils.appLocale
+    private val photoDateFormat = object : ThreadLocal<Pair<Any?, DateFormat>>() {
+        override fun initialValue(): Pair<Any?, DateFormat> {
+            val loc = dateLocale
+            return Pair(loc, SimpleDateFormat("yyyyMMdd_HHmmss", loc))
+        }
+    }
 
     fun updateDateLang() {
-        PHOTO_DATE_FORMAT = SimpleDateFormat("yyyyMMdd_HHmmss", Utils.appLocale)
+        dateLocale = Utils.appLocale
     }
 
     fun getExportedUriForFile(context: Context, file: File): Uri? {
@@ -32,7 +39,13 @@ object FileUtil {
 
     @Throws(IOException::class)
     fun createImageFile(): File {
-        val timeStamp = PHOTO_DATE_FORMAT.format(Date())
+        val loc = dateLocale
+        var cached = photoDateFormat.get()
+        if (cached == null || cached.first != loc) {
+            cached = Pair(loc, SimpleDateFormat("yyyyMMdd_HHmmss", loc))
+            photoDateFormat.set(cached)
+        }
+        val timeStamp = cached.second.format(Date())
         val externalStorageDir = Environment.getExternalStorageDirectory().absolutePath
         val directory = File(externalStorageDir + "/" + Constants.PHOTOS_PATH)
         if (!directory.isDirectory && !directory.mkdirs()) {

@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:padding="4dp">
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/sticker_animated"
         android:layout_width="84dp"
         android:layout_height="84dp" />

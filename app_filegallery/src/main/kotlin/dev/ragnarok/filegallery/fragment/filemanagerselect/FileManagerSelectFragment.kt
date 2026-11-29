@@ -27,23 +27,23 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textview.MaterialTextView
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import dev.ragnarok.filegallery.listener.PicassoPauseOnScrollListener
-import dev.ragnarok.filegallery.listener.UpdatableNavigation
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.listener.UpdatableNavigation
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.FileItemSelect
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomToast
-import dev.ragnarok.filegallery.view.MySearchView
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomToast
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.io.File
 import java.lang.reflect.Method
 import kotlin.math.max
@@ -132,7 +132,7 @@ class FileManagerSelectFragment :
 
         mySearchView = root.findViewById(R.id.searchview)
         mySearchView?.setRightButtonVisibility(false)
-        mySearchView?.setLeftIcon(R.drawable.magnify)
+        mySearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView?.setOnBackButtonClickListener(object : MySearchView.OnBackButtonClickListener {
             override fun onBackButtonClick() {
                 presenter?.doSearch(mySearchView?.text?.toString())
@@ -167,7 +167,7 @@ class FileManagerSelectFragment :
             val menus = ModalBottomSheetDialogFragment.Builder()
             menus.header(
                 getString(R.string.select_storage),
-                R.drawable.check, null
+                com.vkmint.common.R.drawable.check, null
             )
             menus.columns(1)
 
@@ -190,7 +190,7 @@ class FileManagerSelectFragment :
                     OptionRequest(
                         s++,
                         path,
-                        R.drawable.dir_icon,
+                        com.vkmint.common.R.drawable.dir_icon,
                         true
                     )
                 )

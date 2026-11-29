@@ -7,7 +7,7 @@
     android:background="?android:colorBackground"
     android:orientation="vertical">
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/lottie_preview"
         android:layout_width="match_parent"
         android:layout_height="0dp"

@@ -5,7 +5,7 @@ import com.vkmint.android.AccountType
 import com.vkmint.android.Constants
 import com.vkmint.android.Includes.provideApplicationContext
 import com.vkmint.android.api.util.VKStringUtils.extractPattern
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import java.io.UnsupportedEncodingException

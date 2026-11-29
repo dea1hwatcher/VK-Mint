@@ -115,9 +115,9 @@ import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
 import com.vkmint.android.model.database.Country
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.VKOwnIds
 

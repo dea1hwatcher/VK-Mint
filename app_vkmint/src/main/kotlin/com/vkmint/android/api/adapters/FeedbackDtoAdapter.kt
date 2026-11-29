@@ -17,7 +17,7 @@ import com.vkmint.android.api.model.feedback.VKApiMentionWallFeedback
 import com.vkmint.android.api.model.feedback.VKApiReplyCommentFeedback
 import com.vkmint.android.api.model.feedback.VKApiUsersFeedback
 import com.vkmint.android.api.model.feedback.VKApiWallFeedback
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElementOrNull

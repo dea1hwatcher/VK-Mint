@@ -5,14 +5,16 @@ import android.os.Looper
 import android.os.Message
 import com.vkmint.android.api.interfaces.INetworker
 import com.vkmint.android.api.model.longpoll.VKApiLongpollUpdates
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.realtime.IRealtimeMessagesProcessor
-import com.vkmint.android.util.Logger.d
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.Logger.d
+import com.vkmint.common.util.coroutines.CompositeJob
+import com.vkmint.android.util.coroutines.CoroutinesUtils.coroutineExceptionHandlerEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromScopeToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.myEmit
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.SharedFlow
 import java.lang.ref.WeakReference
@@ -179,6 +181,10 @@ class AndroidLongpollManager internal constructor(
     companion object {
         private val TAG = AndroidLongpollManager::class.simpleName.orEmpty()
         private val MONO_SCHEDULER =
-            CoroutineScope(Executors.newSingleThreadExecutor().asCoroutineDispatcher())
+            CoroutineScope(
+                SupervisorJob() +
+                    Executors.newSingleThreadExecutor().asCoroutineDispatcher() +
+                    coroutineExceptionHandlerEmpty
+            )
     }
 }

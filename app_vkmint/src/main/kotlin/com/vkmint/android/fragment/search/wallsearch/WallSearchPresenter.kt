@@ -8,11 +8,11 @@ import com.vkmint.android.domain.interfaces.IWallsRepository
 import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
 import com.vkmint.android.fragment.search.criteria.WallSearchCriteria
 import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Post
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain

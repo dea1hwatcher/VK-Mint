@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.os.Bundle
 import com.vkmint.android.fragment.pin.createpin.CreatePinFragment
 import com.vkmint.android.util.Utils

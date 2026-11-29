@@ -5,10 +5,10 @@ import com.vkmint.android.domain.Repository.messages
 import com.vkmint.android.domain.interfaces.IMessagesRepository
 import com.vkmint.android.fragment.messages.AbsMessageListPresenter
 import com.vkmint.android.model.Message
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.getSelected
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 

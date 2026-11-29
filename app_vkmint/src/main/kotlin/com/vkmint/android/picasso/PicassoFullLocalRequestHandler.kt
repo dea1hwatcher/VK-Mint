@@ -9,7 +9,7 @@ import com.squareup.picasso3.BitmapUtils.decodeStream
 import com.squareup.picasso3.Picasso
 import com.squareup.picasso3.Request
 import com.squareup.picasso3.RequestHandler
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import okio.source
 import java.io.FileNotFoundException
 import java.io.IOException

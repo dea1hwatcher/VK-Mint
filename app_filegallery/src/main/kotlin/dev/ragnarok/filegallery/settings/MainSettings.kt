@@ -9,7 +9,7 @@ import androidx.core.content.edit
 import de.maxr1998.modernpreferences.PreferenceScreen.Companion.getPreferences
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.Constants.forceDeveloperMode
-import dev.ragnarok.filegallery.kJson
+import com.vkmint.common.kJson
 import dev.ragnarok.filegallery.model.Lang
 import dev.ragnarok.filegallery.model.LocalServerSettings
 import dev.ragnarok.filegallery.model.ParserType
@@ -19,7 +19,7 @@ import dev.ragnarok.filegallery.settings.ISettings.IMainSettings
 import dev.ragnarok.filegallery.settings.theme.ThemeOverlay
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.createPublishSubject
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.myEmit
-import dev.ragnarok.filegallery.view.pager.Transformers_Types
+import com.vkmint.common.view.pager.Transformers_Types
 import kotlinx.coroutines.flow.SharedFlow
 import java.io.File
 

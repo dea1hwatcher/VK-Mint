@@ -26,29 +26,29 @@ import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IDocsInteractor
 import com.vkmint.android.fragment.base.BaseFragment
 import com.vkmint.android.fragment.base.MenuAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.Document
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.Text
 import com.vkmint.android.model.menu.Item
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.place.PlaceUtil.goToPostCreation
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.AppTextUtils.getSizeString
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadDoc
 import com.vkmint.android.util.Utils.shareLink
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.CircleCounterButton
 import com.vkmint.android.view.LinkHelperTextView
-import com.vkmint.android.view.TouchImageView
+import com.vkmint.common.view.TouchImageView
 
 class DocPreviewFragment : BaseFragment(), MenuProvider {
     private var accountId = 0L
@@ -136,7 +136,7 @@ class DocPreviewFragment : BaseFragment(), MenuProvider {
         rootView?.findViewById<CircleCounterButton>(R.id.share_button)?.setOnClickListener {
             share()
         }
-        deleteOrAddButton?.setIcon(if (isMy) R.drawable.ic_outline_delete else R.drawable.plus)
+        deleteOrAddButton?.setIcon(if (isMy) com.vkmint.common.R.drawable.ic_outline_delete else com.vkmint.common.R.drawable.plus)
         return rootView
     }
 
@@ -296,12 +296,12 @@ class DocPreviewFragment : BaseFragment(), MenuProvider {
 
     private fun share() {
         val items: MutableList<Item> = ArrayList()
-        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         items.add(
             Item(

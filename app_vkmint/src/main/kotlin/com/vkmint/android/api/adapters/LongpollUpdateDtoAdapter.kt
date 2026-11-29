@@ -17,10 +17,10 @@ import com.vkmint.android.api.model.longpoll.ReactionMessageChangeUpdate
 import com.vkmint.android.api.model.longpoll.ReactionsUnreadInConversationUpdate
 import com.vkmint.android.api.model.longpoll.TypingMessageOrUploadingInConversationUpdate
 import com.vkmint.android.api.util.VKStringUtils
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement

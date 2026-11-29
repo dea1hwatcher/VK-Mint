@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<dev.ragnarok.filegallery.view.RoundCornerLinearView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.vkmint.common.view.RoundCornerLinearView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/search_root"
     android:layout_width="match_parent"
@@ -30,7 +30,7 @@
         android:src="@drawable/arrow_left"
         app:tint="?colorOnSurface" />
 
-    <dev.ragnarok.filegallery.view.MyAutoCompleteTextView
+    <com.vkmint.common.view.MyAutoCompleteTextView
         android:id="@+id/input"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -66,4 +66,4 @@
         android:padding="12dp"
         android:src="@drawable/dots_vertical"
         app:tint="?colorOnSurface" />
-</dev.ragnarok.filegallery.view.RoundCornerLinearView>
+</com.vkmint.common.view.RoundCornerLinearView>

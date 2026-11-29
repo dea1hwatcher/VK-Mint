@@ -17,9 +17,9 @@ import androidx.core.graphics.createBitmap
 import androidx.recyclerview.widget.RecyclerView
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.model.tags.TagOwner
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.orZero
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppTextUtils.pluralNumerical
 
 class TagOwnerAdapter(private var data: List<TagOwner>) :

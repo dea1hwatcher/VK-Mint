@@ -8,11 +8,11 @@ import com.vkmint.android.domain.interfaces.IMessagesRepository
 import com.vkmint.android.fragment.base.PlaceSupportPresenter
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.PersistentLogger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class LocalJsonToChatPresenter(

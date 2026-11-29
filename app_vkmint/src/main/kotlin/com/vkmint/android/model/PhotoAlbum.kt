@@ -4,10 +4,10 @@ import android.content.Context
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.R
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class PhotoAlbum : AbsModel, ISomeones {
     private val id: Int

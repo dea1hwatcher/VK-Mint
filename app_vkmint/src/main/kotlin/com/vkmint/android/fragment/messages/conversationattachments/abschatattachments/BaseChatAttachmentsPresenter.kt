@@ -3,7 +3,7 @@ package com.vkmint.android.fragment.messages.conversationattachments.abschatatta
 import android.os.Bundle
 import com.vkmint.android.domain.Repository
 import com.vkmint.android.fragment.base.PlaceSupportPresenter
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.coroutines.flow.Flow
 

@@ -1,7 +1,7 @@
 package dev.ragnarok.filegallery.settings.theme
 
 import androidx.annotation.StyleRes
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 
 class ThemeValue {
     val id: String

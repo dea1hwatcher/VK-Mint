@@ -35,7 +35,7 @@ import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar
 import com.vkmint.android.view.CommentContainer
 import com.vkmint.android.view.LinkHelperTextView
-import com.vkmint.android.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.WeakViewAnimatorAdapter
 
 class CommentsAdapter(
     context: Context,

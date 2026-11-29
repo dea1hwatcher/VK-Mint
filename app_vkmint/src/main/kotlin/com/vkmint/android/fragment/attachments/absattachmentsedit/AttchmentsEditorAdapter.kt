@@ -29,13 +29,13 @@ import com.vkmint.android.model.Poll
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.upload.Upload
-import com.vkmint.android.view.CircleRoadProgress
+import com.vkmint.common.view.CircleRoadProgress
 
 class AttchmentsEditorAdapter(
     items: MutableList<AttachmentEntry>,
@@ -112,11 +112,11 @@ class AttchmentsEditorAdapter(
         if (upload.hasThumbnail()) {
             with()
                 .load(upload.buildThumbnailUri())
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -127,11 +127,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -142,11 +142,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -156,11 +156,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -170,11 +170,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -187,11 +187,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -201,11 +201,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -215,11 +215,11 @@ class AttchmentsEditorAdapter(
         if (photoLink.nonNullNoEmpty()) {
             with()
                 .load(photoLink)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)
-            holder.photoImageView.setImageResource(R.drawable.background_gray)
+            holder.photoImageView.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 
@@ -247,7 +247,7 @@ class AttchmentsEditorAdapter(
         } else {
             with()
                 .load(market.thumb_photo)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         }
     }
@@ -259,7 +259,7 @@ class AttchmentsEditorAdapter(
         } else {
             with()
                 .load(market_album.photo?.getUrlForSize(PhotoSize.X, false))
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         }
     }
@@ -271,7 +271,7 @@ class AttchmentsEditorAdapter(
         } else {
             with()
                 .load(artist.getMaxPhoto())
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         }
     }
@@ -286,7 +286,7 @@ class AttchmentsEditorAdapter(
         holder.tvTitle.setText(R.string.photo)
         with()
             .load(photo.getUrlForSize(PhotoSize.X, false))
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         holder.photoImageView.setOnClickListener(null)
     }
@@ -295,7 +295,7 @@ class AttchmentsEditorAdapter(
         holder.tvTitle.text = video.title
         with()
             .load(video.image)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         holder.photoImageView.setOnClickListener(null)
     }
@@ -312,7 +312,7 @@ class AttchmentsEditorAdapter(
         } else {
             with()
                 .load(audio.thumb_image_big)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         }
         val audiostr = audio.artist + " - " + audio.title
@@ -323,7 +323,7 @@ class AttchmentsEditorAdapter(
     @SuppressLint("SetTextI18n")
     private fun bindPoll(holder: ViewHolder, poll: Poll) {
         with()
-            .load(R.drawable.background_gray)
+            .load(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         holder.tvTitle.text =
             holder.tvTitle.context.getString(R.string.poll) + " " + poll.question.orEmpty()
@@ -334,7 +334,7 @@ class AttchmentsEditorAdapter(
         val postImgUrl = post.findFirstImageCopiesInclude()
         if (postImgUrl.isNullOrEmpty()) {
             with()
-                .load(R.drawable.background_gray)
+                .load(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with()
@@ -353,7 +353,7 @@ class AttchmentsEditorAdapter(
                 .into(holder.photoImageView)
         } else {
             with()
-                .load(R.drawable.background_gray)
+                .load(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         }
         holder.photoImageView.setOnClickListener(null)
@@ -362,14 +362,14 @@ class AttchmentsEditorAdapter(
 
     private fun bindFwdMessages(holder: ViewHolder) {
         with()
-            .load(R.drawable.background_gray)
+            .load(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         holder.tvTitle.text = holder.tvTitle.context.getString(R.string.title_messages)
     }
 
     private fun bindWallReplies(holder: ViewHolder) {
         with()
-            .load(R.drawable.background_gray)
+            .load(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         holder.tvTitle.text = holder.tvTitle.context.getString(R.string.comments)
     }

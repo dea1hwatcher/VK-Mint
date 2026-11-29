@@ -17,10 +17,10 @@ import com.vkmint.android.fragment.base.PlaceSupportPresenter
 import com.vkmint.android.model.AccessIdPairModel
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.WallReply
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 

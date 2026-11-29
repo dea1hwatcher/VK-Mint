@@ -49,7 +49,7 @@
                     android:src="@drawable/close"
                     app:tint="?white_color_contrast_fix" />
 
-                <com.vkmint.android.view.CircleRoadProgress
+                <com.vkmint.common.view.CircleRoadProgress
                     android:id="@+id/progress"
                     android:layout_width="56dp"
                     android:layout_height="56dp"

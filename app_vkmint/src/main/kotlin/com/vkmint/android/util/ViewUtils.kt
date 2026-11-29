@@ -14,7 +14,7 @@ import com.squareup.picasso3.RequestCreator
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
 import com.vkmint.android.api.model.VKApiUser
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.MonochromeTransformation
 import com.vkmint.android.settings.CurrentTheme
@@ -81,7 +81,7 @@ object ViewUtils {
             }
 
             else -> return when (platform) {
-                VKApiUser.Platform.WEB -> R.drawable.web
+                VKApiUser.Platform.WEB -> com.vkmint.common.R.drawable.web
                 VKApiUser.Platform.MOBILE -> R.drawable.cellphone
                 VKApiUser.Platform.IPHONE, VKApiUser.Platform.IPAD -> R.drawable.apple
                 VKApiUser.Platform.WINDOWS, VKApiUser.Platform.WPHONE -> R.drawable.windows

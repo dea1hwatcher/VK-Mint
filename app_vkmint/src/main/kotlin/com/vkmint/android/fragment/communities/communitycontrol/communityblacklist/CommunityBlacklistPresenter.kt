@@ -13,7 +13,7 @@ import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
 import com.vkmint.android.model.Banned
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.findIndexByPredicate
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

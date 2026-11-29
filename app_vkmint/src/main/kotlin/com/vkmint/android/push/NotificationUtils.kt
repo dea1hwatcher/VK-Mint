@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory
 import android.os.Bundle
 import androidx.annotation.DrawableRes
 import com.squareup.picasso3.Transformation
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.ImageHelper.getRoundedBitmap
 import com.vkmint.android.settings.CurrentTheme

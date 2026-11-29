@@ -21,12 +21,12 @@ import com.vkmint.android.api.ProxyUtil
 import dev.ragnarok.fenrir.module.FFmpegOkhttp
 import com.vkmint.android.settings.IProxySettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.CoverSafeResize
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.CoverSafeResize
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.UncompressDefaultInterceptor
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.view.natives.animation.AnimationNetworkCache
-import com.vkmint.android.view.natives.animation.ThorVGLottieNetworkCache
+import com.vkmint.common.view.natives.animation.AnimationNetworkCache
+import com.vkmint.common.view.natives.animation.ThorVGLottieNetworkCache
 import okhttp3.Cache
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient

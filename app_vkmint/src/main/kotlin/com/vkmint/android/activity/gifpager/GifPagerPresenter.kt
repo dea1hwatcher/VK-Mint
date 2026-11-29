@@ -9,7 +9,7 @@ import com.vkmint.android.fragment.docs.absdocumentpreview.BaseDocumentPresenter
 import com.vkmint.android.model.Document
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadDoc
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 
 class GifPagerPresenter(
     accountId: Long,

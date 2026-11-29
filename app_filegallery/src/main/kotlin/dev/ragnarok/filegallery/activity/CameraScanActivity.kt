@@ -1,5 +1,7 @@
 package dev.ragnarok.filegallery.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -52,16 +54,16 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import dev.ragnarok.fenrir.module.ZXingWrapper
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.activity.slidr.Slidr
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrConfig
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.settings.CurrentTheme
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppPerms
 import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsResultAbs
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
 

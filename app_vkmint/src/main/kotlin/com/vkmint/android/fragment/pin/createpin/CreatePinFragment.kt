@@ -16,10 +16,10 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.view.KeyboardView
-import com.vkmint.android.view.KeyboardView.OnKeyboardClickListener
+import com.vkmint.common.view.KeyboardView
+import com.vkmint.common.view.KeyboardView.OnKeyboardClickListener
 
 class CreatePinFragment : BaseMvpFragment<CreatePinPresenter, ICreatePinView>(), ICreatePinView,
     OnKeyboardClickListener, BackPressCallback {
@@ -103,7 +103,7 @@ class CreatePinFragment : BaseMvpFragment<CreatePinPresenter, ICreatePinView>(),
 
     override fun displayErrorAnimation() {
         if (mValuesRoot != null) {
-            val animation = AnimationUtils.loadAnimation(requireActivity(), R.anim.anim_invalid_pin)
+            val animation = AnimationUtils.loadAnimation(requireActivity(), com.vkmint.common.R.anim.anim_invalid_pin)
             mValuesRoot?.startAnimation(animation)
         }
     }

@@ -35,8 +35,8 @@ import com.vkmint.android.model.feedback.MentionFeedback
 import com.vkmint.android.model.feedback.PostPublishFeedback
 import com.vkmint.android.model.feedback.ReplyCommentFeedback
 import com.vkmint.android.model.feedback.UsersFeedback
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils
@@ -765,7 +765,7 @@ class FeedbackViewBinder(
         showFirstUserAvatarOnImageView(notification.owners, holder.uAvatar)
         holder.uInfo.visibility = View.GONE
         holder.uTime.text = AppTextUtils.getDateFromUnixTime(notification.date)
-        holder.uChangable.setIcon(R.drawable.plus)
+        holder.uChangable.setIcon(com.vkmint.common.R.drawable.plus)
         holder.ivAttachment.visibility = View.GONE
         user?.ownerId?.let { solveOwnerOpenByAvatar(holder.uAvatar, it) }
     }
@@ -812,7 +812,7 @@ class FeedbackViewBinder(
         showFirstUserAvatarOnImageView(owners, holder.uAvatar)
         holder.uInfo.visibility = View.GONE
         holder.uTime.text = AppTextUtils.getDateFromUnixTime(notification.date)
-        holder.uChangable.setIcon(R.drawable.plus)
+        holder.uChangable.setIcon(com.vkmint.common.R.drawable.plus)
         holder.ivAttachment.visibility = View.GONE
         user?.ownerId?.let { solveOwnerOpenByAvatar(holder.uAvatar, it) }
     }
@@ -905,7 +905,7 @@ class FeedbackViewBinder(
         holder.uName.setText(spannable, TextView.BufferType.SPANNABLE)
         holder.uTime.text = AppTextUtils.getDateFromUnixTime(notification.date)
         holder.uInfo.visibility = View.GONE
-        holder.uChangable.setIcon(R.drawable.share)
+        holder.uChangable.setIcon(com.vkmint.common.R.drawable.share)
         showFirstUserAvatarOnImageView(notification.owners, holder.uAvatar)
         setupAttachmentViewWithPhoto(notification.what as Photo, holder.ivAttachment)
         user?.ownerId?.let { solveOwnerOpenByAvatar(holder.uAvatar, it) }
@@ -931,7 +931,7 @@ class FeedbackViewBinder(
         holder.uName.setText(spannable, TextView.BufferType.SPANNABLE)
         holder.uInfo.visibility = View.GONE
         holder.uTime.text = AppTextUtils.getDateFromUnixTime(notification.date)
-        holder.uChangable.setIcon(R.drawable.share)
+        holder.uChangable.setIcon(com.vkmint.common.R.drawable.share)
         showFirstUserAvatarOnImageView(notification.owners, holder.uAvatar)
         setupAttachmentViewWithVideo(notification.what as Video, holder.ivAttachment)
         user?.ownerId?.let { solveOwnerOpenByAvatar(holder.uAvatar, it) }
@@ -966,7 +966,7 @@ class FeedbackViewBinder(
         holder.uInfo.setText(spannable, TextView.BufferType.SPANNABLE)
         showFirstUserAvatarOnImageView(notification.owners, holder.uAvatar)
         holder.uTime.text = AppTextUtils.getDateFromUnixTime(notification.date)
-        holder.uChangable.setIcon(R.drawable.share)
+        holder.uChangable.setIcon(com.vkmint.common.R.drawable.share)
         val firstAttachmentUrl = post.findFirstImageCopiesInclude()
         holder.ivAttachment.visibility =
             if (firstAttachmentUrl.isNullOrEmpty()) View.GONE else View.VISIBLE

@@ -13,15 +13,15 @@ import com.vkmint.android.db.interfaces.IPhotosStorage
 import com.vkmint.android.db.model.PhotoPatch
 import com.vkmint.android.db.model.entity.PhotoDboEntity
 import com.vkmint.android.db.model.entity.PhotoSizeEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.criteria.PhotoCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -107,14 +107,13 @@ internal class PhotosStorage(base: AppStorages) : AbsStorage(base), IPhotosStora
             val uri = getPhotosExtendedContentUriFor(criteria.accountId)
             val cursor = context.contentResolver.query(uri, null, selection, null, orderBy)
             val photos = ArrayList<PhotoDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    photos.add(mapPhotoDbo(cursor))
+                    photos.add(mapPhotoDbo(c))
                 }
-                cursor.close()
             }
             emit(photos)
         }
@@ -128,14 +127,13 @@ internal class PhotosStorage(base: AppStorages) : AbsStorage(base), IPhotosStora
             val uri = getPhotosContentUriFor(criteria.accountId)
             val cursor = context.contentResolver.query(uri, null, selection, null, orderBy)
             val photos = ArrayList<PhotoDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    photos.add(mapPhotoDbo(cursor))
+                    photos.add(mapPhotoDbo(c))
                 }
-                cursor.close()
             }
             emit(photos)
         }

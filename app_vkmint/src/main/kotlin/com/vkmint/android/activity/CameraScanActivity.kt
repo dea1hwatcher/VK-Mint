@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -51,18 +53,18 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.activity.slidr.Slidr
-import com.vkmint.android.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
 import com.vkmint.android.listener.ActivityFuturesListener
 import dev.ragnarok.fenrir.module.ZXingWrapper
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsResultAbs
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
 

@@ -64,7 +64,7 @@ class LocalPhotoAlbumsAdapter(
                 .load(uri)
                 .tag(PICASSO_TAG)
                 .memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.image)
         }
         holder.itemView.setOnClickListener {

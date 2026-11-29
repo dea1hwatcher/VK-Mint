@@ -16,7 +16,7 @@ import com.vkmint.android.dialog.base.AccountDependencyDialogFragment
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IDatabaseInteractor
 import com.vkmint.android.fragment.search.filteredit.FilterEditFragment
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.database.University
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 

@@ -2,9 +2,9 @@ package com.vkmint.android.fragment.search.options
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.orZero
-import com.vkmint.android.readObjectInteger
-import com.vkmint.android.writeObjectInteger
+import com.vkmint.common.orZero
+import com.vkmint.common.readObjectInteger
+import com.vkmint.common.writeObjectInteger
 
 class SimpleNumberOption : BaseOption {
     var value: Int? = null

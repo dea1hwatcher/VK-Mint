@@ -1,5 +1,7 @@
 package com.vkmint.android.fragment.audio.catalog_v2.sections.holders
 
+import com.vkmint.android.view.natives.animation.fromVKVideo
+
 import android.content.Context
 import android.view.View
 import android.widget.ImageView
@@ -9,17 +11,17 @@ import com.vkmint.android.R
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.place.PlaceFactory.getVideoPreviewPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import com.vkmint.android.view.VideoServiceIcons.getIconByType
-import com.vkmint.android.view.natives.animation.AnimatedShapeableImageView
-import com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
 
 class VideoViewHolder(itemView: View) : IViewHolder(itemView) {
     val card: View = itemView.findViewById(R.id.card_view)
@@ -65,7 +67,7 @@ class VideoViewHolder(itemView: View) : IViewHolder(itemView) {
                         if (photoUrl.nonNullNoEmpty()) {
                             PicassoInstance.with()
                                 .load(photoUrl)
-                                .placeholder(R.drawable.background_gray)
+                                .placeholder(com.vkmint.common.R.drawable.background_gray)
                                 .tag(Constants.PICASSO_TAG)
                                 .into(image)
                         } else {

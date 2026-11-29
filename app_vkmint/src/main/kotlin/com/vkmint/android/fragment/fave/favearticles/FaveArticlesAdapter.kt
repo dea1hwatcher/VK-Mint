@@ -11,7 +11,7 @@ import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.Article
 import com.vkmint.android.model.Photo
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.ViewUtils.displayAvatar
 

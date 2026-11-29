@@ -5,8 +5,8 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
 import dev.ragnarok.filegallery.api.adapters.PhotoDtoAdapter
-import dev.ragnarok.filegallery.getBoolean
-import dev.ragnarok.filegallery.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 import kotlinx.serialization.Serializable
 
 @Keep

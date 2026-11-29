@@ -3,7 +3,7 @@ package dev.ragnarok.filegallery.util
 import android.content.Context
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.api.rest.HttpException
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import java.io.InterruptedIOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException

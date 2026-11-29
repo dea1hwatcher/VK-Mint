@@ -196,7 +196,6 @@
     <string name="offline">Не в сети</string>
     <string name="offline_hidden">Не в сети: скрыто</string>
 
-
     <string name="notif_setting_title">Уведомления</string>
     <string name="notifications_sync">Синхронизировать из ВК</string>
 
@@ -451,7 +450,6 @@
     <string name="and_users_count_more">и ещё %1$d человек</string>
     <string name="from_date">от %1$s</string>
     <string name="for_post">к записи</string>
-
 
     <string name="keyword_for">к</string>
     <string name="liked_your_photo_without_photo">оценил Вашу</string>
@@ -887,7 +885,6 @@
     <string name="description_hint">Описание</string>
     <string name="finish">Завершить</string>
     <string name="photos_can_be_added_only_to_editors_and_administrators">Фотографии могут добавлять только редакторы и администраторы</string>
-    <string name="button_back">Назад</string>
     <string name="enter_main_album_info">Основная информация</string>
     <string name="title_hint">Название</string>
     <string name="who_can_have_access">Кому разрешен доступ?</string>

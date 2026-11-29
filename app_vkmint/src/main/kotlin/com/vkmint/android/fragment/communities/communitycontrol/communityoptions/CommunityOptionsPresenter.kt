@@ -59,7 +59,7 @@ class CommunityOptionsPresenter(
                 if (community.communityType != VKApiCommunity.Type.PAGE) settings.category
                     ?.getObjectId() else null,
                 if (community.communityType == VKApiCommunity.Type.PAGE) settings.dateCreated
-                    ?.let { SimpleDateFormat("dd.mm.yyyy", Utils.appLocale).format(it) } else null,
+                    ?.let { SimpleDateFormat("dd.MM.yyyy", Utils.appLocale).format(it) } else null,
                 settings.age, mObsceneFilter, mObsceneStopWords, mObsceneStopWordsText
             )
                 .fromIOToMain({ onEditComplete() }, {

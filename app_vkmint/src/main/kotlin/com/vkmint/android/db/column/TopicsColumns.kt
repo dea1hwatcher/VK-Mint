@@ -3,7 +3,7 @@ package com.vkmint.android.db.column
 import android.content.ContentValues
 import android.provider.BaseColumns
 import com.vkmint.android.api.model.VKApiTopic
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 object TopicsColumns : BaseColumns {
     const val TABLENAME = "topics"

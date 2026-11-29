@@ -10,15 +10,34 @@ import java.util.Locale
 
 object AppTextUtils {
     private const val ONE_DAY_SEC = (24 * 60 * 60).toLong()
-    private val DATE = Date()
 
-    private var SHORT_DATE = SimpleDateFormat("HH:mm", Utils.appLocale)
-    private var FULL_LITTLE_DATE = SimpleDateFormat("dd.MM.yy HH:mm", Utils.appLocale)
+    @Volatile
+    private var dateLocale: Locale? = Utils.appLocale
 
+    private class LocalizedDateFormat(private val pattern: String) {
+        private val threadLocal = object : ThreadLocal<Pair<Locale?, SimpleDateFormat>>() {
+            override fun initialValue(): Pair<Locale?, SimpleDateFormat> {
+                val loc = dateLocale
+                return Pair(loc, SimpleDateFormat(pattern, loc))
+            }
+        }
+
+        fun format(unixTimeSeconds: Long): String {
+            val currentLocale = dateLocale
+            var entry = threadLocal.get()
+            if (entry == null || entry.first != currentLocale) {
+                entry = Pair(currentLocale, SimpleDateFormat(pattern, currentLocale))
+                threadLocal.set(entry)
+            }
+            return entry.second.format(Date(unixTimeSeconds * 1000))
+        }
+    }
+
+    private val SHORT_DATE = LocalizedDateFormat("HH:mm")
+    private val FULL_LITTLE_DATE = LocalizedDateFormat("dd.MM.yy HH:mm")
 
     fun updateDateLang(locale: Locale?) {
-        SHORT_DATE = SimpleDateFormat("HH:mm", locale)
-        FULL_LITTLE_DATE = SimpleDateFormat("dd.MM.yy HH:mm", locale)
+        dateLocale = locale
     }
 
     /**
@@ -31,26 +50,25 @@ object AppTextUtils {
         val calendar = Calendar.getInstance()
         calendar[calendar[Calendar.YEAR], calendar[Calendar.MONTH], calendar[Calendar.DATE], 0, 0] =
             0
-        DATE.time = unixTime * 1000
         val startToday = calendar.timeInMillis / 1000
         val startTomorrow = startToday + ONE_DAY_SEC
         val startOfDayAfterTomorrow = startTomorrow + ONE_DAY_SEC
         val startOfYesterday = startToday - ONE_DAY_SEC
         if (unixTime in startToday until startTomorrow) {
-            return SHORT_DATE.format(DATE)
+            return SHORT_DATE.format(unixTime)
         }
         if (unixTime in startOfYesterday until startToday) {
             return context.getString(
                 R.string.formatted_date_yesterday_clean,
-                SHORT_DATE.format(DATE)
+                SHORT_DATE.format(unixTime)
             )
         }
         return if (unixTime in startTomorrow until startOfDayAfterTomorrow) {
             context.getString(
                 R.string.formatted_date_tomorrow_clean,
-                SHORT_DATE.format(DATE)
+                SHORT_DATE.format(unixTime)
             )
-        } else FULL_LITTLE_DATE.format(DATE)
+        } else FULL_LITTLE_DATE.format(unixTime)
     }
 
     fun pluralNumerical(

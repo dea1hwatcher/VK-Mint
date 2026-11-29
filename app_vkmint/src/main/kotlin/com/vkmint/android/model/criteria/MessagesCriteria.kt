@@ -1,6 +1,6 @@
 package com.vkmint.android.model.criteria
 
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 class MessagesCriteria(val accountId: Long, val peerId: Long) : Criteria() {
     var startCmId: Int? = null

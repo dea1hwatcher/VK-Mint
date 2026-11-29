@@ -3,7 +3,7 @@ package com.vkmint.android.settings
 import android.content.Context
 import androidx.core.content.edit
 import de.maxr1998.modernpreferences.PreferenceScreen
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.model.DrawerCategory
 import com.vkmint.android.model.SwitchableCategory
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject

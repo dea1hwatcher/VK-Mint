@@ -8,10 +8,10 @@ import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
 import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
-import com.vkmint.android.readObjectLong
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeObjectLong
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readObjectLong
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeObjectLong
+import com.vkmint.common.writeTypedObjectCompat
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
 

@@ -24,9 +24,9 @@ import com.vkmint.android.activity.VideoSelectActivity
 import com.vkmint.android.db.model.AttachmentsTypes
 import com.vkmint.android.fragment.base.BaseMvpBottomSheetDialogFragment
 import com.vkmint.android.fragment.poll.createpoll.CreatePollDialogFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.LocalPhoto

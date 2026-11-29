@@ -20,14 +20,14 @@ import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.search.criteria.BaseSearchCriteria
 import com.vkmint.android.fragment.search.filteredit.FilterEditFragment
 import com.vkmint.android.fragment.search.options.BaseOption
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.MySearchView.OnBackButtonClickListener
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnBackButtonClickListener
 import kotlin.math.max
 
 abstract class AbsSearchFragment<P : AbsSearchPresenter<V, *, T, *>, V : IBaseSearchView<T>, T, A : RecyclerView.Adapter<*>> :
@@ -133,7 +133,7 @@ abstract class AbsSearchFragment<P : AbsSearchPresenter<V, *, T, *>, V : IBaseSe
                 }
             }
         })
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setLeftIconTint(CurrentTheme.getColorPrimary(requireActivity()))
 
         recyclerView = root.findViewById(R.id.list)

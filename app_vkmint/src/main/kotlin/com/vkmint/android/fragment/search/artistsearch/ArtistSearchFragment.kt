@@ -8,7 +8,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.api.model.VKApiArtist
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.ArtistSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AudioArtist
 
 class ArtistSearchFragment :

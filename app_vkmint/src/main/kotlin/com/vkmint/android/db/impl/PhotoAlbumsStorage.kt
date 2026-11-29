@@ -10,14 +10,14 @@ import com.vkmint.android.db.interfaces.IPhotoAlbumsStorage
 import com.vkmint.android.db.model.entity.PhotoAlbumDboEntity
 import com.vkmint.android.db.model.entity.PhotoSizeEntity
 import com.vkmint.android.db.model.entity.PrivacyEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.criteria.PhotoAlbumsCriteria
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -37,11 +37,10 @@ internal class PhotoAlbumsStorage(base: AppStorages) : AbsStorage(base), IPhotoA
             val uri = getPhotoAlbumsContentUriFor(accountId)
             val cursor = context.contentResolver.query(uri, null, where, args, null)
             var album: PhotoAlbumDboEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    album = mapAlbum(cursor)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    album = mapAlbum(c)
                 }
-                cursor.close()
             }
             emit(album)
         }
@@ -58,14 +57,13 @@ internal class PhotoAlbumsStorage(base: AppStorages) : AbsStorage(base), IPhotoA
                 null
             )
             val data: MutableList<PhotoAlbumDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    data.add(mapAlbum(cursor))
+                    data.add(mapAlbum(c))
                 }
-                cursor.close()
             }
             emit(data)
         }

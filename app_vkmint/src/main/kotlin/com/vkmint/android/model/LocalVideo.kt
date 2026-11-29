@@ -4,8 +4,8 @@ import android.net.Uri
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.core.net.toUri
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 
 class LocalVideo : Parcelable, Comparable<LocalVideo>, ISelectable {
     val id: Long

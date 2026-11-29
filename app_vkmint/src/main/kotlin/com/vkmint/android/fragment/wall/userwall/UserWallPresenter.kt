@@ -23,7 +23,7 @@ import com.vkmint.android.domain.interfaces.IWallsRepository
 import com.vkmint.android.fragment.friends.friendstabs.FriendsTabsFragment
 import com.vkmint.android.fragment.wall.AbsWallPresenter
 import com.vkmint.android.fragment.wall.IWallView
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.FriendsCounters
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Peer
@@ -36,8 +36,8 @@ import com.vkmint.android.model.criteria.WallCriteria
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.fenrir.module.parcel.ParcelFlags
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.ShortcutUtils.createWallShortcutRx
 import com.vkmint.android.util.Utils.singletonArrayList

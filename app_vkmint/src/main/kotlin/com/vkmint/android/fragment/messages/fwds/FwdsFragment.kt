@@ -17,7 +17,7 @@ import com.vkmint.android.fragment.base.AttachmentsViewBinder.VoiceActionListene
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter.OnMessageActionListener
-import com.vkmint.android.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableArrayListCompat
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.Keyboard
 import com.vkmint.android.model.LastReadId

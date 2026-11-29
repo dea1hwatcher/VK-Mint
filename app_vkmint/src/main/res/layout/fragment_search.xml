@@ -24,7 +24,7 @@
             app:subtitleTextAppearance="@style/TextAppearance.Material3.BodySmall"
             app:titleTextAppearance="@style/TextAppearance.Toolbar.Title" />
 
-        <com.vkmint.android.view.MySearchView
+        <com.vkmint.common.view.MySearchView
             android:id="@+id/searchview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

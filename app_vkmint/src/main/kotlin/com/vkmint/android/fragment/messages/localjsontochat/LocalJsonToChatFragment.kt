@@ -18,28 +18,28 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter.OnMessageActionListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Keyboard
 import com.vkmint.android.model.LastReadId
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import kotlin.math.max
 
 class LocalJsonToChatFragment :
@@ -121,7 +121,7 @@ class LocalJsonToChatFragment :
     @DrawableRes
     private fun is_select(@DrawableRes res: Int, id: Int, selected: Int): Int {
         if (id == selected) {
-            return R.drawable.check
+            return com.vkmint.common.R.drawable.check
         }
         return res
     }
@@ -132,7 +132,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 0,
                 getString(R.string.json_all_messages),
-                is_select(R.drawable.close, 0, last_selected),
+                is_select(com.vkmint.common.R.drawable.close, 0, last_selected),
                 false
             )
         )
@@ -148,7 +148,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 2,
                 getString(R.string.videos),
-                is_select(R.drawable.video, 2, last_selected),
+                is_select(com.vkmint.common.R.drawable.video, 2, last_selected),
                 true
             )
         )
@@ -164,7 +164,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 4,
                 getString(R.string.music),
-                is_select(R.drawable.song, 4, last_selected),
+                is_select(com.vkmint.common.R.drawable.song, 4, last_selected),
                 true
             )
         )
@@ -172,7 +172,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 5,
                 getString(R.string.links),
-                is_select(R.drawable.web, 5, last_selected),
+                is_select(com.vkmint.common.R.drawable.web, 5, last_selected),
                 true
             )
         )
@@ -188,7 +188,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 7,
                 getString(R.string.playlist),
-                is_select(R.drawable.audio_player, 7, last_selected),
+                is_select(com.vkmint.common.R.drawable.audio_player, 7, last_selected),
                 true
             )
         )
@@ -204,7 +204,7 @@ class LocalJsonToChatFragment :
             OptionRequest(
                 9,
                 getString(R.string.posts),
-                is_select(R.drawable.about_writed, 9, last_selected),
+                is_select(com.vkmint.common.R.drawable.about_writed, 9, last_selected),
                 true
             )
         )

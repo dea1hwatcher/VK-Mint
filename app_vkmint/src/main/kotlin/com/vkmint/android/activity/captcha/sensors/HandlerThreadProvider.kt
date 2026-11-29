@@ -30,12 +30,17 @@ internal class HandlerThreadProvider(val name: String) {
 
     fun release() {
         handlerThread ?: run {
-            subscribersCount.decrementAndGet()
+            subscribersCount.set(0)
             return
         }
         synchronized(this) {
-            if (subscribersCount.decrementAndGet() == 0) {
-                handlerThread?.quit()
+            handlerThread ?: run {
+                subscribersCount.set(0)
+                return
+            }
+            if (subscribersCount.decrementAndGet() <= 0) {
+                subscribersCount.set(0)
+                handlerThread?.quitSafely()
                 handlerThread = null
             }
         }

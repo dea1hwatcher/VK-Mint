@@ -16,8 +16,8 @@ import com.vkmint.android.api.model.feedback.VKApiUsersFeedback
 import com.vkmint.android.api.model.interfaces.VKApiAttachment
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import kotlin.math.abs
 
 class VKOwnIds {

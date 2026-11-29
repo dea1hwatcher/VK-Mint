@@ -17,7 +17,7 @@ import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.communities.communitycontrol.communityban.CommunityBannedAdapter
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.criteria.PeopleSearchCriteria
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.model.Banned
 import com.vkmint.android.model.Owner

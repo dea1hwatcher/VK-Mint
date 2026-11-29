@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.os.Bundle
 import com.vkmint.android.Extra
 import com.vkmint.android.R

@@ -15,7 +15,7 @@ import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class LocalAudioAlbumsAdapter(
     context: Context,
@@ -99,7 +99,7 @@ class LocalAudioAlbumsAdapter(
             }
         } else {
             if (isSelected) {
-                holder.selected.setImageResource(R.drawable.theme_select)
+                holder.selected.setImageResource(com.vkmint.common.R.drawable.theme_select)
             }
         }
     }

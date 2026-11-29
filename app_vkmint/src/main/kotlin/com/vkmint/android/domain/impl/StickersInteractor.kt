@@ -19,8 +19,8 @@ import com.vkmint.android.domain.mappers.MapUtil.mapAllMutable
 import com.vkmint.android.model.Sticker
 import com.vkmint.android.model.Sticker.LocalSticker
 import com.vkmint.android.model.StickerSet
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.hasReadStoragePermissionSimple
 import com.vkmint.android.util.Utils.getCachedMyStickers

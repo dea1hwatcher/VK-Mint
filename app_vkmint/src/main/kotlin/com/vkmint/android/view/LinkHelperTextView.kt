@@ -25,17 +25,19 @@ import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.LinkSpan
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.place.PlaceFactory.getExternalLinkPlace
 import com.vkmint.android.settings.AppPrefs
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.ClickableForegroundColorSpan
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.android.util.coroutines.CoroutinesUtils.coroutineExceptionHandlerEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromScopeToMain
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -531,10 +533,12 @@ class LinkHelperTextView : WrapWidthTextView, ClickableForegroundColorSpan.OnHas
 
         private val linkResolveScheduler =
             CoroutineScope(
-                ScheduledThreadPoolExecutor(
-                    2,
-                    ThreadPoolExecutor.DiscardPolicy()
-                ).asCoroutineDispatcher()
+                SupervisorJob() +
+                    ScheduledThreadPoolExecutor(
+                        2,
+                        ThreadPoolExecutor.DiscardPolicy()
+                    ).asCoroutineDispatcher() +
+                    coroutineExceptionHandlerEmpty
             )
     }
 }

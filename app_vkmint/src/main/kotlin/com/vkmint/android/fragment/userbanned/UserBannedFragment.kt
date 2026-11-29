@@ -23,12 +23,12 @@ import com.vkmint.android.activity.selectprofiles.SelectProfilesActivity.Compani
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.friends.friendstabs.FriendsTabsFragment
 import com.vkmint.android.fragment.search.peoplesearch.PeopleAdapter
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.SelectProfileCriteria
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.getFriendsFollowersPlace
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme

@@ -27,9 +27,9 @@ import com.vkmint.android.media.voice.IVoicePlayer.IErrorListener
 import com.vkmint.android.media.voice.IVoicePlayer.IPlayerStatusListener
 import com.vkmint.android.model.ProxyConfig
 import com.vkmint.android.model.VoiceMessage
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.Utils.firstNonEmptyString
 import com.vkmint.android.util.Utils.getExoPlayerFactory
 import com.vkmint.android.util.Utils.makeMediaItem

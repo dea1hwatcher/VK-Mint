@@ -15,7 +15,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.android.material.textview.MaterialTextView
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 
 class BottomSheetErrorDialog : BottomSheetDialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {

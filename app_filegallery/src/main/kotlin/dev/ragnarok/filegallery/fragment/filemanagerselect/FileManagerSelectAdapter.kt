@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso3.Picasso
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import dev.ragnarok.filegallery.model.FileItemSelect
 import dev.ragnarok.filegallery.picasso.PicassoInstance
 import dev.ragnarok.filegallery.util.AppTextUtils.pluralNumerical

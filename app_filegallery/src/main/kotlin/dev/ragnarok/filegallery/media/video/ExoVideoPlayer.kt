@@ -14,7 +14,7 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.media.video.IVideoPlayer.IUpdatePlayListener
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.util.Utils
 import java.lang.ref.WeakReference
 

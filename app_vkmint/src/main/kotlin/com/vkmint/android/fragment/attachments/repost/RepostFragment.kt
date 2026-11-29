@@ -14,7 +14,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.attachments.absattachmentsedit.AbsAttachmentsEditFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Post
 import com.vkmint.android.settings.Settings
 import kotlin.math.max

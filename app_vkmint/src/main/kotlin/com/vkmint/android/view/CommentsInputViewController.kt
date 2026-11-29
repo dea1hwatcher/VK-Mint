@@ -13,7 +13,7 @@ import android.widget.TextView
 import androidx.core.view.isEmpty
 import com.google.android.material.textfield.TextInputEditText
 import com.vkmint.android.R
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils
 import com.vkmint.android.view.emoji.EmojiconsPopup

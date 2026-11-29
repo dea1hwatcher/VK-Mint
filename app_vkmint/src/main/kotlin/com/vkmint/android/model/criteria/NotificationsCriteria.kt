@@ -1,7 +1,7 @@
 package com.vkmint.android.model.criteria
 
 import com.vkmint.android.db.DatabaseIdRange
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 class NotificationsCriteria(val accountId: Long) : Criteria() {
     var range: DatabaseIdRange? = null

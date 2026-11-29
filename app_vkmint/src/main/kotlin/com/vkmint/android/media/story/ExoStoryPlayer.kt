@@ -12,11 +12,11 @@ import com.vkmint.android.media.story.IStoryPlayer.IStatus
 import com.vkmint.android.media.story.IStoryPlayer.IStatusChangeListener
 import com.vkmint.android.model.ProxyConfig
 import com.vkmint.android.model.VideoSize
-import com.vkmint.android.orZero
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.orZero
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.Utils.getExoPlayerFactory
 import com.vkmint.android.util.Utils.makeMediaItem
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.repeatUntil
 import kotlinx.coroutines.Dispatchers

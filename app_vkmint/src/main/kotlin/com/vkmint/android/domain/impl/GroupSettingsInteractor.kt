@@ -21,7 +21,7 @@ import com.vkmint.android.model.GroupSettings
 import com.vkmint.android.model.IdOption
 import com.vkmint.android.model.Manager
 import com.vkmint.android.model.User
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.findById
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.Utils.listEmptyIfNull

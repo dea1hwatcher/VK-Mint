@@ -25,7 +25,7 @@ import com.vkmint.android.fragment.base.AttachmentsViewBinder.VoiceActionListene
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter.OnMessageActionListener
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
@@ -37,7 +37,7 @@ import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceFactory.getMessagesLookupPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
 import java.lang.ref.WeakReference
 

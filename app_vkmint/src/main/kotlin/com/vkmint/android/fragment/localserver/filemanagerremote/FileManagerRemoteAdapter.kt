@@ -25,10 +25,10 @@ import dev.ragnarok.fenrir.module.FenrirNative
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils.pluralNumerical
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class FileManagerRemoteAdapter(context: Context, private var data: List<FileRemote>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -120,7 +120,7 @@ class FileManagerRemoteAdapter(context: Context, private var data: List<FileRemo
     ) {
         if (audio.id != currAudio?.id || audio.owner_Id != currAudio?.ownerId) {
             if (holder.visual.drawable is Animatable || holder.visual.drawable == null) {
-                holder.visual.setImageResource(R.drawable.song)
+                holder.visual.setImageResource(com.vkmint.common.R.drawable.song)
                 holder.icon.clearColorFilter()
             }
             return

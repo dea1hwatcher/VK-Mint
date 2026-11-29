@@ -25,27 +25,27 @@ import androidx.viewpager2.widget.ViewPager2
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
-import com.vkmint.android.activity.slidr.model.SlidrPosition
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.fragment.docs.absdocumentpreview.AbsDocumentPreviewActivity
-import com.vkmint.android.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableArrayListCompat
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.model.Document
 import com.vkmint.android.model.PhotoSize
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.fenrir.module.parcel.ParcelFlags
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.Utils
 import com.vkmint.android.view.CircleCounterButton
-import com.vkmint.android.view.TouchImageView
+import com.vkmint.common.view.TouchImageView
 
 class GifPagerActivity : AbsDocumentPreviewActivity<GifPagerPresenter, IGifPagerView>(),
     IGifPagerView, PlaceProvider, ActivityFuturesListener {
@@ -292,7 +292,7 @@ class GifPagerActivity : AbsDocumentPreviewActivity<GifPagerPresenter, IGifPager
     }
 
     override fun setupAddRemoveButton(addEnable: Boolean) {
-        mButtonAddOrDelete?.setIcon(if (addEnable) R.drawable.plus else R.drawable.ic_outline_delete)
+        mButtonAddOrDelete?.setIcon(if (addEnable) com.vkmint.common.R.drawable.plus else com.vkmint.common.R.drawable.ic_outline_delete)
     }
 
     inner class Holder internal constructor(rootView: View) : RecyclerView.ViewHolder(rootView) {

@@ -9,11 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.StickerSet
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.view.emoji.EmojiconsPopup.OnStickerClickedListener
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class StickersAdapter(context: Context, private val stickers: StickerSet) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {

@@ -5,7 +5,7 @@ import com.vkmint.android.fragment.base.core.AbsPresenter
 import com.vkmint.android.model.DrawerCategory
 import com.vkmint.android.model.DrawerType
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.swap
+import com.vkmint.common.swap
 
 class DrawerEditPresenter(@DrawerType private val drawerType: Int) :
     AbsPresenter<IDrawerEditView>() {

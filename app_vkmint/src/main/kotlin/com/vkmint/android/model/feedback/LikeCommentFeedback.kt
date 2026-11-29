@@ -9,8 +9,8 @@ import com.vkmint.android.model.ParcelableModelWrapper.Companion.readModel
 import com.vkmint.android.model.ParcelableModelWrapper.Companion.writeModel
 import com.vkmint.android.model.ParcelableOwnerWrapper.Companion.readOwners
 import com.vkmint.android.model.ParcelableOwnerWrapper.Companion.writeOwners
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class LikeCommentFeedback : Feedback {
     var liked: Comment? = null

@@ -1,6 +1,6 @@
 package com.vkmint.android.api.util
 
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 /**
  * Helper class for join collections to strings

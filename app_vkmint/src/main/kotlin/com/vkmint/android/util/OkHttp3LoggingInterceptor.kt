@@ -1,8 +1,10 @@
 package com.vkmint.android.util
 
+import com.vkmint.common.util.Logger
+
 import com.vkmint.android.api.auth.AuthFailurePolicy
-import com.vkmint.android.kJson
-import com.vkmint.android.kJsonNotPretty
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonNotPretty
 import dev.ragnarok.fenrir.module.zstd.ZstdJni.zstdDecompress
 import kotlinx.serialization.msgpack.MsgPack
 import okhttp3.Headers

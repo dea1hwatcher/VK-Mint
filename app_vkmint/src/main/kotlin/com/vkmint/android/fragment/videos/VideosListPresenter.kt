@@ -13,7 +13,7 @@ import com.vkmint.android.domain.interfaces.IVideosInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.IUploadManager
 import com.vkmint.android.upload.IUploadManager.IProgressUpdate
@@ -27,8 +27,8 @@ import com.vkmint.android.util.FindAtWithContent
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.Utils.safeCheck
-import com.vkmint.android.util.coroutines.CancelableJob
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

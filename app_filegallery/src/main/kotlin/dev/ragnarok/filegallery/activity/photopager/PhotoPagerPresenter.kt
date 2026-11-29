@@ -23,12 +23,12 @@ import dev.ragnarok.filegallery.activity.CameraScanActivity
 import dev.ragnarok.filegallery.fragment.base.RxSupportPresenter
 import dev.ragnarok.filegallery.model.Photo
 import dev.ragnarok.filegallery.model.Video
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.picasso.PicassoInstance
 import dev.ragnarok.filegallery.settings.CurrentTheme.getColorPrimary
 import dev.ragnarok.filegallery.settings.CurrentTheme.getColorSecondary
 import dev.ragnarok.filegallery.settings.Settings.get
-import dev.ragnarok.filegallery.util.AssertUtils
+import com.vkmint.common.util.AssertUtils
 import java.io.File
 
 open class PhotoPagerPresenter internal constructor(
@@ -189,7 +189,7 @@ open class PhotoPagerPresenter internal constructor(
                 override fun onBitmapLoaded(bitmap: Bitmap, from: Picasso.LoadedFrom) {
                     val data = CameraScanActivity.decodeFromBitmap(bitmap)
                     MaterialAlertDialogBuilder(context)
-                        .setIcon(R.drawable.qr_code)
+                        .setIcon(com.vkmint.common.R.drawable.qr_code)
                         .setMessage(data)
                         .setTitle(getString(R.string.qr))
                         .setPositiveButton(R.string.button_open) { _, _ ->

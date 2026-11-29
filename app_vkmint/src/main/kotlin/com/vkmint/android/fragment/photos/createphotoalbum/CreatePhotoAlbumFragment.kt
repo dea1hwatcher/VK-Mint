@@ -17,8 +17,8 @@ import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.api.model.VKApiPhotoAlbum
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.photos.vkphotos.IVKPhotosView
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoAlbumEditor
 import com.vkmint.android.place.PlaceFactory

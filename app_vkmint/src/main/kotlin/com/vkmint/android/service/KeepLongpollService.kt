@@ -17,10 +17,10 @@ import com.vkmint.android.longpoll.ILongpollManager
 import com.vkmint.android.longpoll.LongpollInstance
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.Utils.makeImmutablePendingIntent
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 
 class KeepLongpollService : Service() {

@@ -8,7 +8,7 @@ import com.vkmint.android.api.HttpLoggerAndParser.toRequestBuilder
 import com.vkmint.android.api.HttpLoggerAndParser.vkHeader
 import com.vkmint.android.api.interfaces.providers.IOtherVKRestProvider
 import com.vkmint.android.api.rest.SimplePostHttp
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.IProxySettings
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.UncompressDefaultInterceptor

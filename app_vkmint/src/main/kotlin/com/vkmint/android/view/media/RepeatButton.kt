@@ -21,19 +21,19 @@ class RepeatButton(context: Context, attrs: AttributeSet?) : AppCompatImageButto
         when (MusicPlaybackController.repeatMode) {
             Player.REPEAT_MODE_ALL -> setImageDrawable(
                 AppCompatResources.getDrawable(
-                    context, R.drawable.repeat
+                    context, com.vkmint.common.R.drawable.repeat
                 )
             )
 
             Player.REPEAT_MODE_ONE -> setImageDrawable(
                 AppCompatResources.getDrawable(
-                    context, R.drawable.repeat_once
+                    context, com.vkmint.common.R.drawable.repeat_once
                 )
             )
 
             Player.REPEAT_MODE_OFF -> setImageDrawable(
                 AppCompatResources.getDrawable(
-                    context, R.drawable.repeat_off
+                    context, com.vkmint.common.R.drawable.repeat_off
                 )
             )
 

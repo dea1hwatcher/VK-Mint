@@ -8,8 +8,8 @@ import com.vkmint.android.db.VKMintContentProvider.Companion.getCountriesContent
 import com.vkmint.android.db.column.CountriesColumns
 import com.vkmint.android.db.interfaces.IDatabaseStore
 import com.vkmint.android.db.model.entity.CountryDboEntity
-import com.vkmint.android.getInt
-import com.vkmint.android.getString
+import com.vkmint.common.getInt
+import com.vkmint.common.getString
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -41,17 +41,16 @@ class DatabaseStorage internal constructor(base: AppStorages) : AbsStorage(base)
             val uri = getCountriesContentUriFor(accountId)
             val cursor = contentResolver.query(uri, null, null, null, null)
             val dbos: MutableList<CountryDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    val id = cursor.getInt(BaseColumns._ID)
+                    val id = c.getInt(BaseColumns._ID)
                     val title =
-                        cursor.getString(CountriesColumns.NAME)
+                        c.getString(CountriesColumns.NAME)
                     dbos.add(CountryDboEntity().set(id, title))
                 }
-                cursor.close()
             }
             emit(dbos)
         }

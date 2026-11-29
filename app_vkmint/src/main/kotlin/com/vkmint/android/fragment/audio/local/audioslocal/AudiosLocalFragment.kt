@@ -23,22 +23,22 @@ import com.vkmint.android.media.music.MusicPlaybackController.canPlayAfterCurren
 import com.vkmint.android.media.music.MusicPlaybackController.currentAudio
 import com.vkmint.android.media.music.MusicPlaybackController.playAfterCurrent
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.menu.options.AudioLocalOption
 import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.util.AppPerms.DoRequestPermissions
 import com.vkmint.android.util.AppPerms.hasReadStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsResultAbs
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.MySearchView.OnAdditionalButtonClickListener
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnAdditionalButtonClickListener
 
 class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalView>(),
     MySearchView.OnQueryTextListener, DocsUploadAdapter.ActionListener,
@@ -72,7 +72,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
         searchView.setOnQueryTextListener(this)
         searchView.setRightButtonVisibility(true)
         searchView.setRightIcon(R.drawable.ic_menu_24_white)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnAdditionalButtonClickListener(object : OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
                 presenter?.fireLocalAudioAlbums()
@@ -99,7 +99,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             }
         })
         val goTo: FloatingActionButton = root.findViewById(R.id.goto_button)
-        goTo.setImageResource(R.drawable.audio_player)
+        goTo.setImageResource(com.vkmint.common.R.drawable.audio_player)
         goTo.setOnLongClickListener {
             val curr = currentAudio
             if (curr != null) {
@@ -241,7 +241,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.upload_item_audio,
                 getString(R.string.upload),
-                R.drawable.web,
+                com.vkmint.common.R.drawable.web,
                 true
             )
         )
@@ -249,7 +249,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -258,7 +258,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
                 OptionRequest(
                     AudioLocalOption.play_via_local_server,
                     getString(R.string.play_remote),
-                    R.drawable.remote_cloud,
+                    com.vkmint.common.R.drawable.remote_cloud,
                     false
                 )
             )
@@ -268,7 +268,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
                 OptionRequest(
                     AudioLocalOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -277,7 +277,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.bitrate_item_audio,
                 getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -285,7 +285,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.delete_item_audio,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -301,7 +301,7 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.strip_metadata_item_audio,
                 getString(R.string.strip_metadata),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -309,13 +309,13 @@ class AudiosLocalFragment : BaseMvpFragment<AudiosLocalPresenter, IAudiosLocalVi
             OptionRequest(
                 AudioLocalOption.update_time_item_audio,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image_little
         )
         menus.columns(2)

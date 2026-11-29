@@ -80,4 +80,5 @@
     <string name="cd_info">Информация</string>
     <string name="cd_open_player">Открыть аудиоплеер</string>
     <string name="cd_refresh">Обновить</string>
+    <string name="button_back">Назад</string>
 </resources>

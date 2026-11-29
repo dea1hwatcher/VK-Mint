@@ -17,13 +17,13 @@ import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.poll.PollAnswersAdapter.OnAnswerChangedCallback
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Poll
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.util.Utils.appLocale
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 import com.vkmint.android.view.PollGradientDrawable
 import com.vkmint.android.view.ProgressButton
 import java.text.SimpleDateFormat

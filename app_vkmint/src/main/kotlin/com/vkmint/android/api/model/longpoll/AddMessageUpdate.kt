@@ -1,7 +1,7 @@
 package com.vkmint.android.api.model.longpoll
 
 import com.vkmint.android.api.model.VKApiConversation.CurrentKeyboard
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 class AddMessageUpdate : AbsLongpollEvent(ACTION_MESSAGE_ADDED) {
     var cmId = 0

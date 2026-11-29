@@ -2,12 +2,12 @@ package com.vkmint.android.model
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.orZero
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.orZero
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class ParcelableOwnerWrapper : Parcelable, ParcelNative.ParcelableNative {
     private val type: Int

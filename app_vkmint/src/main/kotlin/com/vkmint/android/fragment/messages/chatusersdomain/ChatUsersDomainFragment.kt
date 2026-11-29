@@ -13,7 +13,7 @@ import com.vkmint.android.fragment.base.BaseMvpBottomSheetDialogFragment
 import com.vkmint.android.model.AppChatUser
 import com.vkmint.android.model.Owner
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class ChatUsersDomainFragment :
     BaseMvpBottomSheetDialogFragment<ChatUsersDomainPresenter, IChatUsersDomainView>(),
@@ -39,7 +39,7 @@ class ChatUsersDomainFragment :
         recyclerView.layoutManager = LinearLayoutManager(requireActivity())
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireQuery(

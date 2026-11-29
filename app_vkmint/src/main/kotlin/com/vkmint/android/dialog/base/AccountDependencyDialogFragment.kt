@@ -29,7 +29,7 @@ import com.vkmint.android.model.Story
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getArtistPlace
 import com.vkmint.android.place.PlaceFactory.getAudiosInAlbumPlace
 import com.vkmint.android.place.PlaceFactory.getCommentsPlace
@@ -50,10 +50,10 @@ import com.vkmint.android.place.PlaceFactory.getVideoPreviewPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import kotlinx.coroutines.Job
 
 abstract class AccountDependencyDialogFragment : BaseDialogFragment(), OnAttachmentsActionCallback {

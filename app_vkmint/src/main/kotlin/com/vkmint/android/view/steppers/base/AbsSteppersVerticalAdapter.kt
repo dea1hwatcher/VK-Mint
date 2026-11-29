@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.fragment.base.holder.SharedHolders
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
 
 abstract class AbsSteppersVerticalAdapter<H : AbsStepsHost<*>>(

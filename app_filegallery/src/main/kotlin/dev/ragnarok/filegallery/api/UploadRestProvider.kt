@@ -5,7 +5,7 @@ import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.api.HttpLoggerAndParser.serverHeader
 import dev.ragnarok.filegallery.api.interfaces.providers.IUploadRestProvider
 import dev.ragnarok.filegallery.api.rest.SimplePostHttp
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.ISettings
 import dev.ragnarok.filegallery.util.UncompressDefaultInterceptor
 import dev.ragnarok.filegallery.util.Utils

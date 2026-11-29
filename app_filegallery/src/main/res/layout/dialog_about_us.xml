@@ -58,7 +58,7 @@
             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
             android:textSize="16sp" />
 
-        <dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/lottie_animation"
             android:layout_width="170dp"
             android:layout_height="170dp"

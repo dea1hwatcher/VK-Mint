@@ -5,9 +5,9 @@ import androidx.core.content.edit
 import de.maxr1998.modernpreferences.PreferenceScreen
 import com.vkmint.android.Includes
 import com.vkmint.android.db.model.entity.FeedOwnersEntity
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.model.ShortcutStored
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingleSafe
 import kotlinx.serialization.Serializable

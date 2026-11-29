@@ -2,7 +2,7 @@ package com.vkmint.android.api.model
 
 import com.vkmint.android.api.adapters.PrivacyDtoAdapter
 import com.vkmint.android.api.util.VKStringUtils.join
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import kotlinx.serialization.Serializable
 
 @Serializable(with = PrivacyDtoAdapter::class)

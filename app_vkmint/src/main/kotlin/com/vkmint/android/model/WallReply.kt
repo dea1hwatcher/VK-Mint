@@ -5,10 +5,10 @@ import android.os.Parcelable
 import com.vkmint.android.api.model.interfaces.Identificable
 import com.vkmint.android.model.ParcelableOwnerWrapper.Companion.readOwner
 import com.vkmint.android.model.ParcelableOwnerWrapper.Companion.writeOwner
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class WallReply : AbsModel, Identificable {
     private var id = 0

@@ -12,7 +12,7 @@ import com.vkmint.android.activity.SendAttachmentsActivity.Companion.startForSen
 import com.vkmint.android.fragment.audio.audioplaylists.AudioPlaylistsAdapter
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.AudioPlaylistSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AudioPlaylist
 import com.vkmint.android.place.PlaceFactory.getAudiosInAlbumPlace
 

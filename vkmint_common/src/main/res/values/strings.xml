@@ -108,4 +108,5 @@
     <string name="cd_info">Information</string>
     <string name="cd_open_player">Open audio player</string>
     <string name="cd_refresh">Refresh</string>
+    <string name="button_back">Back</string>
 </resources>

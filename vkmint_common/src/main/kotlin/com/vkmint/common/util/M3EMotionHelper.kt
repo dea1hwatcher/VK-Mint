@@ -12,6 +12,7 @@ import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.google.android.material.R as MaterialR
 import com.google.android.material.motion.MotionUtils
+import com.vkmint.common.R
 
 /**
  * Material 3 Expressive motion physics helpers backed by theme-resolved
@@ -91,18 +92,41 @@ object M3EMotionHelper {
             property.setValue(view, finalValue)
             return null
         }
+        val tagId = when (property) {
+            DynamicAnimation.SCALE_X -> R.id.m3e_spring_scale_x
+            DynamicAnimation.SCALE_Y -> R.id.m3e_spring_scale_y
+            else -> 0
+        }
+        val existing = if (tagId != 0) view.getTag(tagId) as? SpringAnimation else null
+        val force = if (spatial) {
+            resolveSpatialSpring(view.context, finalValue, fast)
+        } else {
+            resolveEffectsSpring(view.context, finalValue, fast)
+        }
+        if (existing != null) {
+            existing.spring = force
+            existing.animateToFinalPosition(finalValue)
+            return existing
+        }
         return SpringAnimation(view, property).apply {
-            spring = if (spatial) {
-                resolveSpatialSpring(view.context, finalValue, fast)
-            } else {
-                resolveEffectsSpring(view.context, finalValue, fast)
+            spring = force
+            if (tagId != 0) {
+                view.setTag(tagId, this)
             }
-            start()
+            animateToFinalPosition(finalValue)
         }
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    fun attachExpressivePressSpring(view: View, pressedScale: Float = 0.96f) {
+    fun attachExpressivePressSpring(
+        view: View,
+        pressedScale: Float = 0.96f,
+        existingListener: View.OnTouchListener? = null
+    ) {
+        if (view.getTag(R.id.m3e_touch_delegate) == true && existingListener == null) {
+            return
+        }
+        view.setTag(R.id.m3e_touch_delegate, true)
         view.setOnTouchListener { v, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -114,7 +138,7 @@ object M3EMotionHelper {
                     springTo(v, DynamicAnimation.SCALE_Y, 1f, spatial = true, fast = true)
                 }
             }
-            false
+            existingListener?.onTouch(v, event) ?: false
         }
     }
 }

@@ -11,7 +11,7 @@ import android.os.RemoteException
 import androidx.media3.common.Player
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.model.Audio
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.settings.Settings
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.createPublishSubject
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.myEmit

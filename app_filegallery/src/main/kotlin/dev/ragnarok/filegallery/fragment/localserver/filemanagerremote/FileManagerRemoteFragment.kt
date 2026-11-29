@@ -26,16 +26,16 @@ import com.google.android.material.textfield.TextInputEditText
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import dev.ragnarok.filegallery.listener.PicassoPauseOnScrollListener
-import dev.ragnarok.filegallery.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.MusicPlaybackService
 import dev.ragnarok.filegallery.media.music.PlayerStatus
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.FileRemote
 import dev.ragnarok.filegallery.model.FileType
@@ -46,18 +46,18 @@ import dev.ragnarok.filegallery.place.PlaceFactory
 import dev.ragnarok.filegallery.place.PlaceFactory.getPlayerPlace
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppPerms.hasReadWriteStoragePermission
 import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsAbs
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.doDownloadAudio
 import dev.ragnarok.filegallery.util.ErrorLocalizer
 import dev.ragnarok.filegallery.util.ViewUtils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.view.MySearchView
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class FileManagerRemoteFragment :
     BaseMvpFragment<FileManagerRemotePresenter, IFileManagerRemoteView>(),
@@ -122,7 +122,7 @@ class FileManagerRemoteFragment :
 
         mySearchView = root.findViewById(R.id.searchview)
         mySearchView?.setRightButtonVisibility(false)
-        mySearchView?.setLeftIcon(R.drawable.magnify)
+        mySearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView?.setOnBackButtonClickListener(object : MySearchView.OnBackButtonClickListener {
             override fun onBackButtonClick() {
                 presenter?.doSearch(mySearchView?.text?.toString())
@@ -449,7 +449,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -458,7 +458,7 @@ class FileManagerRemoteFragment :
                 OptionRequest(
                     FileLocalServerOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -467,7 +467,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.save_item,
                 getString(R.string.download),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -475,7 +475,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.update_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -483,7 +483,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.edit_item,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
@@ -491,13 +491,13 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
         menus.header(
             audio.file_name,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             t.thumb_image
         )
         menus.columns(2)
@@ -553,7 +553,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.update_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -561,7 +561,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.edit_item,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
@@ -569,13 +569,13 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
         menus.header(
             file.file_name,
-            R.drawable.file,
+            com.vkmint.common.R.drawable.file,
             file.preview_url
         )
         menus.columns(2)

@@ -13,10 +13,10 @@ import dev.ragnarok.filegallery.model.FileRemote
 import dev.ragnarok.filegallery.model.FileType
 import dev.ragnarok.filegallery.model.Photo
 import dev.ragnarok.filegallery.model.Video
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.Utils.parseLocalServerURL
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.sharedFlowToMain
 

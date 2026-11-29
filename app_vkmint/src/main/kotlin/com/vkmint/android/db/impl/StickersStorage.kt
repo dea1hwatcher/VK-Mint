@@ -13,12 +13,12 @@ import com.vkmint.android.db.interfaces.IStickersStorage
 import com.vkmint.android.db.model.entity.StickerDboEntity
 import com.vkmint.android.db.model.entity.StickerSetEntity
 import com.vkmint.android.db.model.entity.StickersKeywordsEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
-import com.vkmint.android.insert
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
+import com.vkmint.common.insert
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.Utils.safeCountOf
@@ -137,7 +137,7 @@ internal class StickersStorage(base: AppStorages) : AbsStorage(base), IStickersS
             val whereCustom =
                 "${StickerSetsCustomColumns.ACCOUNT_ID} = ?"
             val args = arrayOf(accountId.toString())
-            var cursor = TempDataHelper.helper.writableDatabase.query(
+            val cursor = TempDataHelper.helper.writableDatabase.query(
                 StickerSetsColumns.TABLENAME,
                 COLUMNS_STICKER_SET,
                 where,
@@ -147,17 +147,18 @@ internal class StickersStorage(base: AppStorages) : AbsStorage(base), IStickersS
                 null
             )
             val stickers: MutableList<StickerSetEntity> = ArrayList(cursor.count)
-            while (cursor.moveToNext()) {
-                if (!isActive()) {
-                    break
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    if (!isActive()) {
+                        break
+                    }
+                    stickers.add(mapStickerSet(c))
                 }
-                stickers.add(mapStickerSet(cursor))
             }
             stickers.sortByDescending { it.position }
-            cursor.close()
 
             if (isActive()) {
-                cursor = TempDataHelper.helper.writableDatabase.query(
+                TempDataHelper.helper.writableDatabase.query(
                     StickerSetsCustomColumns.TABLENAME,
                     COLUMNS_STICKER_SET_CUSTOM,
                     whereCustom,
@@ -165,12 +166,13 @@ internal class StickersStorage(base: AppStorages) : AbsStorage(base), IStickersS
                     null,
                     null,
                     null
-                )
-                while (cursor.moveToNext()) {
-                    if (!isActive()) {
-                        break
+                ).use { customCursor ->
+                    while (customCursor.moveToNext()) {
+                        if (!isActive()) {
+                            break
+                        }
+                        stickers.insert(0, mapStickerSetCustom(customCursor))
                     }
-                    stickers.insert(0, mapStickerSetCustom(cursor))
                 }
             }
             log("StickersStorage.get", start, "count: " + stickers.size)
@@ -192,19 +194,20 @@ internal class StickersStorage(base: AppStorages) : AbsStorage(base), IStickersS
                 null
             )
             val stickers: MutableList<VKApiStickerNotFull> = ArrayList(safeCountOf(cursor))
-            while (cursor.moveToNext()) {
-                if (!isActive() || stickers.size > 40) {
-                    break
-                }
-                val entity = mapStickersKeywords(cursor)
-                for (v in entity.keywords) {
-                    if (v.contains(s, ignoreCase = true)) {
-                        entity.stickers.let { stickers.addAll(it) }
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    if (!isActive() || stickers.size > 40) {
                         break
+                    }
+                    val entity = mapStickersKeywords(c)
+                    for (v in entity.keywords) {
+                        if (v.contains(s, ignoreCase = true)) {
+                            entity.stickers.let { stickers.addAll(it) }
+                            break
+                        }
                     }
                 }
             }
-            cursor.close()
             emit(stickers)
         }
     }

@@ -28,7 +28,7 @@ import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.photos.vkphotoalbums.PhotoAlbumsPresenter.AdditionalParams
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener

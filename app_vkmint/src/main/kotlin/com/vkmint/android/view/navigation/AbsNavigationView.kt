@@ -86,17 +86,17 @@ abstract class AbsNavigationView : FrameLayout {
         val SECTION_ITEM_PHOTOS =
             IconMenuItem(NavigationPage.PHOTOS, R.drawable.photo_album, R.string.photos)
         val SECTION_ITEM_VIDEOS =
-            IconMenuItem(NavigationPage.VIDEOS, R.drawable.video, R.string.videos)
+            IconMenuItem(NavigationPage.VIDEOS, com.vkmint.common.R.drawable.video, R.string.videos)
         val SECTION_ITEM_BOOKMARKS =
             IconMenuItem(NavigationPage.BOOKMARKS, R.drawable.star, R.string.bookmarks)
         val SECTION_ITEM_AUDIOS =
             IconMenuItem(NavigationPage.MUSIC, R.drawable.music, R.string.music)
         val SECTION_ITEM_DOCS =
-            IconMenuItem(NavigationPage.DOCUMENTS, R.drawable.file, R.string.attachment_documents)
+            IconMenuItem(NavigationPage.DOCUMENTS, com.vkmint.common.R.drawable.file, R.string.attachment_documents)
         val SECTION_ITEM_SEARCH =
-            IconMenuItem(NavigationPage.SEARCH, R.drawable.magnify, R.string.search)
+            IconMenuItem(NavigationPage.SEARCH, com.vkmint.common.R.drawable.magnify, R.string.search)
         val SECTION_ITEM_SETTINGS =
-            IconMenuItem(NavigationPage.PREFERENCES, R.drawable.preferences, R.string.settings)
+            IconMenuItem(NavigationPage.PREFERENCES, com.vkmint.common.R.drawable.preferences, R.string.settings)
         val SECTION_ITEM_ACCOUNTS =
             IconMenuItem(NavigationPage.ACCOUNTS, R.drawable.account_circle, R.string.accounts)
 

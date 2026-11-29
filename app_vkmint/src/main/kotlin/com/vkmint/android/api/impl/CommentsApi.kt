@@ -7,7 +7,7 @@ import com.vkmint.android.api.interfaces.ICommentsApi
 import com.vkmint.android.api.interfaces.providers.IServiceProvider
 import com.vkmint.android.api.model.response.CustomCommentsResponse
 import com.vkmint.android.api.services.ICommentsService
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.map

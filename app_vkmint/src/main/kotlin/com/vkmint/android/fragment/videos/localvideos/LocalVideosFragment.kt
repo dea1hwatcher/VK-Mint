@@ -23,7 +23,7 @@ import com.vkmint.android.place.PlaceFactory.getVkInternalPlayerPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class LocalVideosFragment : BaseMvpFragment<LocalVideosPresenter, ILocalVideosView>(),
     ILocalVideosView, LocalVideosAdapter.ClickListener, SwipeRefreshLayout.OnRefreshListener {
@@ -41,7 +41,7 @@ class LocalVideosFragment : BaseMvpFragment<LocalVideosPresenter, ILocalVideosVi
         view.findViewById<View>(R.id.toolbar).visibility = View.GONE
         val mySearchView: MySearchView = view.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

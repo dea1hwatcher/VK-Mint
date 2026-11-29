@@ -36,7 +36,7 @@
             android:layout_margin="@dimen/fab_margin"
             android:contentDescription="@string/cd_scroll_up"
             android:src="@drawable/audio_player"
-            app:layout_behavior="com.vkmint.android.view.FABBehavior"
+            app:layout_behavior="com.vkmint.common.view.FABBehavior"
             app:maxImageSize="30dp" />
 
         <com.google.android.material.button.MaterialButton

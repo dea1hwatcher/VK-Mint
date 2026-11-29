@@ -31,11 +31,11 @@ import com.vkmint.android.model.Peer
 import com.vkmint.android.model.PeerType
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.push.OwnerInfo
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppTextUtils.getDateFromUnixTime
 import com.vkmint.android.util.DownloadWorkUtils.CheckDirectory
@@ -46,7 +46,7 @@ import com.vkmint.android.util.Utils.makeImmutablePendingIntent
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingle
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingleSafe
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
@@ -58,7 +58,9 @@ import kotlin.math.abs
 
 class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
     Worker(context, workerParams) {
-    private val DOWNLOAD_DATE_FORMAT: DateFormat = SimpleDateFormat("yyyyMMdd_HHmmss", appLocale)
+    private val DOWNLOAD_DATE_FORMAT = object : ThreadLocal<DateFormat>() {
+        override fun initialValue(): DateFormat = SimpleDateFormat("yyyyMMdd_HHmmss", appLocale)
+    }
     private val Avatars: MutableMap<Long, String> = HashMap()
     private val avatars_styles = StringBuilder()
     private val messagesRepository: IMessagesRepository = messages
@@ -415,13 +417,13 @@ class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
                         R.string.chat
                     ) + " " + peer_title
                 )
-                .setSmallIcon(R.drawable.save)
+                .setSmallIcon(com.vkmint.common.R.drawable.save)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(false)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
             mBuilder.addAction(
-                R.drawable.close,
+                com.vkmint.common.R.drawable.close,
                 applicationContext.getString(R.string.cancel),
                 WorkManager.getInstance(
                     applicationContext
@@ -508,9 +510,9 @@ class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
             CheckDirectory(Settings.get().main().docDir)
             val html = File(
                 Settings.get().main().docDir, makeLegalFilename(
-                    peer_title + "_" + DOWNLOAD_DATE_FORMAT.format(
+                    peer_title + "_" + DOWNLOAD_DATE_FORMAT.get()?.format(
                         Date()
-                    ), "html"
+                    ).orEmpty(), "html"
                 )
             )
             val output: OutputStream = FileOutputStream(html)
@@ -591,13 +593,13 @@ class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
                         R.string.chat
                     ) + " " + peer_title
                 )
-                .setSmallIcon(R.drawable.save)
+                .setSmallIcon(com.vkmint.common.R.drawable.save)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(false)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
             mBuilder.addAction(
-                R.drawable.close,
+                com.vkmint.common.R.drawable.close,
                 applicationContext.getString(R.string.cancel),
                 WorkManager.getInstance(
                     applicationContext
@@ -613,9 +615,9 @@ class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
             CheckDirectory(Settings.get().main().docDir)
             val html = File(
                 Settings.get().main().docDir, makeLegalFilename(
-                    peer_title + "_" + DOWNLOAD_DATE_FORMAT.format(
+                    peer_title + "_" + DOWNLOAD_DATE_FORMAT.get()?.format(
                         Date()
-                    ), "json"
+                    ).orEmpty(), "json"
                 )
             )
             val output = OutputStreamWriter(FileOutputStream(html), Charsets.UTF_8)
@@ -747,7 +749,7 @@ class ChatDownloadWorker(context: Context, workerParams: WorkerParameters) :
         val builder = NotificationCompat.Builder(applicationContext, channel.id)
         builder.setContentTitle(applicationContext.getString(R.string.work_manager))
             .setContentText(applicationContext.getString(R.string.foreground_downloader))
-            .setSmallIcon(R.drawable.web)
+            .setSmallIcon(com.vkmint.common.R.drawable.web)
             .setColor("#dd0000".toColor())
             .setOngoing(true)
         setForegroundAsync(

@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.graphics.Color
 import android.os.Bundle
 import com.vkmint.android.R
@@ -11,7 +13,7 @@ import com.vkmint.android.fragment.theme.ThemeFragment
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 
 class AccountsActivity : NoMainActivity(), PlaceProvider {
     override fun onCreate(savedInstanceState: Bundle?) {

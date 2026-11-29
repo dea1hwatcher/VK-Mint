@@ -6,8 +6,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.model.ProxyConfig
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import java.util.Locale
 
 class ProxiesAdapter(data: MutableList<ProxyConfig>, private val actionListener: ActionListener) :

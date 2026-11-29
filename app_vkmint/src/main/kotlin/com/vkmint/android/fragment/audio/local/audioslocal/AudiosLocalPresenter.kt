@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.os.Bundle
+import com.vkmint.common.util.useCompat
 import android.provider.BaseColumns
 import android.provider.MediaStore
 import androidx.core.net.toUri
@@ -11,12 +12,12 @@ import com.vkmint.android.Includes
 import com.vkmint.android.R
 import com.vkmint.android.db.Stores
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.getString
+import com.vkmint.common.getString
 import com.vkmint.android.media.music.MusicPlaybackController.observeServiceBinding
 import com.vkmint.android.media.music.MusicPlaybackService.Companion.startForPlayList
 import com.vkmint.android.model.Audio
 import dev.ragnarok.fenrir.module.FileUtils
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.IUploadManager
@@ -30,7 +31,7 @@ import com.vkmint.android.upload.UploadResult
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.Utils.safeCheck
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayedFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
@@ -379,26 +380,21 @@ class AudiosLocalPresenter(accountId: Long, savedInstanceState: Bundle?) :
 
     private fun doLocalBitrate(context: Context, url: String): Flow<Pair<Int, Long>> {
         return flow {
-            val cursor = context.contentResolver.query(
+            val fl = context.contentResolver.query(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 arrayOf(MediaStore.MediaColumns.DATA),
                 BaseColumns._ID + "=? ",
                 arrayOf(url.toUri().lastPathSegment),
                 null
-            )
-            if (cursor != null && cursor.moveToFirst()) {
-                val retriever = MediaMetadataRetriever()
-                val fl =
-                    cursor.getString(MediaStore.MediaColumns.DATA)
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(MediaStore.MediaColumns.DATA) else null
+            } ?: throw Throwable("Can't receipt bitrate!")
+            val bitrate = MediaMetadataRetriever().useCompat { retriever ->
                 retriever.setDataSource(fl)
-                cursor.close()
-                val bitrate =
-                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
-                if (bitrate != null && fl != null) {
-                    emit(Pair((bitrate.toLong() / 1000).toInt(), File(fl).length()))
-                } else {
-                    throw Throwable("Can't receipt bitrate!")
-                }
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            }
+            if (bitrate != null) {
+                emit(Pair((bitrate.toLong() / 1000).toInt(), File(fl).length()))
             } else {
                 throw Throwable("Can't receipt bitrate!")
             }
@@ -407,33 +403,28 @@ class AudiosLocalPresenter(accountId: Long, savedInstanceState: Bundle?) :
 
     private fun stripMetadata(context: Context, url: String): Flow<Boolean> {
         return flow {
-            val cursor = context.contentResolver.query(
+            val fl = context.contentResolver.query(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 arrayOf(MediaStore.MediaColumns.DATA),
                 BaseColumns._ID + "=? ",
                 arrayOf(url.toUri().lastPathSegment),
                 null
-            )
-            if (cursor != null && cursor.moveToFirst()) {
-                val fl =
-                    cursor.getString(MediaStore.MediaColumns.DATA)
-                cursor.close()
-                if (fl.nonNullNoEmpty()) {
-                    if (fl.contains(".m4a")) {
-                        if (FileUtils.videoTagStrip(fl)) {
-                            emit(true)
-                        } else {
-                            throw Throwable("Can't strip metadata")
-                        }
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(MediaStore.MediaColumns.DATA) else null
+            }
+            if (fl.nonNullNoEmpty()) {
+                if (fl.contains(".m4a")) {
+                    if (FileUtils.videoTagStrip(fl)) {
+                        emit(true)
                     } else {
-                        if (FileUtils.audioTagStrip(fl)) {
-                            emit(true)
-                        } else {
-                            throw Throwable("Can't strip metadata")
-                        }
+                        throw Throwable("Can't strip metadata")
                     }
                 } else {
-                    throw Throwable("Can't find file")
+                    if (FileUtils.audioTagStrip(fl)) {
+                        emit(true)
+                    } else {
+                        throw Throwable("Can't strip metadata")
+                    }
                 }
             } else {
                 throw Throwable("Can't find file")
@@ -443,18 +434,16 @@ class AudiosLocalPresenter(accountId: Long, savedInstanceState: Bundle?) :
 
     private fun updateAudioTime(context: Context, url: String): Flow<Boolean> {
         return flow {
-            val cursor = context.contentResolver.query(
+            val fl = context.contentResolver.query(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 arrayOf(MediaStore.MediaColumns.DATA),
                 BaseColumns._ID + "=? ",
                 arrayOf(url.toUri().lastPathSegment),
                 null
-            )
-            if (cursor != null && cursor.moveToFirst()) {
-                val fl =
-                    cursor.getString(MediaStore.MediaColumns.DATA)
-                cursor.close()
-                if (fl.nonNullNoEmpty()) {
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(MediaStore.MediaColumns.DATA) else null
+            }
+            if (fl.nonNullNoEmpty()) {
                     val file = File(fl)
                     if (file.exists()) {
                         if (file.setLastModified(System.currentTimeMillis())) {
@@ -472,9 +461,6 @@ class AudiosLocalPresenter(accountId: Long, savedInstanceState: Bundle?) :
                     } else {
                         throw Throwable("Can't find file $fl")
                     }
-                } else {
-                    throw Throwable("Can't find file")
-                }
             } else {
                 throw Throwable("Can't find file")
             }

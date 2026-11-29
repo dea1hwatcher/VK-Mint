@@ -10,10 +10,10 @@ import dev.ragnarok.filegallery.db.column.SearchRequestColumns
 import dev.ragnarok.filegallery.db.column.TagDirsColumns
 import dev.ragnarok.filegallery.db.column.TagOwnerColumns
 import dev.ragnarok.filegallery.db.interfaces.ISearchRequestHelperStorage
-import dev.ragnarok.filegallery.getBoolean
-import dev.ragnarok.filegallery.getInt
-import dev.ragnarok.filegallery.getLong
-import dev.ragnarok.filegallery.getString
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.model.FileItem
 import dev.ragnarok.filegallery.model.FileType
@@ -22,7 +22,7 @@ import dev.ragnarok.filegallery.model.tags.TagFull
 import dev.ragnarok.filegallery.model.tags.TagFull.TagDirEntry
 import dev.ragnarok.filegallery.model.tags.TagOwner
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

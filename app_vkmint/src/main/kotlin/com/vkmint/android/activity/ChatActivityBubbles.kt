@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -14,15 +16,15 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.gifpager.GifPagerActivity
 import com.vkmint.android.activity.photopager.PhotoPagerActivity.Companion.newInstance
 import com.vkmint.android.activity.shortvideopager.ShortVideoPagerActivity
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
 import com.vkmint.android.activity.storypager.StoryPagerActivity
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment.Companion.newInstance
 import com.vkmint.android.fragment.messages.chat.ChatFragment.Companion.newInstance
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.longpoll.NotificationHelper
 import com.vkmint.android.media.music.MusicPlaybackController
@@ -33,7 +35,7 @@ import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
 

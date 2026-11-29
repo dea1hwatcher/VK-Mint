@@ -2,8 +2,8 @@ package com.vkmint.android.domain.mappers
 
 import com.vkmint.android.api.model.VKApiConversation
 import com.vkmint.android.model.Conversation
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils
 
 object MapUtil {

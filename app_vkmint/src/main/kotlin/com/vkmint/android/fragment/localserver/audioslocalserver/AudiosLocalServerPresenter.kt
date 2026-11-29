@@ -10,15 +10,16 @@ import com.vkmint.android.link.VKLinkParser
 import com.vkmint.android.media.music.MusicPlaybackController.observeServiceBinding
 import com.vkmint.android.media.music.MusicPlaybackService.Companion.startForPlayList
 import com.vkmint.android.model.Audio
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.FindAt
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.FindAt
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
+import com.vkmint.common.util.useCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -258,9 +259,10 @@ class AudiosLocalServerPresenter(accountId: Long, savedInstanceState: Bundle?) :
 
     private fun doBitrate(url: String): Flow<Int> {
         return flow {
-            val retriever = MediaMetadataRetriever()
-            retriever.setDataSource(url, HashMap())
-            val bitrate = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            val bitrate = MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(url, HashMap())
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            }
             if (bitrate != null) {
                 emit((bitrate.toLong() / 1000).toInt())
             } else {

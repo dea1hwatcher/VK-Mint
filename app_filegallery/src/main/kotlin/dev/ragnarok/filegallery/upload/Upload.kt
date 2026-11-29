@@ -3,10 +3,10 @@ package dev.ragnarok.filegallery.upload
 import android.net.Uri
 import android.os.Parcel
 import android.os.Parcelable
-import dev.ragnarok.filegallery.readObjectLong
-import dev.ragnarok.filegallery.readTypedObjectCompat
-import dev.ragnarok.filegallery.writeObjectLong
-import dev.ragnarok.filegallery.writeTypedObjectCompat
+import com.vkmint.common.readObjectLong
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeObjectLong
+import com.vkmint.common.writeTypedObjectCompat
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
 

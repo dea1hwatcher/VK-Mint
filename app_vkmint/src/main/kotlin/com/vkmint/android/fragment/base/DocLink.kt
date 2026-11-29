@@ -23,7 +23,7 @@ import com.vkmint.android.model.Post
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.UnixTime

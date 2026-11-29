@@ -21,10 +21,10 @@ import com.vkmint.android.Constants
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.BaseMvpDialogFragment
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getString
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getString
 import com.vkmint.android.media.music.MusicPlaybackController.currentAudio
 import com.vkmint.android.media.music.MusicPlaybackController.isNowPlayingOrPreparingOrPaused
 import com.vkmint.android.media.music.MusicPlaybackController.playOrPause
@@ -32,18 +32,18 @@ import com.vkmint.android.media.music.MusicPlaybackController.playerStatus
 import com.vkmint.android.media.music.MusicPlaybackController.stop
 import com.vkmint.android.media.music.MusicPlaybackService.Companion.startForPlayList
 import com.vkmint.android.model.Audio
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class AudioDuplicateDialog :
     BaseMvpDialogFragment<AudioDuplicatePresenter, IAudioDuplicateView>(), IAudioDuplicateView {
@@ -57,7 +57,7 @@ class AudioDuplicateDialog :
         val view = View.inflate(requireActivity(), R.layout.dialog_audio_duplicate, null)
         val dialog: Dialog = MaterialAlertDialogBuilder(requireActivity())
             .setTitle(R.string.save)
-            .setIcon(R.drawable.dir_song)
+            .setIcon(com.vkmint.common.R.drawable.dir_song)
             .setView(view)
             .setPositiveButton(R.string.dual_track) { _, _ ->
                 returnSelection(
@@ -115,7 +115,7 @@ class AudioDuplicateDialog :
     private val audioCoverSimple: Int
         get() = if (Settings.get()
                 .main().isAudio_round_icon
-        ) R.drawable.audio_button else R.drawable.audio_button_material
+        ) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private fun bind(holder: AudioHolder, audio: Audio) {
         holder.artist.text = audio.artist
@@ -227,42 +227,41 @@ class AudioDuplicateDialog :
                 MediaStore.MediaColumns.DURATION,
                 MediaStore.MediaColumns.DISPLAY_NAME
             )
-            val cursor = context.contentResolver.query(
+            context.contentResolver.query(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 AUDIO_PROJECTION,
                 MediaStore.MediaColumns.DATA + "=? ", arrayOf(filePath), null
-            )
-            if (cursor != null && cursor.moveToFirst()) {
-                val id = cursor.getLong(BaseColumns._ID)
-                val data = buildUriForPicasso(Content_Local.AUDIO, id).toString()
-                if (cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)
-                        .isNullOrEmpty()
-                ) {
-                    cursor.close()
-                    return null
-                }
-                var TrackName =
-                    cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)?.replace(".mp3", "")
-                        .orEmpty()
-                var Artist = ""
-                val arr = TrackName.split(Regex(" - ")).toTypedArray()
-                if (arr.size > 1) {
-                    Artist = arr[0]
-                    TrackName = TrackName.replace("$Artist - ", "")
-                }
-                var dur =
-                    cursor.getInt(MediaStore.MediaColumns.DURATION)
-                if (dur != 0) {
-                    dur /= 1000
-                }
-                val ret = Audio().setId(data.hashCode()).setOwnerId(accountId).setDuration(dur)
-                    .setUrl(data).setTitle(TrackName).setArtist(Artist)
-                cursor.close()
-                return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ret.setThumb_image_big(data).setThumb_image_little(data)
-                } else {
-                    val uri = buildUriForPicasso(Content_Local.AUDIO, id).toString()
-                    ret.setThumb_image_big(uri).setThumb_image_little(uri)
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val id = cursor.getLong(BaseColumns._ID)
+                    val data = buildUriForPicasso(Content_Local.AUDIO, id).toString()
+                    if (cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)
+                            .isNullOrEmpty()
+                    ) {
+                        return null
+                    }
+                    var TrackName =
+                        cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)?.replace(".mp3", "")
+                            .orEmpty()
+                    var Artist = ""
+                    val arr = TrackName.split(Regex(" - ")).toTypedArray()
+                    if (arr.size > 1) {
+                        Artist = arr[0]
+                        TrackName = TrackName.replace("$Artist - ", "")
+                    }
+                    var dur =
+                        cursor.getInt(MediaStore.MediaColumns.DURATION)
+                    if (dur != 0) {
+                        dur /= 1000
+                    }
+                    val ret = Audio().setId(data.hashCode()).setOwnerId(accountId).setDuration(dur)
+                        .setUrl(data).setTitle(TrackName).setArtist(Artist)
+                    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        ret.setThumb_image_big(data).setThumb_image_little(data)
+                    } else {
+                        val uri = buildUriForPicasso(Content_Local.AUDIO, id).toString()
+                        ret.setThumb_image_big(uri).setThumb_image_little(uri)
+                    }
                 }
             }
             return null

@@ -37,16 +37,16 @@ import com.vkmint.android.model.VoiceMessage
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.fenrir.module.FileUtils
 import dev.ragnarok.fenrir.module.hls.TSDemuxer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.service.NotificationIntentService
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.theme.ThemesController
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingleSafe
 import com.vkmint.android.util.hls.M3U8
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.msgpack.MsgPack
 import okhttp3.Request
@@ -59,8 +59,10 @@ import java.util.Date
 
 object DownloadWorkUtils {
     @SuppressLint("ConstantLocale")
-    private val DOWNLOAD_DATE_FORMAT: DateFormat =
-        SimpleDateFormat("yyyyMMdd_HHmmss", Utils.appLocale)
+    private val DOWNLOAD_DATE_FORMAT = object : ThreadLocal<DateFormat>() {
+        override fun initialValue(): DateFormat =
+            SimpleDateFormat("yyyyMMdd_HHmmss", Utils.appLocale)
+    }
 
     internal fun createNotification(
         context: Context,
@@ -427,9 +429,9 @@ object DownloadWorkUtils {
         if (default_file_exist(context, result_filename)) {
             if (force) {
                 result_filename.setFile(
-                    result_filename.file + ("." + DOWNLOAD_DATE_FORMAT.format(
+                    result_filename.file + ("." + DOWNLOAD_DATE_FORMAT.get()?.format(
                         Date()
-                    ))
+                    ).orEmpty())
                 )
             } else {
                 return 1
@@ -515,7 +517,9 @@ object DownloadWorkUtils {
             return 0
         }
         if (download_status == 1) {
-            result_filename.setFile(result_filename.file + ("." + DOWNLOAD_DATE_FORMAT.format(Date())))
+            result_filename.setFile(
+                result_filename.file + ("." + DOWNLOAD_DATE_FORMAT.get()?.format(Date()).orEmpty())
+            )
         }
         try {
             val downloadWork = OneTimeWorkRequest.Builder(TrackDownloadWorker::class)
@@ -591,7 +595,7 @@ object DownloadWorkUtils {
                 mNotifyManager.notify(
                     NotificationHelper.NOTIFICATION_DOWNLOADING_GROUP,
                     NotificationCompat.Builder(context, AppNotificationChannels.DOWNLOAD_CHANNEL_ID)
-                        .setSmallIcon(R.drawable.save)
+                        .setSmallIcon(com.vkmint.common.R.drawable.save)
                         .setCategory(NotificationCompat.CATEGORY_EVENT)
                         .setGroup("DOWNLOADING_OPERATION").setGroupSummary(true).build()
                 )
@@ -607,7 +611,7 @@ object DownloadWorkUtils {
                 applicationContext.getString(R.string.downloading),
                 applicationContext.getString(R.string.downloading) + " "
                         + file_v.buildFilename(),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 false
             )
 
@@ -652,7 +656,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.error)
                             + " " + e.localizedMessage + ". " + file_v.buildFilename(),
-                    R.drawable.ic_error_toast_vector,
+                    com.vkmint.common.R.drawable.ic_error_toast_vector,
                     true
                 )
                 mBuilder.color = "#ff0000".toColor()
@@ -686,11 +690,11 @@ object DownloadWorkUtils {
                 applicationContext.getString(R.string.downloading),
                 applicationContext.getString(R.string.downloading) + " "
                         + file_v.buildFilename(),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 false
             )
             mBuilder.addAction(
-                R.drawable.close,
+                com.vkmint.common.R.drawable.close,
                 applicationContext.getString(R.string.cancel),
                 WorkManager.getInstance(applicationContext).createCancelPendingIntent(id)
             )
@@ -809,7 +813,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.error)
                             + " " + e.localizedMessage + ". " + file_v.buildFilename(),
-                    R.drawable.ic_error_toast_vector,
+                    com.vkmint.common.R.drawable.ic_error_toast_vector,
                     true
                 )
                 mBuilder.color = "#ff0000".toColor()
@@ -843,7 +847,7 @@ object DownloadWorkUtils {
             val builder = NotificationCompat.Builder(applicationContext, channel.id)
             builder.setContentTitle(applicationContext.getString(R.string.work_manager))
                 .setContentText(applicationContext.getString(R.string.foreground_downloader))
-                .setSmallIcon(R.drawable.web)
+                .setSmallIcon(com.vkmint.common.R.drawable.web)
                 .setColor("#dd0000".toColor())
                 .setOngoing(true)
 
@@ -883,7 +887,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.success)
                             + " " + file_v.buildFilename(),
-                    R.drawable.save,
+                    com.vkmint.common.R.drawable.save,
                     true
                 )
                 mBuilder.color = ThemesController.toastColor(false)
@@ -919,7 +923,7 @@ object DownloadWorkUtils {
                         Utils.makeImmutablePendingIntent(PendingIntent.FLAG_CANCEL_CURRENT)
                     )
                     val actionDelete = NotificationCompat.Action.Builder(
-                        R.drawable.ic_outline_delete,
+                        com.vkmint.common.R.drawable.ic_outline_delete,
                         applicationContext.resources.getString(R.string.delete), deletePendingIntent
                     )
                         .build()
@@ -1060,7 +1064,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(if (updated_tag) R.string.tag_modified else R.string.downloading),
                     applicationContext.getString(R.string.success)
                             + " " + file_v.buildFilename(),
-                    R.drawable.save,
+                    com.vkmint.common.R.drawable.save,
                     true
                 )
                 mBuilder.color = ThemesController.toastColor(false)
@@ -1096,7 +1100,7 @@ object DownloadWorkUtils {
                         Utils.makeImmutablePendingIntent(PendingIntent.FLAG_CANCEL_CURRENT)
                     )
                     val actionDelete = NotificationCompat.Action.Builder(
-                        R.drawable.ic_outline_delete,
+                        com.vkmint.common.R.drawable.ic_outline_delete,
                         applicationContext.resources.getString(R.string.delete), DeletePendingIntent
                     )
                         .build()

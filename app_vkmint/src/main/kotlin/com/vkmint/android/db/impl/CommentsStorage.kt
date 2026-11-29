@@ -19,12 +19,12 @@ import com.vkmint.android.domain.mappers.Entity2Model
 import com.vkmint.android.domain.mappers.Entity2Model.fillCommentOwnerIds
 import com.vkmint.android.domain.mappers.Model2Entity
 import com.vkmint.android.exception.NotFoundException
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.CommentIntent
@@ -32,7 +32,7 @@ import com.vkmint.android.model.CommentUpdate
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.DraftComment
 import com.vkmint.android.model.criteria.CommentsCriteria
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.UnixTime.now
 import com.vkmint.android.util.Utils.safeCountOf
@@ -148,16 +148,15 @@ internal class CommentsStorage(base: AppStorages) : AbsStorage(base), ICommentsS
         return flow {
             val cursor = createCursorByCriteria(criteria)
             val dbos: MutableList<CommentEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
                     dbos.add(
-                        mapDbo(cursor)
+                        mapDbo(c)
                     )
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -178,13 +177,12 @@ internal class CommentsStorage(base: AppStorages) : AbsStorage(base), ICommentsS
                 ), null
             )
             var comment: DraftComment? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    val dbid = cursor.getInt(BaseColumns._ID)
-                    val text = cursor.getString(CommentsColumns.TEXT)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    val dbid = c.getInt(BaseColumns._ID)
+                    val text = c.getString(CommentsColumns.TEXT)
                     comment = DraftComment(dbid).setText(text)
                 }
-                cursor.close()
             }
             emit(comment)
         }.map { comment ->
@@ -370,17 +368,10 @@ internal class CommentsStorage(base: AppStorages) : AbsStorage(base), ICommentsS
             val uri = getCommentsContentUriFor(accountId)
             val where = BaseColumns._ID + " = ?"
             val args = arrayOf(dbId.toString())
-            val cursor = contentResolver.query(uri, null, where, args, null)
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    val comment = mapDbo(cursor)
-                    cursor.close()
-                    emit(comment)
-                    return@flow
-                }
-                cursor.close()
-            }
-            throw NotFoundException()
+            val comment = contentResolver.query(uri, null, where, args, null)?.use { cursor ->
+                if (cursor.moveToNext()) mapDbo(cursor) else null
+            } ?: throw NotFoundException()
+            emit(comment)
         }
     }
 
@@ -399,11 +390,10 @@ internal class CommentsStorage(base: AppStorages) : AbsStorage(base), ICommentsS
             ), null
         )
         var result: Int? = null
-        if (cursor != null) {
-            if (cursor.moveToNext()) {
-                result = cursor.getInt(0)
+        cursor?.use { c ->
+            if (c.moveToNext()) {
+                result = c.getInt(0)
             }
-            cursor.close()
         }
         return result
     }

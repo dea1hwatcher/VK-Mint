@@ -14,22 +14,22 @@ import com.squareup.picasso3.Picasso
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.PlayerStatus
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.FileType
 import dev.ragnarok.filegallery.model.tags.TagDir
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.picasso.PicassoInstance
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppTextUtils.pluralNumerical
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class TagDirAdapter(context: Context, private var data: List<TagDir>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -168,7 +168,7 @@ class TagDirAdapter(context: Context, private var data: List<TagDir>) :
         audio: TagDir
     ) {
         if (audio.fileNameHash != currAudio?.id && audio.filePathHash != currAudio?.ownerId) {
-            holder.visual.setImageResource(R.drawable.song)
+            holder.visual.setImageResource(com.vkmint.common.R.drawable.song)
             holder.icon.clearColorFilter()
             return
         }

@@ -5,16 +5,16 @@ import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.R
 import com.vkmint.android.api.model.interfaces.IdentificableOwner
-import com.vkmint.android.getBoolean
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readIntArrayList
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.getBoolean
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readIntArrayList
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.settings.Settings.get
 import com.vkmint.android.util.Utils.firstNonEmptyString
-import com.vkmint.android.writeIntList
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeIntList
+import com.vkmint.common.writeTypedObjectCompat
 
 class Dialog : IdentificableOwner, Parcelable {
     var peerId = 0L

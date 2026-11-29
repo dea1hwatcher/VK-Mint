@@ -2,8 +2,8 @@ package com.vkmint.android.util
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 
 class BooleanValue : Parcelable {
     private var value: Boolean

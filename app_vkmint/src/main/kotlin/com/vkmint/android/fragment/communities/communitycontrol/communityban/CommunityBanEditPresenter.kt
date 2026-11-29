@@ -9,7 +9,7 @@ import com.vkmint.android.model.Banned
 import com.vkmint.android.model.BlockReason
 import com.vkmint.android.model.IdOption
 import com.vkmint.android.model.Owner
-import com.vkmint.android.util.Logger.wtf
+import com.vkmint.common.util.Logger.wtf
 import com.vkmint.android.util.Utils.singletonArrayList
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import java.text.DateFormat

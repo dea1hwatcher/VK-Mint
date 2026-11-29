@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.vkmint.android.view.TouchImageView
+    <com.vkmint.common.view.TouchImageView
         android:id="@+id/gif_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

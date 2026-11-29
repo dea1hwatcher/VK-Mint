@@ -10,7 +10,7 @@ import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
@@ -32,7 +32,7 @@ class PhotoAlbumsAdapter(private var data: List<PhotoAlbum>) :
         if (url.nonNullNoEmpty()) {
             with()
                 .load(url)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .tag(Constants.PICASSO_TAG)
                 .into(holder.thumb)
             holder.thumb.visibility = View.VISIBLE

@@ -25,7 +25,7 @@ class FeedbackPhotosAdapter(private var data: List<Photo>) :
         with()
             .load(photo.getUrlForSize(PhotoSize.X, false))
             .tag(Constants.PICASSO_TAG)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(viewHolder.photoImageView)
         viewHolder.photoImageView.setOnClickListener {
             photoSelectionListener?.onPhotoClicked(viewHolder.bindingAdapterPosition, photo)

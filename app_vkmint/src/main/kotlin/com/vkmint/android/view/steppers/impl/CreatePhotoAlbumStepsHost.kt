@@ -4,16 +4,16 @@ import android.os.Bundle
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.R
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Privacy
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.view.steppers.base.AbsStepsHost
 import com.vkmint.android.view.steppers.impl.CreatePhotoAlbumStepsHost.PhotoAlbumState
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class CreatePhotoAlbumStepsHost : AbsStepsHost<PhotoAlbumState>(PhotoAlbumState()) {
     var isAdditionalOptionsEnable = false
@@ -55,7 +55,7 @@ class CreatePhotoAlbumStepsHost : AbsStepsHost<PhotoAlbumState>(PhotoAlbumState(
     }
 
     override fun getCancelButtonText(index: Int): Int {
-        return if (index == 0) R.string.button_cancel else R.string.button_back
+        return if (index == 0) R.string.button_cancel else com.vkmint.common.R.string.button_back
     }
 
     class PhotoAlbumState : AbsState {

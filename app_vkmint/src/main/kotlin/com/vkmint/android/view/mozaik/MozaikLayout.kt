@@ -6,7 +6,7 @@ import android.widget.RelativeLayout
 import androidx.core.view.isGone
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.PostImage
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 import com.vkmint.android.view.mozaik.MatrixCalculator.Libra
 import kotlin.math.roundToInt

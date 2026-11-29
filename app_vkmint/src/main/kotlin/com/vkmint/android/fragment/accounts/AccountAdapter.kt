@@ -14,16 +14,16 @@ import com.vkmint.android.model.Account
 import com.vkmint.android.model.Peer
 import com.vkmint.android.model.User
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.UserInfoResolveUtil
 import com.vkmint.android.util.ViewUtils.displayAvatar
 import com.vkmint.android.util.ViewUtils.getOnlineIcon
 import com.vkmint.android.view.OnlineView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import kotlin.math.abs
 
 class AccountAdapter(
@@ -116,7 +116,7 @@ class AccountAdapter(
             }
         } else {
             if (isCurrent) {
-                holder.active.setImageResource(R.drawable.check)
+                holder.active.setImageResource(com.vkmint.common.R.drawable.check)
             }
         }
         holder.account.setOnClickListener { callback.onClick(account) }

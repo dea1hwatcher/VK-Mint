@@ -80,7 +80,7 @@
                         android:layout_margin="16dp"
                         android:foreground="?attr/selectableItemBackgroundBorderless">
 
-                        <com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+                        <com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
                             android:id="@+id/fragment_video_preview_image"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

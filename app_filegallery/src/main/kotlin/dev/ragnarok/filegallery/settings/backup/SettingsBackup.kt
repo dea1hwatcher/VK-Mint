@@ -3,9 +3,9 @@ package dev.ragnarok.filegallery.settings.backup
 import androidx.annotation.Keep
 import de.maxr1998.modernpreferences.PreferenceScreen
 import dev.ragnarok.filegallery.Includes
-import dev.ragnarok.filegallery.kJson
+import com.vkmint.common.kJson
 import dev.ragnarok.filegallery.model.tags.TagFull
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.syncSingleSafe
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer

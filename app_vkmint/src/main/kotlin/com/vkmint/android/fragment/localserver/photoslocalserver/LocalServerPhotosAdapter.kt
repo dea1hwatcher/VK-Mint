@@ -12,13 +12,13 @@ import com.vkmint.android.R
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoSize
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.AspectRatioImageView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.AspectRatioImageView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class LocalServerPhotosAdapter(context: Context, private var data: List<Photo>) :
     RecyclerView.Adapter<LocalServerPhotosAdapter.ViewHolder>() {
@@ -67,7 +67,7 @@ class LocalServerPhotosAdapter(context: Context, private var data: List<Photo>) 
             with()
                 .load(targetUrl)
                 .tag(Constants.PICASSO_TAG)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(viewHolder.photoImageView)
         } else {
             with().cancelRequest(viewHolder.photoImageView)

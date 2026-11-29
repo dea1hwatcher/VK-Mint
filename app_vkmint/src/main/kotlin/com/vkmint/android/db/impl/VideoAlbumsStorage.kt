@@ -10,13 +10,13 @@ import com.vkmint.android.db.column.VideoAlbumsColumns
 import com.vkmint.android.db.interfaces.IVideoAlbumsStorage
 import com.vkmint.android.db.model.entity.PrivacyEntity
 import com.vkmint.android.db.model.entity.VideoAlbumDboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.VideoAlbumCriteria
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -45,14 +45,13 @@ internal class VideoAlbumsStorage(base: AppStorages) : AbsStorage(base), IVideoA
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val data: MutableList<VideoAlbumDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    data.add(mapAlbum(cursor))
+                    data.add(mapAlbum(c))
                 }
-                cursor.close()
             }
             emit(data)
         }

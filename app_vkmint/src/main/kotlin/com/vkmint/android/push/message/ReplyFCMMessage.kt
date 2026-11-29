@@ -22,7 +22,7 @@ import com.vkmint.android.push.NotificationScheduler.INSTANCE
 import com.vkmint.android.push.OwnerInfo.Companion.getRx
 import com.vkmint.android.settings.Settings.get
 import com.vkmint.android.util.AppPerms
-import com.vkmint.android.util.Logger.e
+import com.vkmint.common.util.Logger.e
 import com.vkmint.android.util.Utils.makeImmutablePendingIntent
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromScopeToMain
 

@@ -19,7 +19,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.audio.audioplaylists.AudioPlaylistsFragment
@@ -37,17 +37,17 @@ import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Compa
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_LOCAL_SERVER_AUDIO
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_PLAYLIST
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_RECOMMENDATIONS
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import com.vkmint.android.view.navigation.AbsNavigationView
 
 class CatalogV2ListFragment : BaseMvpFragment<CatalogV2ListPresenter, ICatalogV2ListView>(),

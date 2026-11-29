@@ -27,17 +27,17 @@ import com.vkmint.android.fragment.audio.audios.AudiosAdapter
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.AudioSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.media.music.MusicPlaybackController.canPlayAfterCurrent
 import com.vkmint.android.media.music.MusicPlaybackController.currentAudio
 import com.vkmint.android.media.music.MusicPlaybackController.playAfterCurrent
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.menu.options.AudioOption
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.SearchByAudioPlace
 import com.vkmint.android.place.PlaceFactory.getArtistPlace
 import com.vkmint.android.place.PlaceFactory.getAudiosInAlbumPlace
@@ -49,7 +49,7 @@ import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadAudio
 import com.vkmint.android.util.Mp3InfoHelper.getBitrate
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import kotlin.math.max
 
 class AudiosSearchFragment :
@@ -117,7 +117,7 @@ class AudiosSearchFragment :
 
     override fun postCreate(root: View) {
         val goTo: FloatingActionButton = root.findViewById(R.id.goto_button)
-        if (isSelectMode) goTo.setImageResource(R.drawable.check) else goTo.setImageResource(R.drawable.audio_player)
+        if (isSelectMode) goTo.setImageResource(com.vkmint.common.R.drawable.check) else goTo.setImageResource(com.vkmint.common.R.drawable.audio_player)
         if (!isSelectMode) {
             goTo.setOnLongClickListener {
                 val curr = currentAudio
@@ -272,7 +272,7 @@ class AudiosSearchFragment :
             OptionRequest(
                 AudioOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -281,7 +281,7 @@ class AudiosSearchFragment :
                 OptionRequest(
                     AudioOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -308,7 +308,7 @@ class AudiosSearchFragment :
                 OptionRequest(
                     AudioOption.add_item_audio,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )
@@ -316,7 +316,7 @@ class AudiosSearchFragment :
                 OptionRequest(
                     AudioOption.edit_track,
                     getString(R.string.edit),
-                    R.drawable.about_writed,
+                    com.vkmint.common.R.drawable.about_writed,
                     true
                 )
             )
@@ -333,7 +333,7 @@ class AudiosSearchFragment :
             OptionRequest(
                 AudioOption.save_item_audio,
                 getString(R.string.save),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -373,7 +373,7 @@ class AudiosSearchFragment :
             OptionRequest(
                 AudioOption.bitrate_item_audio,
                 getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -381,7 +381,7 @@ class AudiosSearchFragment :
             OptionRequest(
                 AudioOption.search_by_artist,
                 getString(R.string.search_by_artist),
-                R.drawable.magnify,
+                com.vkmint.common.R.drawable.magnify,
                 true
             )
         )
@@ -389,13 +389,13 @@ class AudiosSearchFragment :
             OptionRequest(
                 AudioOption.copy_url,
                 getString(R.string.copy_url),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 false
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image_little
         )
         menus.columns(2)
@@ -520,7 +520,7 @@ class AudiosSearchFragment :
     override fun onAudioLyricsReceived(lyricText: String, audio: Audio) {
         val title = audio.artistAndTitle
         MaterialAlertDialogBuilder(requireActivity())
-            .setIcon(R.drawable.dir_song)
+            .setIcon(com.vkmint.common.R.drawable.dir_song)
             .setMessage(lyricText)
             .setTitle(title)
             .setPositiveButton(R.string.button_ok, null)

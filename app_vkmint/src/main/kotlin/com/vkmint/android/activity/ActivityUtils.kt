@@ -10,9 +10,9 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableExtraCompat
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
+import com.vkmint.common.nonNullNoEmpty
 
 object ActivityUtils {
     fun isMimeVideo(mime: String?): Boolean {

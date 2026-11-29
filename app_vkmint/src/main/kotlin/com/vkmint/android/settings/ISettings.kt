@@ -12,7 +12,7 @@ import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.drawer.RecentChat
 import com.vkmint.android.place.Place
 import com.vkmint.android.settings.theme.ThemeOverlay
-import com.vkmint.android.view.pager.Transformers_Types
+import com.vkmint.common.view.pager.Transformers_Types
 import kotlinx.coroutines.flow.SharedFlow
 
 interface ISettings {

@@ -1,5 +1,7 @@
 package com.vkmint.android.view
 
+import com.vkmint.android.view.natives.animation.fromVKVideo
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
@@ -16,14 +18,14 @@ import com.vkmint.android.model.Document
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
 import com.vkmint.android.view.mozaik.MozaikLayout
-import com.vkmint.android.view.natives.animation.AnimatedShapeableImageView
-import com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
 import com.vkmint.android.view.zoomhelper.ZoomHelper.Companion.addZoomableView
 
 class PhotosViewHelper internal constructor(
@@ -116,7 +118,7 @@ class PhotosViewHelper internal constructor(
                                 if (url.nonNullNoEmpty()) {
                                     PicassoInstance.with()
                                         .load(url)
-                                        .placeholder(R.drawable.background_gray)
+                                        .placeholder(com.vkmint.common.R.drawable.background_gray)
                                         .tag(Constants.PICASSO_TAG)
                                         .into(holder.vgVideo)
                                     tmpV.visibility = View.VISIBLE
@@ -143,7 +145,7 @@ class PhotosViewHelper internal constructor(
                 } else if (url.nonNullNoEmpty()) {
                     PicassoInstance.with()
                         .load(url)
-                        .placeholder(R.drawable.background_gray)
+                        .placeholder(com.vkmint.common.R.drawable.background_gray)
                         .tag(Constants.PICASSO_TAG)
                         .into(holder.vgVideo)
                     tmpV.visibility = View.VISIBLE
@@ -155,7 +157,7 @@ class PhotosViewHelper internal constructor(
                 if (url.nonNullNoEmpty()) {
                     PicassoInstance.with()
                         .load(url)
-                        .placeholder(R.drawable.background_gray)
+                        .placeholder(com.vkmint.common.R.drawable.background_gray)
                         .tag(Constants.PICASSO_TAG)
                         .into(holder.vgVideo)
                     tmpV.visibility = View.VISIBLE
@@ -307,7 +309,7 @@ class PhotosViewHelper internal constructor(
                             if (url.nonNullNoEmpty()) {
                                 PicassoInstance.with()
                                     .load(url)
-                                    .placeholder(R.drawable.background_gray)
+                                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                                     .tag(Constants.PICASSO_TAG)
                                     .into(holder.vgPhoto)
                                 tmpV.visibility = View.VISIBLE
@@ -336,7 +338,7 @@ class PhotosViewHelper internal constructor(
             } else if (url.nonNullNoEmpty()) {
                 PicassoInstance.with()
                     .load(url)
-                    .placeholder(R.drawable.background_gray)
+                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                     .tag(Constants.PICASSO_TAG)
                     .into(holder.vgPhoto)
                 tmpV.visibility = View.VISIBLE

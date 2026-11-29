@@ -3,7 +3,7 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.api.model.AccessIdPair
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 class Narratives : AbsModel {
     val id: Int

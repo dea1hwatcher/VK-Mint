@@ -1,5 +1,7 @@
 package com.vkmint.android.view
 
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+
 import android.animation.Animator
 import android.animation.ObjectAnimator
 import android.content.ClipData
@@ -39,12 +41,12 @@ import com.vkmint.android.media.music.MusicPlaybackController.playOrPause
 import com.vkmint.android.media.music.MusicPlaybackController.playerStatus
 import com.vkmint.android.media.music.MusicPlaybackController.stop
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.menu.options.AudioOption
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
@@ -55,20 +57,20 @@ import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.place.PlaceFactory.getSingleTabSearchPlace
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadAudio
 import com.vkmint.android.util.Mp3InfoHelper.getBitrate
 import com.vkmint.android.util.Mp3InfoHelper.getLength
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.hls.M3U8
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class AudioContainer : LinearLayout {
     private val mAudioInteractor: IAudioInteractor by lazy {
@@ -101,7 +103,7 @@ class AudioContainer : LinearLayout {
     private val audioCoverSimple: Int
         get() = if (Settings.get()
                 .main().isAudio_round_icon
-        ) R.drawable.audio_button else R.drawable.audio_button_material
+        ) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private val transformCover: Transformation by lazy {
         if (isAudioRoundIcon) RoundTransformation() else PolyTransformation()
@@ -200,7 +202,7 @@ class AudioContainer : LinearLayout {
     private fun onAudioLyricsReceived(lyricText: String, audio: Audio) {
         val title = audio.artistAndTitle
         MaterialAlertDialogBuilder(context)
-            .setIcon(R.drawable.dir_song)
+            .setIcon(com.vkmint.common.R.drawable.dir_song)
             .setMessage(lyricText)
             .setTitle(title)
             .setPositiveButton(R.string.button_ok, null)
@@ -223,14 +225,14 @@ class AudioContainer : LinearLayout {
 
     private fun updateDownloadState(holder: AudioHolder, audio: Audio) {
         if (audio.downloadIndicator == 2) {
-            holder.saved.setImageResource(R.drawable.remote_cloud)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.remote_cloud)
             Utils.setColorFilter(
                 holder.saved, CurrentTheme.getColorSecondary(
                     context
                 )
             )
         } else {
-            holder.saved.setImageResource(R.drawable.save)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.save)
             Utils.setColorFilter(
                 holder.saved, CurrentTheme.getColorPrimary(
                     context
@@ -254,7 +256,7 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.play_item_audio,
                 context.getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -263,7 +265,7 @@ class AudioContainer : LinearLayout {
                 OptionRequest(
                     AudioOption.play_item_after_current_audio,
                     context.getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -289,7 +291,7 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.add_item_audio,
                 context.getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -305,7 +307,7 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.save_item_audio,
                 context.getString(R.string.save),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -345,7 +347,7 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.bitrate_item_audio,
                 context.getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -353,7 +355,7 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.search_by_artist,
                 context.getString(R.string.search_by_artist),
-                R.drawable.magnify,
+                com.vkmint.common.R.drawable.magnify,
                 true
             )
         )
@@ -361,13 +363,13 @@ class AudioContainer : LinearLayout {
             OptionRequest(
                 AudioOption.copy_url,
                 context.getString(R.string.copy_url),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 false
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image_little
         )
         menus.columns(2)
@@ -616,7 +618,7 @@ class AudioContainer : LinearLayout {
             if (!audio.isLocal && !audio.isLocalServer && Constants.DEFAULT_ACCOUNT_TYPE == AccountType.VK_ANDROID && !audio.isHLS) {
                 check.quality.visibility = VISIBLE
                 if (audio.isHq) {
-                    check.quality.setImageResource(R.drawable.high_quality)
+                    check.quality.setImageResource(com.vkmint.common.R.drawable.high_quality)
                 } else {
                     check.quality.setImageResource(R.drawable.low_quality)
                 }

@@ -1,7 +1,7 @@
 package dev.ragnarok.filegallery.fragment.base.compat
 
 import android.os.Bundle
-import dev.ragnarok.filegallery.activity.NoMainActivity
+import com.vkmint.common.activity.NoMainActivity
 import dev.ragnarok.filegallery.fragment.base.core.IErrorView
 import dev.ragnarok.filegallery.fragment.base.core.IMvpView
 import dev.ragnarok.filegallery.fragment.base.core.IPresenter

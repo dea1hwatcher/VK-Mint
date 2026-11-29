@@ -30,12 +30,12 @@ import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.base.MenuAdapter
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.fragment.base.horizontal.HorizontalOptionsAdapter
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.Option
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.Option
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.DocFilter
 import com.vkmint.android.model.Document
@@ -48,7 +48,7 @@ import com.vkmint.android.model.menu.options.DocsOption
 import com.vkmint.android.model.selection.FileManagerSelectableSource
 import com.vkmint.android.model.selection.LocalPhotosSelectableSource
 import com.vkmint.android.model.selection.Sources
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory.getDocPreviewPlace
 import com.vkmint.android.place.PlaceFactory.getGifPagerPlace
@@ -353,7 +353,7 @@ class DocsFragment : BaseMvpFragment<DocsListPresenter, IDocListView>(), IDocLis
             OptionRequest(
                 DocsOption.share_item_doc,
                 getString(R.string.share),
-                R.drawable.share,
+                com.vkmint.common.R.drawable.share,
                 true
             )
         )
@@ -370,7 +370,7 @@ class DocsFragment : BaseMvpFragment<DocsListPresenter, IDocListView>(), IDocLis
                 OptionRequest(
                     DocsOption.delete_item_doc,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )
@@ -379,7 +379,7 @@ class DocsFragment : BaseMvpFragment<DocsListPresenter, IDocListView>(), IDocLis
                 OptionRequest(
                     DocsOption.add_item_doc,
                     getString(R.string.action_add),
-                    R.drawable.plus,
+                    com.vkmint.common.R.drawable.plus,
                     true
                 )
             )
@@ -404,12 +404,12 @@ class DocsFragment : BaseMvpFragment<DocsListPresenter, IDocListView>(), IDocLis
         document: Document
     ) {
         val items: MutableList<Item> = ArrayList()
-        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         items.add(
             Item(

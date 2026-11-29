@@ -22,7 +22,7 @@ import com.vkmint.android.fragment.base.AttachmentsViewBinder
 import com.vkmint.android.fragment.base.AttachmentsViewBinder.OnAttachmentsActionCallback
 import com.vkmint.android.fragment.base.AttachmentsViewBinder.VoiceActionListener
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.Keyboard
 import com.vkmint.android.model.LastReadId
@@ -30,8 +30,8 @@ import com.vkmint.android.model.Message
 import com.vkmint.android.model.MessageStatus
 import com.vkmint.android.model.ReactionAsset
 import com.vkmint.android.model.ReactionWithAsset
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
@@ -46,7 +46,7 @@ import com.vkmint.android.view.LinkHelperTextView
 import com.vkmint.android.view.MessageView
 import com.vkmint.android.view.OnlineView
 import com.vkmint.android.view.ReactionContainer
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -58,7 +58,10 @@ class MessagesAdapter(
     private val attachmentsActionCallback: OnAttachmentsActionCallback,
     private val disableRead: Boolean
 ) : RecyclerBindableAdapter<Message, RecyclerView.ViewHolder>(items) {
-    private val df = SimpleDateFormat("dd.MM.yyyy HH:mm", Utils.appLocale)
+    private val df = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat =
+            SimpleDateFormat("dd.MM.yyyy HH:mm", Utils.appLocale)
+    }
     private val attachmentsViewBinder: AttachmentsViewBinder =
         AttachmentsViewBinder(context, attachmentsActionCallback)
     private val avatarTransformation: Transformation = CurrentTheme.createTransformationForAvatar()
@@ -265,7 +268,7 @@ class MessagesAdapter(
                     text =
                         "$text " + textView.context.getString(
                             R.string.message_edited_at,
-                            df.format(DATE)
+                            df.get()?.format(DATE).orEmpty()
                         )
                 }
                 textView.text = text

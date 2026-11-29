@@ -3,7 +3,7 @@ package dev.ragnarok.filegallery.settings
 import android.content.Context
 import android.graphics.Color
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.view.media.PathAnimator
 
 object CurrentTheme {

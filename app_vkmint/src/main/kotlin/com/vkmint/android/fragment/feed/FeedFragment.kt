@@ -30,7 +30,7 @@ import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.domain.interfaces.ILikesInteractor
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.base.horizontal.HorizontalOptionsAdapter
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
@@ -39,7 +39,7 @@ import com.vkmint.android.model.CommentedType
 import com.vkmint.android.model.FeedSource
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.News
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceFactory.getCommentsPlace
@@ -47,7 +47,7 @@ import com.vkmint.android.place.PlaceFactory.getLikesCopiesPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.is600dp
 import com.vkmint.android.util.Utils.isLandscape
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.LoadMoreFooterHelper
 import com.vkmint.android.view.LoadMoreFooterHelper.Companion.createFrom
 import com.vkmint.android.view.navigation.AbsNavigationView

@@ -35,7 +35,7 @@ import com.vkmint.android.dialog.PostShareDialog.Methods
 import com.vkmint.android.domain.interfaces.ILikesInteractor
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.base.MenuAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.link.LinkHelper.openLinkInBrowser
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory.withSpans
@@ -48,7 +48,7 @@ import com.vkmint.android.model.Text
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.menu.Item
 import com.vkmint.android.model.menu.Section
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory.getCommentsPlace
 import com.vkmint.android.place.PlaceFactory.getLikesCopiesPlace
@@ -57,7 +57,7 @@ import com.vkmint.android.place.PlaceUtil.goToPostCreation
 import com.vkmint.android.settings.AppPrefs
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.AppTextUtils.getDateFromUnixTime
@@ -68,8 +68,8 @@ import com.vkmint.android.util.Utils.shareLink
 import com.vkmint.android.util.ViewUtils.displayAvatar
 import com.vkmint.android.view.CircleCounterButton
 import com.vkmint.android.view.LinkHelperTextView
-import com.vkmint.android.view.natives.animation.AnimatedShapeableImageView
-import com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
 
 class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPreviewView>(),
     IVideoPreviewView, MenuProvider {
@@ -328,7 +328,7 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
                             if (imageUrl.nonNullNoEmpty()) {
                                 with()
                                     .load(imageUrl)
-                                    .placeholder(R.drawable.background_gray)
+                                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                                     .tag(Constants.PICASSO_TAG)
                                     .into(pp)
                             } else {
@@ -354,7 +354,7 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
             } else if (imageUrl.nonNullNoEmpty()) {
                 with()
                     .load(imageUrl)
-                    .placeholder(R.drawable.background_gray)
+                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                     .into(pp)
             }
         }
@@ -399,14 +399,14 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
     override fun displayShareDialog(accountId: Long, video: Video, canPostToMyWall: Boolean) {
         val items: MutableList<Item> = ArrayList()
         if (!video.private) {
-            items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+            items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         }
 
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
 
         if (canPostToMyWall) {
@@ -457,7 +457,7 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
         if (video.hls.nonNullNoEmpty() && !isDownload) {
             items.add(
                 Item(Menu.HLS, Text(R.string.play_hls))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setColor("#ff0000".toColor())
                     .setSection(section)
             )
@@ -467,55 +467,55 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
                 Item(Menu.LIVE, Text(R.string.player_live))
                     .setSection(section)
                     .setColor("#ff0000".toColor())
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
             )
         }
         if (video.mp4link240.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_240, Text(R.string.play_240))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link360.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_360, Text(R.string.play_360))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link480.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_480, Text(R.string.play_480))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link720.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_720, Text(R.string.play_720))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link1080.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_1080, Text(R.string.play_1080))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link1440.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_1440, Text(R.string.play_1440))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
         if (video.mp4link2160.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.P_2160, Text(R.string.play_2160))
-                    .setIcon(R.drawable.video)
+                    .setIcon(com.vkmint.common.R.drawable.video)
                     .setSection(section)
             )
         }
@@ -592,7 +592,7 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
         if (external.nonNullNoEmpty()) {
             items.add(
                 Item(Menu.COPY_LINK, Text(R.string.target_url))
-                    .setIcon(R.drawable.content_copy)
+                    .setIcon(com.vkmint.common.R.drawable.content_copy)
                     .setSection(SECTION_OTHER)
             )
         }
@@ -617,7 +617,7 @@ class VideoPreviewFragment : BaseMvpFragment<VideoPreviewPresenter, IVideoPrevie
         ) {
             items.add(
                 Item(Menu.DOWNLOAD, Text(R.string.download))
-                    .setIcon(R.drawable.save)
+                    .setIcon(com.vkmint.common.R.drawable.save)
                     .setSection(SECTION_OTHER)
             )
         }

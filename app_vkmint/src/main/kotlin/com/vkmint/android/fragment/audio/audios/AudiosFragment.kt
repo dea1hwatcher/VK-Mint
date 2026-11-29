@@ -43,13 +43,13 @@ import com.vkmint.android.media.music.MusicPlaybackController.canPlayAfterCurren
 import com.vkmint.android.media.music.MusicPlaybackController.currentAudio
 import com.vkmint.android.media.music.MusicPlaybackController.playAfterCurrent
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.AudioPlaylist
 import com.vkmint.android.model.menu.options.AudioOption
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory.SearchByAudioPlace
 import com.vkmint.android.place.PlaceFactory.getArtistPlace
@@ -66,8 +66,8 @@ import com.vkmint.android.util.HelperSimple.needHelp
 import com.vkmint.android.util.Mp3InfoHelper.getBitrate
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
 import com.vkmint.android.view.navigation.AbsNavigationView
 import kotlin.math.max
 
@@ -195,7 +195,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
         }
         val searchView: MySearchView = root.findViewById(R.id.searchview)
         searchView.setRightButtonVisibility(false)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 lazyPresenter {
@@ -233,17 +233,17 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
         }
         saveMode.setOnClickListener {
             isSaveMode = !isSaveMode
-            goTo.setImageResource(if (isSaveMode) R.drawable.check else R.drawable.audio_player)
-            saveMode.setIconResource(if (isSaveMode) R.drawable.ic_dismiss else R.drawable.save)
+            goTo.setImageResource(if (isSaveMode) com.vkmint.common.R.drawable.check else com.vkmint.common.R.drawable.audio_player)
+            saveMode.setIconResource(if (isSaveMode) R.drawable.ic_dismiss else com.vkmint.common.R.drawable.save)
             mAudiosAdapter?.toggleSelectMode(isSaveMode)
             presenter?.fireUpdateSelectMode()
         }
         if (isSelectMode) {
-            goTo.setImageResource(R.drawable.check)
+            goTo.setImageResource(com.vkmint.common.R.drawable.check)
             saveMode.setIconResource(R.drawable.ic_dismiss)
         } else {
-            goTo.setImageResource(R.drawable.audio_player)
-            saveMode.setIconResource(R.drawable.save)
+            goTo.setImageResource(com.vkmint.common.R.drawable.audio_player)
+            saveMode.setIconResource(com.vkmint.common.R.drawable.save)
         }
         goTo.setOnLongClickListener {
             if (!isSelectMode && !isSaveMode) {
@@ -267,8 +267,8 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                 if (isSaveMode) {
                     presenter?.fireMultipleDownload(requireActivity())
                     isSaveMode = false
-                    goTo.setImageResource(R.drawable.audio_player)
-                    saveMode.setIconResource(R.drawable.save)
+                    goTo.setImageResource(com.vkmint.common.R.drawable.audio_player)
+                    saveMode.setIconResource(com.vkmint.common.R.drawable.save)
                     mAudiosAdapter?.toggleSelectMode(isSaveMode)
                 } else {
                     val curr = currentAudio
@@ -429,7 +429,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             OptionRequest(
                 AudioOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -438,7 +438,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                 OptionRequest(
                     AudioOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -466,7 +466,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                     OptionRequest(
                         AudioOption.add_item_audio,
                         getString(R.string.delete),
-                        R.drawable.ic_outline_delete,
+                        com.vkmint.common.R.drawable.ic_outline_delete,
                         true
                     )
                 )
@@ -475,7 +475,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                     OptionRequest(
                         AudioOption.add_item_audio,
                         getString(R.string.delete_from_playlist),
-                        R.drawable.ic_outline_delete,
+                        com.vkmint.common.R.drawable.ic_outline_delete,
                         false
                     )
                 )
@@ -484,7 +484,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                 OptionRequest(
                     AudioOption.edit_track,
                     getString(R.string.edit),
-                    R.drawable.about_writed,
+                    com.vkmint.common.R.drawable.about_writed,
                     true
                 )
             )
@@ -501,7 +501,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             OptionRequest(
                 AudioOption.save_item_audio,
                 getString(R.string.save),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -541,7 +541,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             OptionRequest(
                 AudioOption.bitrate_item_audio,
                 getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -549,7 +549,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             OptionRequest(
                 AudioOption.search_by_artist,
                 getString(R.string.search_by_artist),
-                R.drawable.magnify,
+                com.vkmint.common.R.drawable.magnify,
                 true
             )
         )
@@ -557,13 +557,13 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             OptionRequest(
                 AudioOption.copy_url,
                 getString(R.string.copy_url),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 false
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image_little
         )
         menus.columns(2)
@@ -688,7 +688,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
     override fun onAudioLyricsReceived(lyricText: String, audio: Audio) {
         val title = audio.artistAndTitle
         MaterialAlertDialogBuilder(requireActivity())
-            .setIcon(R.drawable.dir_song)
+            .setIcon(com.vkmint.common.R.drawable.dir_song)
             .setMessage(lyricText)
             .setTitle(title)
             .setPositiveButton(R.string.button_ok, null)

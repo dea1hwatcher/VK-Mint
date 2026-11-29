@@ -10,7 +10,7 @@ import com.vkmint.android.model.FavePage
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.SelectProfileCriteria
 import com.vkmint.android.model.User
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
 
 object SelectionUtils {
@@ -33,9 +33,9 @@ object SelectionUtils {
         if (!canSelect && selectionView == null) return
         if (canSelect && selectionView == null) {
             selectionView = ImageView(context)
-            selectionView.setImageResource(R.drawable.plus)
+            selectionView.setImageResource(com.vkmint.common.R.drawable.plus)
             selectionView.tag = VIEW_TAG
-            selectionView.setBackgroundResource(R.drawable.circle_back)
+            selectionView.setBackgroundResource(com.vkmint.common.R.drawable.circle_back)
             selectionView.background.alpha = 150
             selectionView.layoutParams = createLayoutParams(root)
             val dp4px = Utils.dpToPx(4f, context).toInt()

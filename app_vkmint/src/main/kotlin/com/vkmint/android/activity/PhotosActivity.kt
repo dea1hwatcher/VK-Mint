@@ -1,11 +1,13 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.os.Bundle
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.fragment.photos.localimagealbums.LocalImageAlbumsFragment
 import com.vkmint.android.fragment.photos.localphotos.LocalPhotosFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.LocalImageAlbum
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider

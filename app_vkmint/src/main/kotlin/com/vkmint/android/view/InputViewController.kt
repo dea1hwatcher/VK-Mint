@@ -15,10 +15,10 @@ import android.widget.TextView
 import androidx.core.view.isEmpty
 import com.google.android.material.textfield.TextInputEditText
 import com.vkmint.android.R
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.Keyboard
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
@@ -323,7 +323,7 @@ class InputViewController(
     private fun resolveSendButton() {
         when (mCurrentMode) {
             Mode.VOICE_RECORD -> {
-                mButtonSend.setImageResource(R.drawable.check)
+                mButtonSend.setImageResource(com.vkmint.common.R.drawable.check)
                 setupPrimaryButton(true)
             }
 
@@ -333,7 +333,7 @@ class InputViewController(
             }
 
             Mode.EDITING -> {
-                mButtonSend.setImageResource(R.drawable.check)
+                mButtonSend.setImageResource(com.vkmint.common.R.drawable.check)
                 setupPrimaryButton(canEditingSave)
             }
         }
@@ -344,7 +344,7 @@ class InputViewController(
     }
 
     fun setupRecordPauseButton(isRecording: Boolean) {
-        mRecordResumePause.setImageResource(if (isRecording) R.drawable.pause else R.drawable.play)
+        mRecordResumePause.setImageResource(if (isRecording) R.drawable.pause else com.vkmint.common.R.drawable.play)
     }
 
     fun switchModeToEditing(canSave: Boolean) {

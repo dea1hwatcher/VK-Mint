@@ -17,7 +17,7 @@ import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class FavePhotosAdapter(context: Context, private var data: List<Photo>) :
     RecyclerView.Adapter<FavePhotosAdapter.ViewHolder>() {
@@ -68,7 +68,7 @@ class FavePhotosAdapter(context: Context, private var data: List<Photo>) :
         with()
             .load(photo.getUrlForSize(PhotoSize.X, false))
             .tag(Constants.PICASSO_TAG)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(viewHolder.photoImageView)
         viewHolder.cardView.setOnClickListener {
             photoSelectionListener?.onPhotoClicked(viewHolder.bindingAdapterPosition, photo)

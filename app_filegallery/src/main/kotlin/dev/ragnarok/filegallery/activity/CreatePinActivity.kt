@@ -1,5 +1,7 @@
 package dev.ragnarok.filegallery.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.os.Bundle
 import dev.ragnarok.filegallery.fragment.pin.createpin.CreatePinFragment
 import dev.ragnarok.filegallery.util.Utils

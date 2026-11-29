@@ -2,7 +2,7 @@ package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.VKApiAttachments
 import com.vkmint.android.api.model.VKApiComment
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonObject

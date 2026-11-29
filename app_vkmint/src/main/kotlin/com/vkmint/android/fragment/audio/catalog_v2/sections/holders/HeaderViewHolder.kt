@@ -10,7 +10,7 @@ import com.vkmint.android.R
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Block
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Button
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.util.Utils
 
@@ -118,7 +118,7 @@ class HeaderViewHolder(itemView: View) : IViewHolder(itemView) {
                 PicassoInstance.with()
                     .load(catalogLayout.topTitleIcon)
                     .tag(Constants.PICASSO_TAG)
-                    .placeholder(R.drawable.background_gray)
+                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                     .into(top_title_icon)
             } else {
                 PicassoInstance.with().cancelRequest(top_title_icon)

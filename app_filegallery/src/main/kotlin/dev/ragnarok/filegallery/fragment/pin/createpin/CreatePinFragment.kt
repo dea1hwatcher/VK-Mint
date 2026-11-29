@@ -14,9 +14,9 @@ import androidx.core.view.WindowInsetsCompat
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
-import dev.ragnarok.filegallery.view.KeyboardView
-import dev.ragnarok.filegallery.view.KeyboardView.OnKeyboardClickListener
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.view.KeyboardView
+import com.vkmint.common.view.KeyboardView.OnKeyboardClickListener
 
 class CreatePinFragment : BaseMvpFragment<CreatePinPresenter, ICreatePinView>(), ICreatePinView,
     OnKeyboardClickListener, BackPressCallback {
@@ -59,7 +59,7 @@ class CreatePinFragment : BaseMvpFragment<CreatePinPresenter, ICreatePinView>(),
 
     override fun displayErrorAnimation() {
         if (mValuesRoot != null) {
-            val animation = AnimationUtils.loadAnimation(requireActivity(), R.anim.anim_invalid_pin)
+            val animation = AnimationUtils.loadAnimation(requireActivity(), com.vkmint.common.R.anim.anim_invalid_pin)
             mValuesRoot?.startAnimation(animation)
         }
     }

@@ -31,13 +31,13 @@ import com.vkmint.android.model.Poll
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.util.AppTextUtils
-import com.vkmint.android.view.CircleRoadProgress
+import com.vkmint.common.view.CircleRoadProgress
 
 class AttachmentsBottomSheetAdapter(
     private val data: List<AttachmentEntry>,
@@ -192,11 +192,11 @@ class AttachmentsBottomSheetAdapter(
     private fun bindImageView(holder: EntryHolder, url: String?) {
         if (url.isNullOrEmpty()) {
             with().cancelRequest(holder.image)
-            holder.image.setImageResource(R.drawable.background_gray)
+            holder.image.setImageResource(com.vkmint.common.R.drawable.background_gray)
         } else {
             with()
                 .load(url)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.image)
         }
     }
@@ -358,7 +358,7 @@ class AttachmentsBottomSheetAdapter(
         holder.buttonRetry.visibility = View.GONE
         holder.tintView.visibility = View.GONE
         with()
-            .load(R.drawable.background_gray)
+            .load(com.vkmint.common.R.drawable.background_gray)
             .into(holder.image)
         holder.title.text =
             holder.title.context.getString(R.string.poll) + " " + poll.question.orEmpty()
@@ -408,11 +408,11 @@ class AttachmentsBottomSheetAdapter(
         if (upload.hasThumbnail()) {
             with()
                 .load(upload.buildThumbnailUri())
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.image)
         } else {
             with().cancelRequest(holder.image)
-            holder.image.setImageResource(R.drawable.background_gray)
+            holder.image.setImageResource(com.vkmint.common.R.drawable.background_gray)
         }
     }
 

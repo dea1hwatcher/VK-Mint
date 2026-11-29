@@ -6,9 +6,9 @@ import dev.ragnarok.filegallery.Includes.networkInterfaces
 import dev.ragnarok.filegallery.api.interfaces.ILocalServerApi
 import dev.ragnarok.filegallery.fragment.base.RxSupportPresenter
 import dev.ragnarok.filegallery.model.Photo
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.util.FindAt
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.FindAt
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain

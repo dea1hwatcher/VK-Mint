@@ -5,8 +5,8 @@ import android.os.Parcelable
 import androidx.annotation.StringRes
 import com.google.errorprone.annotations.Keep
 import com.vkmint.android.R
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 import kotlinx.serialization.Serializable
 
 @Keep

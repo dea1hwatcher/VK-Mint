@@ -15,14 +15,14 @@ import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.activity.ProfileSelectable
 import com.vkmint.android.fragment.fave.FaveTabsFragment
 import com.vkmint.android.fragment.friends.friendstabs.FriendsTabsFragment
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.SelectProfileCriteria
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.MainActivityTransforms
 import com.vkmint.android.util.Utils
 import kotlin.math.max

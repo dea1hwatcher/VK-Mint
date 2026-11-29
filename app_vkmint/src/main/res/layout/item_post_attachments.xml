@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <com.vkmint.android.view.AspectRatioImageView
+            <com.vkmint.common.view.AspectRatioImageView
                 android:id="@+id/item_attachment_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
                     android:src="@drawable/close"
                     app:tint="?white_color_contrast_fix" />
 
-                <com.vkmint.android.view.CircleRoadProgress
+                <com.vkmint.common.view.CircleRoadProgress
                     android:id="@+id/item_attachment_progress"
                     android:layout_width="56dp"
                     android:layout_height="56dp"

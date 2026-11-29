@@ -10,7 +10,7 @@ import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 
 class VKPhotoAlbumsAdapter(private var data: List<PhotoAlbum>) :
@@ -29,7 +29,7 @@ class VKPhotoAlbumsAdapter(private var data: List<PhotoAlbum>) :
             with()
                 .load(thumb)
                 .tag(Constants.PICASSO_TAG)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.imageView)
         } else {
             with().cancelRequest(holder.imageView)

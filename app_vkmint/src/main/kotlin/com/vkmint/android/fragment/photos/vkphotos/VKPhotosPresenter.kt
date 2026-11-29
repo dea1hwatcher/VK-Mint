@@ -12,7 +12,7 @@ import com.vkmint.android.domain.Repository.owners
 import com.vkmint.android.domain.interfaces.IOwnersRepository
 import com.vkmint.android.domain.interfaces.IPhotosInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.LocalPhoto
@@ -25,7 +25,7 @@ import com.vkmint.android.model.wrappers.SelectablePhotoWrapper
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.fenrir.module.parcel.ParcelFlags
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.IUploadManager
 import com.vkmint.android.upload.IUploadManager.IProgressUpdate
@@ -37,7 +37,7 @@ import com.vkmint.android.upload.UploadResult
 import com.vkmint.android.upload.UploadUtils.createIntents
 import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.Utils.getSelected
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

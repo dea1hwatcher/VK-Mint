@@ -4,10 +4,10 @@ import com.vkmint.android.Constants
 import com.vkmint.android.api.interfaces.INetworker
 import com.vkmint.android.api.model.VKApiLongpollServer
 import com.vkmint.android.api.model.longpoll.VKApiLongpollUpdates
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.PersistentLogger.logThrowable
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain

@@ -6,11 +6,11 @@ import android.database.Cursor
 import android.provider.BaseColumns
 import android.provider.ContactsContract
 import androidx.annotation.Keep
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.SerialName
@@ -79,17 +79,17 @@ object ContactsUtils {
         var emails: ArrayList<String> = ArrayList()
 
         fun findMails(cr: ContentResolver) {
-            val ce: Cursor? = cr.query(
+            cr.query(
                 ContactsContract.CommonDataKinds.Email.CONTENT_URI,
                 null,
                 ContactsContract.CommonDataKinds.Email.CONTACT_ID + " = ?",
                 arrayOf(contact_id.toString()),
                 null
-            )
-            while (ce?.moveToNext() == true) {
-                ce.getString(ContactsContract.CommonDataKinds.Email.DATA)?.let { emails.add(it) }
+            )?.use { ce ->
+                while (ce.moveToNext()) {
+                    ce.getString(ContactsContract.CommonDataKinds.Email.DATA)?.let { emails.add(it) }
+                }
             }
-            ce?.close()
         }
 
         fun check(): Boolean {
@@ -97,21 +97,21 @@ object ContactsUtils {
         }
 
         fun findPhones(cr: ContentResolver) {
-            val ce: Cursor? = cr.query(
+            cr.query(
                 ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
                 null,
                 ContactsContract.CommonDataKinds.Phone.CONTACT_ID + " = ?",
                 arrayOf(contact_id.toString()),
                 null
-            )
-            while (ce?.moveToNext() == true) {
-                stripExceptNumbers(ce.getString(ContactsContract.CommonDataKinds.Phone.NUMBER))?.let {
-                    phones.add(
-                        it
-                    )
+            )?.use { ce ->
+                while (ce.moveToNext()) {
+                    stripExceptNumbers(ce.getString(ContactsContract.CommonDataKinds.Phone.NUMBER))?.let {
+                        phones.add(
+                            it
+                        )
+                    }
                 }
             }
-            ce?.close()
         }
     }
 
@@ -125,28 +125,23 @@ object ContactsUtils {
                 null,
                 null,
                 null
-            )
-            if (cursor == null) {
-                throw Throwable("Can't collect contact list!")
-            } else {
-                if (cursor.count > 0) {
-                    while (cursor.moveToNext()) {
-                        val stmp = ContactData(cursor)
-                        stmp.findPhones(cr)
-                        stmp.findMails(cr)
-                        if (stmp.check()) {
-                            contacts.add(stmp)
-                        }
+            ) ?: throw Throwable("Can't collect contact list!")
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    val stmp = ContactData(c)
+                    stmp.findPhones(cr)
+                    stmp.findMails(cr)
+                    if (stmp.check()) {
+                        contacts.add(stmp)
                     }
-                    cursor.close()
                 }
-                if (contacts.isEmpty()) {
-                    throw Throwable("Can't collect contact list!")
-                }
-                emit(
-                    kJson.encodeToString(ListSerializer(ContactData.serializer()), contacts)
-                )
             }
+            if (contacts.isEmpty()) {
+                throw Throwable("Can't collect contact list!")
+            }
+            emit(
+                kJson.encodeToString(ListSerializer(ContactData.serializer()), contacts)
+            )
         }
     }
 }

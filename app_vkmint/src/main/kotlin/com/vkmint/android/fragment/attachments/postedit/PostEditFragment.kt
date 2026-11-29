@@ -15,7 +15,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.fragment.attachments.abspostedit.AbsPostEditFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.WallEditorAttrs
 import com.vkmint.android.settings.Settings

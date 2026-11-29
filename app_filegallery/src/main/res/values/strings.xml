@@ -177,7 +177,6 @@
     </string-array>
 
     <string name="files">Files</string>
-    <string name="button_back">Back</string>
     <string name="search_hint">Search</string>
     <string name="close">Close</string>
     <string name="search_options">Search Options</string>

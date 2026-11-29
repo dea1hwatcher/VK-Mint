@@ -23,12 +23,12 @@ import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.setToolbarSubtitle
 import com.vkmint.android.activity.ActivityUtils.setToolbarTitle
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.Manager
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.settings.AvatarStyle

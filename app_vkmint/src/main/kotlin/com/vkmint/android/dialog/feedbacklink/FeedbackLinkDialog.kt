@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
 import com.vkmint.android.model.Comment

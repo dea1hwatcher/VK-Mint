@@ -74,9 +74,17 @@ internal class SensorsDataRepositoryImpl private constructor(
     }
 
     override fun stopListening() {
+        handler.removeCallbacksAndMessages(null)
         accelerometer.stopListening()
         gyroscope.stopListening()
         motion.stopListening()
+        currentSensors = emptyList()
+        currentAccelerometerSensorData = null
+        currentGyroscopeSensorData = null
+        currentMotionSensorData = null
+        accelerometerChanged = false
+        gyroscopeChanged = false
+        motionChanged = false
     }
 
     private fun onNewData(onDataUpdate: (SensorsData) -> Unit) {

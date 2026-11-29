@@ -6,8 +6,8 @@ import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.ParcelableModelWrapper.Companion.readModel
 import com.vkmint.android.model.ParcelableModelWrapper.Companion.writeModel
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class CommentFeedback : Feedback {
     var commentOf: AbsModel? = null

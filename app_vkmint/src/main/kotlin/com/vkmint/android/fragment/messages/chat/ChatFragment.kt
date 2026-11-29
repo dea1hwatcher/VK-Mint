@@ -72,18 +72,18 @@ import com.vkmint.android.fragment.messages.chatusersdomain.ChatUsersDomainFragm
 import com.vkmint.android.fragment.poll.createpoll.CreatePollDialogFragment
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.criteria.MessageSearchCriteria
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.ChatOnScrollListener
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.materialpopupmenu.popupMenu
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.materialpopupmenu.popupMenu
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.Audio
@@ -110,7 +110,7 @@ import com.vkmint.android.model.selection.LocalPhotosSelectableSource
 import com.vkmint.android.model.selection.LocalVideosSelectableSource
 import com.vkmint.android.model.selection.Sources
 import com.vkmint.android.model.selection.VKPhotosSelectableSource
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.PlaceFactory
@@ -122,20 +122,20 @@ import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.FindAttachmentType
 import com.vkmint.android.util.InputTextDialog
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.ScreenshotHelper
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.BotKeyboardView
 import com.vkmint.android.view.InputViewController
 import com.vkmint.android.view.LinkHelperTextView
 import com.vkmint.android.view.LoadMoreFooterHelper
 import com.vkmint.android.view.ReactionContainer
-import com.vkmint.android.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.WeakViewAnimatorAdapter
 import com.vkmint.android.view.emoji.EmojiconsPopup
 import com.vkmint.android.view.emoji.StickersKeyWordsAdapter
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import me.minetsh.imaging.IMGEditActivity
 import java.io.File
 import java.lang.ref.WeakReference
@@ -407,7 +407,7 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
                 it.setImageResource(R.drawable.attachment)
                 it.setOnClickListener { presenter?.fireDialogAttachmentsClick() }
             } else {
-                it.setImageResource(R.drawable.ic_outline_keyboard_arrow_up)
+                it.setImageResource(com.vkmint.common.R.drawable.ic_outline_keyboard_arrow_up)
                 it.setOnClickListener { presenter?.fireScrollToUnread() }
                 it.setOnLongClickListener { presenter?.fireDialogAttachmentsClick(); true; }
             }
@@ -521,17 +521,17 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
 
             AbsLongpollEvent.ACTION_USER_UPLOADING_PHOTO_IN_CONVERSATION -> {
                 typingMsg?.setText(R.string.user_uploading_photo)
-                typingMsgType?.setImageResource(R.drawable.ic_notification_upload)
+                typingMsgType?.setImageResource(com.vkmint.common.R.drawable.ic_notification_upload)
             }
 
             AbsLongpollEvent.ACTION_USER_UPLOADING_VIDEO_IN_CONVERSATION -> {
                 typingMsg?.setText(R.string.user_uploading_video)
-                typingMsgType?.setImageResource(R.drawable.ic_notification_upload)
+                typingMsgType?.setImageResource(com.vkmint.common.R.drawable.ic_notification_upload)
             }
 
             AbsLongpollEvent.ACTION_USER_UPLOADING_FILE_IN_CONVERSATION -> {
                 typingMsg?.setText(R.string.user_uploading_file)
-                typingMsgType?.setImageResource(R.drawable.ic_notification_upload)
+                typingMsgType?.setImageResource(com.vkmint.common.R.drawable.ic_notification_upload)
             }
 
             else -> {
@@ -619,7 +619,7 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
                             }
                         }
                         item(R.string.copy_data) {
-                            icon = R.drawable.content_copy
+                            icon = com.vkmint.common.R.drawable.content_copy
                             iconColor = CurrentTheme.getColorSecondary(requireActivity())
                             onSelect {
                                 presenter?.fireActionModeCopyClick()
@@ -668,7 +668,7 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
                             }
                         }
                         item(R.string.delete) {
-                            icon = R.drawable.ic_outline_delete
+                            icon = com.vkmint.common.R.drawable.ic_outline_delete
                             iconColor = CurrentTheme.getColorSecondary(requireActivity())
                             onSelect {
                                 presenter?.fireActionModeDeleteClick()
@@ -1763,7 +1763,7 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
     }
 
     private fun resolveToolbarNavigationIcon() {
-        toolbar?.setNavigationIcon(R.drawable.arrow_left)
+        toolbar?.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
         toolbar?.setNavigationOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
     }
 
@@ -1822,12 +1822,12 @@ class ChatFragment : PlaceSupportMvpFragment<ChatPresenter, IChatView>(), IChatV
 
         val menus = ModalBottomSheetDialogFragment.Builder().apply {
             add(OptionRequest(0, getString(R.string.photos), R.drawable.photo_album, true))
-            add(OptionRequest(1, getString(R.string.videos), R.drawable.video, true))
+            add(OptionRequest(1, getString(R.string.videos), com.vkmint.common.R.drawable.video, true))
             add(OptionRequest(2, getString(R.string.documents), R.drawable.book, true))
-            add(OptionRequest(3, getString(R.string.music), R.drawable.song, true))
-            add(OptionRequest(4, getString(R.string.links), R.drawable.web, true))
+            add(OptionRequest(3, getString(R.string.music), com.vkmint.common.R.drawable.song, true))
+            add(OptionRequest(4, getString(R.string.links), com.vkmint.common.R.drawable.web, true))
             add(OptionRequest(5, getString(R.string.posts), R.drawable.pencil, true))
-            add(OptionRequest(6, getString(R.string.search), R.drawable.magnify, true))
+            add(OptionRequest(6, getString(R.string.search), com.vkmint.common.R.drawable.magnify, true))
         }
 
         menus.show(childFragmentManager, "attachments_select") { _, option ->

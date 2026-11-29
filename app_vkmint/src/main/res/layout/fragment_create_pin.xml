@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.vkmint.android.view.RoundCornerLinearView
+    <com.vkmint.common.view.RoundCornerLinearView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_margin="2dp"
@@ -111,7 +111,7 @@
             android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
             android:textColor="?colorOnSecondaryContainer" />
 
-    </com.vkmint.android.view.RoundCornerLinearView>
+    </com.vkmint.common.view.RoundCornerLinearView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -119,10 +119,11 @@
         android:layout_weight="1"
         android:gravity="center">
 
-        <com.vkmint.android.view.KeyboardView
+        <com.vkmint.common.view.KeyboardView
             android:id="@+id/keyboard"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
+            app:keyboard_layout="@layout/fragment_pin_keyboard"
             app:keyboard_theme="fullscreen" />
 
     </LinearLayout>

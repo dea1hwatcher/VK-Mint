@@ -1,5 +1,7 @@
 package com.vkmint.android.view
 
+import com.vkmint.common.view.CustomSeekBar
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
@@ -16,7 +18,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import com.vkmint.android.R
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
 import com.vkmint.android.view.media.MaterialPlayPauseFab

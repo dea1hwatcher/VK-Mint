@@ -12,8 +12,8 @@ import com.vkmint.android.api.model.upload.UploadVideoDto
 import com.vkmint.android.api.services.IUploadService
 import com.vkmint.android.api.util.ProgressRequestBody
 import com.vkmint.android.api.util.ProgressRequestBody.UploadCallbacks
-import com.vkmint.android.kJsonNotPretty
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.kJsonNotPretty
+import com.vkmint.common.nonNullNoEmpty
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.map

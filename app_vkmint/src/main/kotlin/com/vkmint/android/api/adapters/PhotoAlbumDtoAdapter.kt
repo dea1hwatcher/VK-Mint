@@ -3,8 +3,8 @@ package com.vkmint.android.api.adapters
 import com.vkmint.android.api.model.PhotoSizeDto
 import com.vkmint.android.api.model.VKApiPhotoAlbum
 import com.vkmint.android.api.model.VKApiPrivacy
-import com.vkmint.android.kJson
-import com.vkmint.android.orZero
+import com.vkmint.common.kJson
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray

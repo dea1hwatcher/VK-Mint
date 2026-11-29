@@ -6,7 +6,7 @@ import com.vkmint.android.domain.interfaces.IFaveInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.Market
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class FaveProductsPresenter(accountId: Long, savedInstanceState: Bundle?) :

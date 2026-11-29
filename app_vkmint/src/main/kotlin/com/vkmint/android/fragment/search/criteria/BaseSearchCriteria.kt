@@ -10,9 +10,9 @@ import com.vkmint.android.fragment.search.options.SimpleGPSOption
 import com.vkmint.android.fragment.search.options.SimpleNumberOption
 import com.vkmint.android.fragment.search.options.SimpleTextOption
 import com.vkmint.android.fragment.search.options.SpinnerOption
-import com.vkmint.android.orZero
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.orZero
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 open class BaseSearchCriteria : Parcelable, Cloneable {
     var query: String?

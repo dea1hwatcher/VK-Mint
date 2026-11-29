@@ -8,8 +8,8 @@ import com.vkmint.android.fragment.search.options.SimpleBooleanOption
 import com.vkmint.android.fragment.search.options.SimpleNumberOption
 import com.vkmint.android.fragment.search.options.SimpleTextOption
 import com.vkmint.android.fragment.search.options.SpinnerOption
-import com.vkmint.android.readObjectLong
-import com.vkmint.android.writeObjectLong
+import com.vkmint.common.readObjectLong
+import com.vkmint.common.writeObjectLong
 
 class PeopleSearchCriteria : BaseSearchCriteria {
     var groupId: Long? = null

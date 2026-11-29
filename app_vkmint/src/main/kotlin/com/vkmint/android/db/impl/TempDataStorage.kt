@@ -17,16 +17,16 @@ import com.vkmint.android.db.interfaces.ITempDataStorage
 import com.vkmint.android.db.model.entity.FeedOwnersEntity
 import com.vkmint.android.db.model.entity.ReactionAssetEntity
 import com.vkmint.android.db.serialize.ISerializeAdapter
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.LogEvent
 import com.vkmint.android.model.ShortcutStored
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.UnixTime
@@ -283,10 +283,11 @@ class TempDataStorage internal constructor(context: Context) : ITempDataStorage 
                 BaseColumns._ID + " DESC"
             )
             val data: MutableList<ShortcutStored> = ArrayList(cursor.count)
-            while (cursor.moveToNext()) {
-                data.add(mapShortcut(cursor))
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    data.add(mapShortcut(c))
+                }
             }
-            cursor.close()
             emit(data)
         }
     }
@@ -343,10 +344,11 @@ class TempDataStorage internal constructor(context: Context) : ITempDataStorage 
                 AudiosColumns.DATE + " DESC"
             )
             val data: MutableList<Audio> = ArrayList(cursor.count)
-            while (cursor.moveToNext()) {
-                data.add(mapAudio(cursor))
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    data.add(mapAudio(c))
+                }
             }
-            cursor.close()
             emit(data)
         }
     }
@@ -417,10 +419,11 @@ class TempDataStorage internal constructor(context: Context) : ITempDataStorage 
                 BaseColumns._ID + " DESC"
             )
             val data: MutableList<LogEvent> = ArrayList(cursor.count)
-            while (cursor.moveToNext()) {
-                data.add(mapLog(cursor))
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    data.add(mapLog(c))
+                }
             }
-            cursor.close()
             emit(data)
         }
     }
@@ -469,10 +472,11 @@ class TempDataStorage internal constructor(context: Context) : ITempDataStorage 
                 BaseColumns._ID + " DESC"
             )
             val data: MutableList<FeedOwnersEntity> = ArrayList(cursor.count)
-            while (cursor.moveToNext()) {
-                data.add(mapFeedOwners(cursor))
+            cursor.use { c ->
+                while (c.moveToNext()) {
+                    data.add(mapFeedOwners(c))
+                }
             }
-            cursor.close()
             emit(data)
         }
     }
@@ -491,10 +495,11 @@ class TempDataStorage internal constructor(context: Context) : ITempDataStorage 
                 BaseColumns._ID + " DESC"
             )
             var ret: FeedOwnersEntity? = null
-            if (cursor.moveToNext()) {
-                ret = mapFeedOwners(cursor)
+            cursor.use { c ->
+                if (c.moveToNext()) {
+                    ret = mapFeedOwners(c)
+                }
             }
-            cursor.close()
             emit(ret)
         }
     }

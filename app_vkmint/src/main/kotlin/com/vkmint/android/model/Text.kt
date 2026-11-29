@@ -4,8 +4,8 @@ import android.content.Context
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.annotation.StringRes
-import com.vkmint.android.readObjectInteger
-import com.vkmint.android.writeObjectInteger
+import com.vkmint.common.readObjectInteger
+import com.vkmint.common.writeObjectInteger
 
 class Text : Parcelable {
     @StringRes

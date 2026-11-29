@@ -11,7 +11,7 @@ import android.os.SystemClock
 import android.util.Log
 import dev.ragnarok.fenrir.module.encoder.AudioNoiseSuppressor
 import dev.ragnarok.fenrir.module.encoder.AudioRecorderNative
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.ConcurrentLinkedQueue

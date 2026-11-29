@@ -10,7 +10,7 @@ import com.vkmint.android.R
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.util.Utils
 import com.vkmint.android.view.emoji.EmojiconsPopup.OnMyStickerClickedListener
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.io.File
 
 class MyStickersAdapter :

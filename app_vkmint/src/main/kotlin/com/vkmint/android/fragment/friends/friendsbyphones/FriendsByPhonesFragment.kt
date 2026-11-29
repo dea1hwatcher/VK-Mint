@@ -33,12 +33,12 @@ import com.vkmint.android.listener.PicassoPauseOnScrollListener
 import com.vkmint.android.model.ContactConversation
 import com.vkmint.android.model.Peer
 import com.vkmint.android.place.PlaceFactory
-import com.vkmint.android.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import java.io.File
 
 class FriendsByPhonesFragment : BaseMvpFragment<FriendsByPhonesPresenter, IFriendsByPhonesView>(),
@@ -133,7 +133,7 @@ class FriendsByPhonesFragment : BaseMvpFragment<FriendsByPhonesPresenter, IFrien
 
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireQuery(

@@ -1,7 +1,7 @@
 package com.vkmint.android.settings.theme
 
 import androidx.annotation.StyleRes
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 
 class ThemeValue {
     val id: String

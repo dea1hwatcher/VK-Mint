@@ -40,8 +40,8 @@ import com.vkmint.android.model.SparseArrayOwnersBundle
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserDetails
 import com.vkmint.android.model.UserUpdate
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.Utils.listEmptyIfNull

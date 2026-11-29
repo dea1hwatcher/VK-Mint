@@ -1,7 +1,7 @@
 package com.vkmint.android.api.model
 
 import com.vkmint.android.api.model.interfaces.Identificable
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

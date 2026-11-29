@@ -19,8 +19,8 @@ import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.view.KeyboardView
-import com.vkmint.android.view.KeyboardView.OnKeyboardClickListener
+import com.vkmint.common.view.KeyboardView
+import com.vkmint.common.view.KeyboardView.OnKeyboardClickListener
 
 class EnterPinFragment : BaseMvpFragment<EnterPinPresenter, IEnterPinView>(), IEnterPinView,
     OnKeyboardClickListener {
@@ -111,7 +111,7 @@ class EnterPinFragment : BaseMvpFragment<EnterPinPresenter, IEnterPinView>(), IE
 
     override fun displayErrorAnimation() {
         if (mValuesRoot != null) {
-            val animation = AnimationUtils.loadAnimation(requireActivity(), R.anim.anim_invalid_pin)
+            val animation = AnimationUtils.loadAnimation(requireActivity(), com.vkmint.common.R.anim.anim_invalid_pin)
             mValuesRoot?.startAnimation(animation)
         }
     }

@@ -9,7 +9,7 @@ import com.google.android.material.imageview.ShapeableImageView
 import com.vkmint.android.R
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils

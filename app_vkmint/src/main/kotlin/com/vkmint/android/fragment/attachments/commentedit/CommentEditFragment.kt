@@ -17,7 +17,7 @@ import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.setToolbarSubtitle
 import com.vkmint.android.activity.ActivityUtils.setToolbarTitle
 import com.vkmint.android.fragment.attachments.absattachmentsedit.AbsAttachmentsEditFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Comment
 import com.vkmint.android.settings.Settings
 import kotlin.math.max

@@ -2,7 +2,7 @@ package dev.ragnarok.filegallery.util.existfile
 
 import android.content.Context
 import dev.ragnarok.filegallery.Includes.stores
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.Settings.get
 import dev.ragnarok.filegallery.util.AppPerms.hasReadWriteStoragePermission
 import dev.ragnarok.filegallery.util.Utils

@@ -14,10 +14,10 @@ import com.vkmint.android.domain.interfaces.IOwnersRepository
 import com.vkmint.android.domain.mappers.Dto2Model
 import com.vkmint.android.longpoll.LongPollNotificationHelper
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.push.NotificationScheduler
-import com.vkmint.android.requireNonNull
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.requireNonNull
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.PersistentLogger.logThrowable
 import com.vkmint.android.util.Utils.collectPairedIdsList
 import com.vkmint.android.util.Utils.collectPairedIdsMap

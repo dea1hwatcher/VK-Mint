@@ -1,6 +1,6 @@
 package dev.ragnarok.filegallery.fragment.base.core
 
-import dev.ragnarok.filegallery.util.toast.AbsCustomToast
+import com.vkmint.common.util.toast.AbsCustomToast
 
 interface IToastView {
     val customToast: AbsCustomToast?

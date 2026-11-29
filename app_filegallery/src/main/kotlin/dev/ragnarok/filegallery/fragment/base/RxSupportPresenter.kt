@@ -11,7 +11,7 @@ import dev.ragnarok.filegallery.fragment.base.core.IMvpView
 import dev.ragnarok.filegallery.settings.Settings.get
 import dev.ragnarok.filegallery.util.ErrorLocalizer
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import kotlinx.coroutines.Job
 
 abstract class RxSupportPresenter<V : IMvpView> :

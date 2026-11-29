@@ -18,6 +18,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebView.HitTestResult
+import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.MenuProvider
 import androidx.core.view.ViewCompat
@@ -39,15 +40,15 @@ import com.vkmint.android.link.VKLinkParser.parse
 import com.vkmint.android.link.types.AwayLink
 import com.vkmint.android.link.types.DomainLink
 import com.vkmint.android.link.types.PageLink
-import com.vkmint.android.listener.BackPressCallback
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.DownloadWorkUtils
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import java.io.File
 import java.net.URL
 
@@ -178,7 +179,7 @@ class BrowserFragment : BaseFragment(), MenuProvider, BackPressCallback,
                 OptionRequest(
                     0,
                     getString(R.string.download),
-                    R.drawable.save,
+                    com.vkmint.common.R.drawable.save,
                     true
                 )
             )
@@ -187,7 +188,7 @@ class BrowserFragment : BaseFragment(), MenuProvider, BackPressCallback,
             OptionRequest(
                 1,
                 getString(R.string.copy_simple),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 true
             )
         )
@@ -379,6 +380,20 @@ class BrowserFragment : BaseFragment(), MenuProvider, BackPressCallback,
             title = view.title
             refreshActionBar()
         }
+    }
+
+    override fun onDestroyView() {
+        mWebView?.let { webView ->
+            unregisterForContextMenu(webView)
+            webView.stopLoading()
+            webView.webChromeClient = null
+            webView.webViewClient = WebViewClient()
+            (webView.parent as? ViewGroup)?.removeView(webView)
+            webView.removeAllViews()
+            webView.destroy()
+        }
+        mWebView = null
+        super.onDestroyView()
     }
 
     companion object {

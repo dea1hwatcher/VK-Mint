@@ -10,7 +10,7 @@ import com.vkmint.android.service.ApiErrorCodes
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.VKPushRegistration
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.deviceName
 import com.vkmint.android.util.Utils.getCauseIfRuntime

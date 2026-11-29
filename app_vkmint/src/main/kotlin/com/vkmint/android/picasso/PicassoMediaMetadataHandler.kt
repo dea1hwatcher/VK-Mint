@@ -3,13 +3,14 @@ package com.vkmint.android.picasso
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
+import com.vkmint.common.util.useCompat
 import android.net.Uri
 import androidx.core.net.toUri
 import com.squareup.picasso3.Picasso
 import com.squareup.picasso3.Request
 import com.squareup.picasso3.RequestHandler
 import com.vkmint.android.Includes.provideApplicationContext
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import java.io.ByteArrayInputStream
 
 class PicassoMediaMetadataHandler : RequestHandler() {
@@ -20,11 +21,12 @@ class PicassoMediaMetadataHandler : RequestHandler() {
     }
 
     private fun getMetadataAudioThumbnail(uri: Uri): Bitmap? {
-        val mediaMetadataRetriever = MediaMetadataRetriever()
         return try {
-            mediaMetadataRetriever.setDataSource(provideApplicationContext(), uri)
-            val cover = mediaMetadataRetriever.embeddedPicture ?: return null
-            BitmapFactory.decodeStream(ByteArrayInputStream(cover))
+            MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(provideApplicationContext(), uri)
+                val cover = retriever.embeddedPicture ?: return null
+                BitmapFactory.decodeStream(ByteArrayInputStream(cover))
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             null

@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -10,7 +12,7 @@ import com.vkmint.android.fragment.search.SearchFragmentFactory
 import com.vkmint.android.fragment.videos.IVideosListView
 import com.vkmint.android.fragment.videos.VideosFragment
 import com.vkmint.android.fragment.videos.VideosTabsFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.util.Utils

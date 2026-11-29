@@ -103,7 +103,7 @@
                 android:textSize="12sp"
                 tools:ignore="RelativeOverlap" />
 
-            <dev.ragnarok.filegallery.view.CustomSeekBar
+            <com.vkmint.common.view.CustomSeekBar
                 android:id="@+id/seek_player_pos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

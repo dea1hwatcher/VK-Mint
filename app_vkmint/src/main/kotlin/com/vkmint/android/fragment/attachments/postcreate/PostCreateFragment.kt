@@ -17,8 +17,8 @@ import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.dialog.ImageSizeAlertDialog
 import com.vkmint.android.fragment.attachments.abspostedit.AbsPostEditFragment
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.ModelsBundle
 import com.vkmint.android.model.WallEditorAttrs

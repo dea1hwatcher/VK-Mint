@@ -7,6 +7,7 @@ import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import com.vkmint.common.util.useCompat
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.net.toFile
@@ -23,9 +24,9 @@ import dev.ragnarok.fenrir.module.animation.AnimatedFileFrame
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.Includes
 import dev.ragnarok.filegallery.fragment.filemanager.FileManagerFragment.Companion.isExtension
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.util.CoverSafeResize
+import com.vkmint.common.util.CoverSafeResize
 import okio.buffer
 import okio.source
 import java.io.ByteArrayInputStream
@@ -49,11 +50,12 @@ class PicassoFileManagerHandler(val context: Context) : RequestHandler() {
     }
 
     private fun getMetadataAudioThumbnail(uri: Uri): Bitmap? {
-        val mediaMetadataRetriever = MediaMetadataRetriever()
         return try {
-            mediaMetadataRetriever.setDataSource(Includes.provideApplicationContext(), uri)
-            val cover = mediaMetadataRetriever.embeddedPicture ?: return null
-            BitmapFactory.decodeStream(ByteArrayInputStream(cover))
+            MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(Includes.provideApplicationContext(), uri)
+                val cover = retriever.embeddedPicture ?: return null
+                BitmapFactory.decodeStream(ByteArrayInputStream(cover))
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             null

@@ -8,8 +8,8 @@ import de.maxr1998.modernpreferences.PreferenceScreen.Companion.getPreferences
 import com.vkmint.android.AccountType
 import com.vkmint.android.Constants
 import com.vkmint.android.FCMRegistrationUtils
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.ISettings.IAccountsSettings
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO

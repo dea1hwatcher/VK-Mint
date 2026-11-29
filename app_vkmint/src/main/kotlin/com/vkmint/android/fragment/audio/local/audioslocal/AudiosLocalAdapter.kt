@@ -22,17 +22,17 @@ import com.vkmint.android.media.music.MusicPlaybackController.playerStatus
 import com.vkmint.android.media.music.MusicPlaybackController.stop
 import com.vkmint.android.media.music.PlayerStatus
 import com.vkmint.android.model.Audio
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.WeakViewAnimatorAdapter
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class AudiosLocalAdapter(private var data: List<Audio>) :
     RecyclerView.Adapter<AudiosLocalAdapter.AudioHolder>() {
@@ -48,7 +48,7 @@ class AudiosLocalAdapter(private var data: List<Audio>) :
     private val audioCoverSimple: Int
         get() = if (Settings.get()
                 .main().isAudio_round_icon
-        ) R.drawable.audio_button else R.drawable.audio_button_material
+        ) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private val transformCover: Transformation by lazy {
         if (isAudioRoundIcon) RoundTransformation() else PolyTransformation()

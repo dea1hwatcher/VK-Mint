@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.Manifest
 import android.animation.Animator
 import android.animation.ObjectAnimator
@@ -25,14 +27,14 @@ import com.squareup.picasso3.Rotatable
 import com.vkmint.android.App
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
-import com.vkmint.android.activity.slidr.model.SlidrPosition
+import com.vkmint.common.StubAnimatorListener
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.listener.ActivityFuturesListener
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider
@@ -42,14 +44,14 @@ import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import com.vkmint.android.view.CircleCounterButton
-import com.vkmint.android.view.TouchImageView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
-import com.vkmint.android.view.pager.WeakPicassoLoadCallback
+import com.vkmint.common.view.TouchImageView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.pager.WeakPicassoLoadCallback
 import java.io.File
 import java.lang.ref.WeakReference
 import java.text.DateFormat

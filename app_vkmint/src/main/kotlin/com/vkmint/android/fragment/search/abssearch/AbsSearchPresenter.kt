@@ -5,7 +5,7 @@ import com.vkmint.android.fragment.base.PlaceSupportPresenter
 import com.vkmint.android.fragment.search.criteria.BaseSearchCriteria
 import com.vkmint.android.fragment.search.nextfrom.AbsNextFrom
 import com.vkmint.android.util.WeakActionHandler
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.coroutines.flow.Flow
 

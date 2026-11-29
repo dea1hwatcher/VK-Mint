@@ -14,9 +14,9 @@ import com.vkmint.android.model.Owner
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoAlbumEditor
 import com.vkmint.android.model.SimplePrivacy
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.findIndexById
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class PhotoAlbumsPresenter(

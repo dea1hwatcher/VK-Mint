@@ -26,11 +26,11 @@ import com.vkmint.android.fragment.search.criteria.PeopleSearchCriteria
 import com.vkmint.android.fragment.search.peoplesearch.PeopleAdapter
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.DeltaOwner
 import com.vkmint.android.model.Owner
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils

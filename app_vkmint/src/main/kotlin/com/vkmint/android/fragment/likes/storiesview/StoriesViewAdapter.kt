@@ -14,10 +14,10 @@ import com.vkmint.android.fragment.communities.CommunitiesAdapter.Companion.getC
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.UserInfoResolveUtil
 import com.vkmint.android.util.Utils

@@ -4,7 +4,7 @@ import com.vkmint.android.api.model.VKApiCommunity
 import com.vkmint.android.api.model.VKApiPhoto
 import com.vkmint.android.api.model.VKApiUser
 import com.vkmint.android.domain.mappers.Dto2Model
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.link.internal.FeedbackLinkSpanFactory
 import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.model.FeedbackVKOfficial.ActionBrowserURL
@@ -13,8 +13,8 @@ import com.vkmint.android.model.FeedbackVKOfficial.ActionURL
 import com.vkmint.android.model.FeedbackVKOfficial.Attachment
 import com.vkmint.android.model.FeedbackVKOfficial.ImageAdditional
 import com.vkmint.android.model.FeedbackVKOfficialList
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonElement

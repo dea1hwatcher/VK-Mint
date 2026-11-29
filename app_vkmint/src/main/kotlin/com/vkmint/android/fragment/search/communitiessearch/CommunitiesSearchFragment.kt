@@ -8,7 +8,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.GroupSearchCriteria
 import com.vkmint.android.fragment.search.peoplesearch.PeopleAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.Owner
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace

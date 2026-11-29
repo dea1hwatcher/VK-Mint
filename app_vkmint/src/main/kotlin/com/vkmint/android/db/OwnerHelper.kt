@@ -6,35 +6,31 @@ import com.vkmint.android.db.VKMintContentProvider.Companion.getGroupsContentUri
 import com.vkmint.android.db.VKMintContentProvider.Companion.getUserContentUriFor
 import com.vkmint.android.db.column.GroupsColumns
 import com.vkmint.android.db.column.UsersColumns
-import com.vkmint.android.getString
+import com.vkmint.common.getString
 
 object OwnerHelper {
     fun loadOwnerFullName(context: Context, aid: Long, ownerId: Long): String? {
         if (ownerId == 0L) return null
         var result: String? = null
         if (ownerId > 0) {
-            val uCursor = context.contentResolver.query(
+            context.contentResolver.query(
                 getUserContentUriFor(aid),
                 null, BaseColumns._ID + " = ?", arrayOf(ownerId.toString()), null
-            )
-            if (uCursor != null) {
+            )?.use { uCursor ->
                 if (uCursor.moveToNext()) {
                     result =
                         uCursor.getString(UsersColumns.FIRST_NAME) +
                                 " " + uCursor.getString(UsersColumns.LAST_NAME)
                 }
-                uCursor.close()
             }
         } else {
-            val gCursor = context.contentResolver.query(
+            context.contentResolver.query(
                 getGroupsContentUriFor(aid),
                 null, BaseColumns._ID + " = ?", arrayOf((-ownerId).toString()), null
-            )
-            if (gCursor != null) {
+            )?.use { gCursor ->
                 if (gCursor.moveToNext()) {
                     result = gCursor.getString(GroupsColumns.NAME)
                 }
-                gCursor.close()
             }
         }
         return result

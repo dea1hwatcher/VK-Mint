@@ -2,7 +2,7 @@ package com.vkmint.android.util
 
 import android.annotation.SuppressLint
 import androidx.core.util.PatternsCompat
-import com.vkmint.android.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
 
 object ValidationUtil {
 

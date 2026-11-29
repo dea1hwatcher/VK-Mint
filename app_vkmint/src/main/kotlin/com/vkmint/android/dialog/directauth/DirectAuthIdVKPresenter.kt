@@ -22,8 +22,8 @@ import com.vkmint.android.api.model.ecosystem.EcosystemProfile
 import com.vkmint.android.fragment.base.RxSupportPresenter
 import com.vkmint.android.model.AuthFlow
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedIsNullOrEmpty
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class DirectAuthIdVKPresenter(savedInstanceState: Bundle?) :

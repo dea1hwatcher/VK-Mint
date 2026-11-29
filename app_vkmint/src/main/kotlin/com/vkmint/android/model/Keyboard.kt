@@ -2,9 +2,9 @@ package com.vkmint.android.model
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.getBoolean
-import com.vkmint.android.orZero
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.orZero
+import com.vkmint.common.putBoolean
 
 class Keyboard : Parcelable {
     var one_time = false

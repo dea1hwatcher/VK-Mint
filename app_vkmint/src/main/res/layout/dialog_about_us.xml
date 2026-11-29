@@ -40,7 +40,7 @@
 
         <include layout="@layout/dialog_about_us_content" />
 
-        <com.vkmint.android.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/lottie_animation"
             android:layout_width="140dp"
             android:layout_height="140dp"

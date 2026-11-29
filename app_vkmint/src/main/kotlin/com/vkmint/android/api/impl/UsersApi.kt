@@ -10,7 +10,7 @@ import com.vkmint.android.api.model.VKApiUser
 import com.vkmint.android.api.model.response.UserWallInfoResponse
 import com.vkmint.android.api.services.IUsersService
 import com.vkmint.android.exception.NotFoundException
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.safeCountOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat

@@ -22,16 +22,16 @@ import dev.ragnarok.filegallery.media.music.MusicPlaybackController.playerStatus
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.stop
 import dev.ragnarok.filegallery.media.music.PlayerStatus
 import dev.ragnarok.filegallery.model.Audio
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.picasso.PicassoInstance.Companion.with
 import dev.ragnarok.filegallery.picasso.transforms.PolyTransformation
 import dev.ragnarok.filegallery.picasso.transforms.RoundTransformation
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.view.WeakViewAnimatorAdapter
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class AudiosLocalServerAdapter(
     private var data: List<Audio>
@@ -50,7 +50,7 @@ class AudiosLocalServerAdapter(
     private val audioCoverSimple: Int
         get() = if (Settings.get()
                 .main().isAudio_round_icon
-        ) R.drawable.audio_button else R.drawable.audio_button_material
+        ) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private val transformCover: Transformation by lazy {
         if (isAudioRoundIcon) RoundTransformation() else PolyTransformation()

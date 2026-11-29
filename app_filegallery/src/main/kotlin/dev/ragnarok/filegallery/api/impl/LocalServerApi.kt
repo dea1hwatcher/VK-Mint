@@ -10,7 +10,7 @@ import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.FileRemote
 import dev.ragnarok.filegallery.model.Photo
 import dev.ragnarok.filegallery.model.Video
-import dev.ragnarok.filegallery.nonNullNoEmptyOr
+import com.vkmint.common.nonNullNoEmptyOr
 import dev.ragnarok.filegallery.util.Utils.firstNonEmptyString
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat

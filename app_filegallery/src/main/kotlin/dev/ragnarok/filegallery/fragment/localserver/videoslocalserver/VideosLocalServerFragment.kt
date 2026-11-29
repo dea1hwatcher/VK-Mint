@@ -15,19 +15,19 @@ import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
 import dev.ragnarok.filegallery.listener.EndlessRecyclerOnScrollListener
 import dev.ragnarok.filegallery.listener.PicassoPauseOnScrollListener
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.Video
 import dev.ragnarok.filegallery.model.menu.options.VideoLocalServerOption
 import dev.ragnarok.filegallery.place.PlaceFactory.getInternalPlayerPlace
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppPerms.hasReadWriteStoragePermission
 import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsAbs
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.doDownloadVideo
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.view.MySearchView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
 
 class VideosLocalServerFragment :
     BaseMvpFragment<VideosLocalServerPresenter, IVideosLocalServerView>(),
@@ -52,8 +52,8 @@ class VideosLocalServerFragment :
         val searchView: MySearchView = root.findViewById(R.id.searchview)
         searchView.setOnQueryTextListener(this)
         searchView.setRightButtonVisibility(true)
-        searchView.setRightIcon(R.drawable.ic_recent)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setRightIcon(com.vkmint.common.R.drawable.ic_recent)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnAdditionalButtonClickListener(object :
             MySearchView.OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
@@ -137,7 +137,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.save_item_video,
                 getString(R.string.download),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -145,7 +145,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.play_item_video,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -153,7 +153,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.update_time_item_video,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -161,7 +161,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.delete_item_video,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -169,13 +169,13 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.edit_item_video,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
         menus.header(
             Utils.firstNonEmptyString(video.description, " ") + " - " + video.title,
-            R.drawable.video,
+            com.vkmint.common.R.drawable.video,
             null
         )
         menus.columns(2)

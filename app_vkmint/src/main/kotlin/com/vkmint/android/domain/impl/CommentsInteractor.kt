@@ -35,9 +35,9 @@ import com.vkmint.android.model.CommentsBundle
 import com.vkmint.android.model.DraftComment
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.criteria.CommentsCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.VKOwnIds
 import com.vkmint.android.util.coroutines.CoroutinesUtils.andThen
 import com.vkmint.android.util.coroutines.CoroutinesUtils.emptyListFlow

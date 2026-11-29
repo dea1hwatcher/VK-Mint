@@ -31,19 +31,19 @@ import com.vkmint.android.activity.ActivityUtils
 import com.vkmint.android.activity.CreatePinActivity
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.fragment.pin.createpin.CreatePinFragment
-import com.vkmint.android.listener.BackPressCallback
-import com.vkmint.android.listener.CanBackPressedCallback
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import com.vkmint.android.listener.OnSectionResumeCallback
-import com.vkmint.android.listener.UpdatableNavigation
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.listener.UpdatableNavigation
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.settings.SecuritySettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedNonNullNoEmpty
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.trimmedNonNullNoEmpty
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import com.vkmint.android.view.navigation.AbsNavigationView
 import kotlin.math.max
 
@@ -123,7 +123,7 @@ class SecurityPreferencesFragment : AbsPreferencesFragment(),
 
         searchView = root.findViewById(R.id.searchview)
         searchView?.setRightButtonVisibility(false)
-        searchView?.setLeftIcon(R.drawable.magnify)
+        searchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         layoutManager = LinearLayoutManager(requireActivity())
         val isNull = createPreferenceAdapter()
         preferencesView = (root.findViewById<RecyclerView>(R.id.recycler_view)).apply {
@@ -131,7 +131,7 @@ class SecurityPreferencesFragment : AbsPreferencesFragment(),
             adapter = preferencesAdapter
             layoutAnimation = AnimationUtils.loadLayoutAnimation(
                 requireActivity(),
-                R.anim.preference_layout_fall_down
+                com.vkmint.common.R.anim.preference_layout_fall_down
             )
         }
         if (isNull) {

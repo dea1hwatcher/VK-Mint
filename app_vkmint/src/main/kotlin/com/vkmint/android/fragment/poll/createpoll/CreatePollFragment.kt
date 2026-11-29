@@ -24,7 +24,7 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.Poll
 import com.vkmint.android.settings.Settings
 import kotlin.math.max

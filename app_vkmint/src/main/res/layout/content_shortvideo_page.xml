@@ -19,7 +19,7 @@
         android:layout_gravity="center" />
 
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/preparing_progress_bar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

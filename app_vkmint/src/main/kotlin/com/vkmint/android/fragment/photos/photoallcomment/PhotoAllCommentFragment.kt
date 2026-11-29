@@ -25,12 +25,12 @@ import com.vkmint.android.fragment.comments.CommentsAdapter
 import com.vkmint.android.fragment.comments.CommentsAdapter.OnCommentActionListener
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.menu.options.CommentsPhotoOption
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
 import com.vkmint.android.util.spots.SpotsDialog
 import com.vkmint.android.view.LinkHelperTextView
@@ -204,7 +204,7 @@ class PhotoAllCommentFragment :
             OptionRequest(
                 CommentsPhotoOption.go_to_photo_item_comment,
                 getString(R.string.photo),
-                R.drawable.dir_photo,
+                com.vkmint.common.R.drawable.dir_photo,
                 true
             )
         )
@@ -213,7 +213,7 @@ class PhotoAllCommentFragment :
                 OptionRequest(
                     CommentsPhotoOption.copy_item_comment,
                     getString(R.string.copy_value),
-                    R.drawable.content_copy,
+                    com.vkmint.common.R.drawable.content_copy,
                     true
                 )
             )

@@ -4,7 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.vkmint.android.R
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.view.steppers.base.AbsStepHolder
 import com.vkmint.android.view.steppers.base.BaseHolderListener
 

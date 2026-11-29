@@ -7,9 +7,9 @@ import com.vkmint.android.domain.interfaces.IAudioInteractor
 import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
 import com.vkmint.android.fragment.search.criteria.AudioPlaylistSearchCriteria
 import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AudioPlaylist
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

@@ -2,8 +2,8 @@ package com.vkmint.android.model
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class Link : AbsModel {
     var url: String? = null

@@ -2,8 +2,8 @@ package com.vkmint.android.model.drawer
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

@@ -20,7 +20,7 @@ import com.vkmint.android.activity.ActivityUtils.setToolbarTitle
 import com.vkmint.android.activity.DeltaOwnerActivity
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.listener.ActivityFuturesListener
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.DataWrapper
@@ -30,8 +30,8 @@ import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.MySearchView.OnBackButtonClickListener
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnBackButtonClickListener
 
 class CommunitiesFragment : BaseMvpFragment<CommunitiesPresenter, ICommunitiesView>(),
     ICommunitiesView, MySearchView.OnQueryTextListener, CommunitiesAdapter.ActionListener,
@@ -73,7 +73,7 @@ class CommunitiesFragment : BaseMvpFragment<CommunitiesPresenter, ICommunitiesVi
         mSearchView?.setOnBackButtonClickListener(this)
         mSearchView?.setRightButtonVisibility(false)
         mSearchView?.setOnQueryTextListener(this)
-        mSearchView?.setLeftIcon(R.drawable.magnify)
+        mSearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         return root
     }
 

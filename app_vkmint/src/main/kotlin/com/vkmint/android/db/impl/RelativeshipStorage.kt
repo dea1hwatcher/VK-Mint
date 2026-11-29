@@ -16,10 +16,10 @@ import com.vkmint.android.db.interfaces.IRelativeshipStorage
 import com.vkmint.android.db.model.entity.CommunityEntity
 import com.vkmint.android.db.model.entity.FriendListEntity
 import com.vkmint.android.db.model.entity.UserEntity
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -158,14 +158,13 @@ internal class RelativeshipStorage(base: AppStorages) : AbsStorage(base), IRelat
         return flow {
             val cursor = getCursorForType(accountId, ownerId, RelationshipsColumns.TYPE_MEMBER)
             val dbos: MutableList<CommunityEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapCommunity(cursor))
+                    dbos.add(mapCommunity(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -218,14 +217,13 @@ internal class RelativeshipStorage(base: AppStorages) : AbsStorage(base), IRelat
         return flow {
             val cursor = getCursorForType(accountId, objectId, relationType)
             val dbos: MutableList<UserEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapDbo(cursor))
+                    dbos.add(mapDbo(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }

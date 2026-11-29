@@ -14,10 +14,10 @@ import androidx.annotation.RequiresApi
 import androidx.core.graphics.scale
 import com.vkmint.android.Constants
 import com.vkmint.android.db.interfaces.ILocalMediaStorage
-import com.vkmint.android.filePathToUri
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
+import com.vkmint.common.filePathToUri
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.LocalImageAlbum
 import com.vkmint.android.model.LocalPhoto
@@ -26,6 +26,7 @@ import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
+import com.vkmint.common.util.useCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import java.io.ByteArrayInputStream
@@ -40,11 +41,10 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 VIDEO_PROJECTION, null, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val data = ArrayList<LocalVideo>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
-                    data.add(mapVideo(cursor))
+            cursor?.use { c ->
+                while (c.moveToNext()) {
+                    data.add(mapVideo(c))
                 }
-                cursor.close()
             }
             emit(data)
         }
@@ -56,12 +56,11 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 AUDIO_PROJECTION, null, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val data = ArrayList<Audio>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
-                    val audio = mapAudio(accountId, cursor) ?: continue
+            cursor?.use { c ->
+                while (c.moveToNext()) {
+                    val audio = mapAudio(accountId, c) ?: continue
                     data.add(audio)
                 }
-                cursor.close()
             }
             emit(data)
         }
@@ -77,12 +76,11 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val data = ArrayList<Audio>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
-                    val audio = mapAudio(accountId, cursor) ?: continue
+            cursor?.use { c ->
+                while (c.moveToNext()) {
+                    val audio = mapAudio(accountId, c) ?: continue
                     data.add(audio)
                 }
-                cursor.close()
             }
             emit(data)
         }
@@ -96,19 +94,18 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val result = ArrayList<LocalPhoto>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) break
-                    val imageId = cursor.getLong(BaseColumns._ID)
+                    val imageId = c.getLong(BaseColumns._ID)
                     val data =
-                        cursor.getString(MediaStore.MediaColumns.DATA)
+                        c.getString(MediaStore.MediaColumns.DATA)
                     result.add(
                         LocalPhoto()
                             .setImageId(imageId)
                             .setFullImageUri(data?.filePathToUri())
                     )
                 }
-                cursor.close()
             }
             emit(result)
         }
@@ -122,19 +119,18 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val result = ArrayList<LocalPhoto>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) break
-                    val imageId = cursor.getLong(BaseColumns._ID)
+                    val imageId = c.getLong(BaseColumns._ID)
                     val data =
-                        cursor.getString(MediaStore.MediaColumns.DATA)
+                        c.getString(MediaStore.MediaColumns.DATA)
                     result.add(
                         LocalPhoto()
                             .setImageId(imageId)
                             .setFullImageUri(data?.filePathToUri())
                     )
                 }
-                cursor.close()
             }
             emit(result)
         }
@@ -160,20 +156,19 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 projection, null, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val albums: MutableList<LocalImageAlbum> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) break
-                    if (!hasAlbumById(cursor.getInt(1), albums)) {
+                    if (!hasAlbumById(c.getInt(1), albums)) {
                         albums.add(
                             LocalImageAlbum()
-                                .setId(cursor.getInt(1))
-                                .setName(cursor.getString(0))
-                                .setCoverId(cursor.getLong(2))
+                                .setId(c.getInt(1))
+                                .setName(c.getString(0))
+                                .setCoverId(c.getLong(2))
                                 .setPhotoCount(1)
                         )
                     }
                 }
-                cursor.close()
             }
             emit(albums)
         }
@@ -188,20 +183,19 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 projection, null, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC"
             )
             val albums: MutableList<LocalImageAlbum> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) break
-                    if (!hasAlbumById(cursor.getInt(1), albums)) {
+                    if (!hasAlbumById(c.getInt(1), albums)) {
                         albums.add(
                             LocalImageAlbum()
-                                .setId(cursor.getInt(1))
-                                .setName(cursor.getString(0))
-                                .setCoverId(cursor.getLong(2))
+                                .setId(c.getInt(1))
+                                .setName(c.getString(0))
+                                .setCoverId(c.getLong(2))
                                 .setPhotoCount(1)
                         )
                     }
                 }
-                cursor.close()
             }
             emit(albums)
         }
@@ -214,18 +208,20 @@ internal class LocalMediaStorage(mRepositoryContext: AppStorages) : AbsStorage(m
                 content_Id, MediaStore.Images.Thumbnails.MINI_KIND, null
             )
         } else if (type == Content_Local.AUDIO) {
-            val mediaMetadataRetriever = MediaMetadataRetriever()
             val oo =
                 ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, content_Id)
             return try {
-                mediaMetadataRetriever.setDataSource(context, oo)
-                val cover = mediaMetadataRetriever.embeddedPicture ?: return null
-                val inputStream: InputStream = ByteArrayInputStream(cover)
-                var bitmap = BitmapFactory.decodeStream(inputStream)
-                if (bitmap != null) {
-                    bitmap = bitmap.scale(256, 256, false)
+                MediaMetadataRetriever().useCompat { mediaMetadataRetriever ->
+                    mediaMetadataRetriever.setDataSource(context, oo)
+                    val cover = mediaMetadataRetriever.embeddedPicture ?: return null
+                    ByteArrayInputStream(cover).use { inputStream ->
+                        var bitmap = BitmapFactory.decodeStream(inputStream)
+                        if (bitmap != null) {
+                            bitmap = bitmap.scale(256, 256, false)
+                        }
+                        bitmap
+                    }
                 }
-                bitmap
             } catch (e: Exception) {
                 if (Constants.IS_DEBUG) {
                     e.printStackTrace()

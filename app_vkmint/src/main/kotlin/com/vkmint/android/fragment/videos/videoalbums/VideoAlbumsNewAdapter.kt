@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import com.vkmint.android.model.VideoAlbum
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 
 class VideoAlbumsNewAdapter(private var data: List<VideoAlbum>) :

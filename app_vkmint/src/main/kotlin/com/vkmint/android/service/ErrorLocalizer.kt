@@ -8,7 +8,7 @@ import com.vkmint.android.exception.NotFoundException
 import com.vkmint.android.exception.TokenTypeInvalidException
 import com.vkmint.android.exception.UnauthorizedException
 import com.vkmint.android.exception.UploadNotResolvedException
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import java.io.InterruptedIOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException

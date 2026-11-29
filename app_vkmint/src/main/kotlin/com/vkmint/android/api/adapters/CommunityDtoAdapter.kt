@@ -7,7 +7,7 @@ import com.vkmint.android.api.model.VKApiCommunity
 import com.vkmint.android.api.model.VKApiCountry
 import com.vkmint.android.api.model.VKApiCover
 import com.vkmint.android.api.util.VKStringUtils
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.util.Utils
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray

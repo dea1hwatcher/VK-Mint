@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="m3e_spring_scale_x" type="id" />
+    <item name="m3e_spring_scale_y" type="id" />
+    <item name="m3e_touch_delegate" type="id" />
+    <item name="slidable_panel" type="id" />
+    <item name="slidable_content" type="id" />
+    <item name="search_root" type="id" />
+    <item name="input" type="id" />
+    <item name="button_back" type="id" />
+    <item name="clear" type="id" />
+    <item name="additional" type="id" />
+</resources>

@@ -1,5 +1,7 @@
 package dev.ragnarok.filegallery.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle

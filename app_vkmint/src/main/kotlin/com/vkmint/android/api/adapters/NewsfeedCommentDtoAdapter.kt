@@ -10,7 +10,7 @@ import com.vkmint.android.api.model.response.NewsfeedCommentsResponse.PhotoDto
 import com.vkmint.android.api.model.response.NewsfeedCommentsResponse.PostDto
 import com.vkmint.android.api.model.response.NewsfeedCommentsResponse.TopicDto
 import com.vkmint.android.api.model.response.NewsfeedCommentsResponse.VideoDto
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonObject
 

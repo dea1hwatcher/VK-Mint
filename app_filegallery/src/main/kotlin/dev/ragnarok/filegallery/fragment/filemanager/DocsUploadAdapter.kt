@@ -10,9 +10,9 @@ import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.fragment.base.holder.IdentificableHolder
 import dev.ragnarok.filegallery.fragment.base.holder.SharedHolders
 import dev.ragnarok.filegallery.settings.CurrentTheme
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.upload.Upload
-import dev.ragnarok.filegallery.view.CircleRoadProgress
+import com.vkmint.common.view.CircleRoadProgress
 
 class DocsUploadAdapter(
     private var data: List<Upload>,

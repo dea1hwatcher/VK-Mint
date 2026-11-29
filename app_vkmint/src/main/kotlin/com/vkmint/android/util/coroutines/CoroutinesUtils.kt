@@ -5,7 +5,8 @@ import com.vkmint.android.Constants
 import com.vkmint.android.Includes
 import com.vkmint.android.service.ErrorLocalizer
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,14 +53,36 @@ object CoroutinesUtils {
         crossinline onSuccess: suspend CoroutineScope.(result: T) -> Unit,
         crossinline onError: suspend CoroutineScope.(exception: Throwable) -> Unit
     ): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             catch {
                 withContext(Dispatchers.Main) {
-                    onError(it)
+                    try {
+                        onError(it)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        if (Constants.IS_DEBUG) {
+                            e.printStackTrace()
+                        }
+                    }
                 }
             }.collect {
                 withContext(Dispatchers.Main) {
-                    onSuccess(it)
+                    try {
+                        onSuccess(it)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        try {
+                            onError(e)
+                        } catch (ce: CancellationException) {
+                            throw ce
+                        } catch (inner: Throwable) {
+                            if (Constants.IS_DEBUG) {
+                                inner.printStackTrace()
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -68,21 +91,29 @@ object CoroutinesUtils {
     inline fun <reified T> Flow<T>.fromIOToMain(
         crossinline onSuccess: suspend CoroutineScope.(result: T) -> Unit,
     ): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             catch {
                 if (Constants.IS_DEBUG) {
                     it.printStackTrace()
                 }
             }.collect {
                 withContext(Dispatchers.Main) {
-                    onSuccess(it)
+                    try {
+                        onSuccess(it)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        if (Constants.IS_DEBUG) {
+                            e.printStackTrace()
+                        }
+                    }
                 }
             }
         }
     }
 
     inline fun <reified T> Flow<T>.fromIO(crossinline onSuccess: suspend CoroutineScope.(result: T) -> Unit): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             catch {
                 if (Constants.IS_DEBUG) {
                     it.printStackTrace()
@@ -94,7 +125,7 @@ object CoroutinesUtils {
     }
 
     inline fun <reified T> Flow<T>.hiddenIO(): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             catch {
                 if (Constants.IS_DEBUG) {
                     it.printStackTrace()
@@ -106,13 +137,21 @@ object CoroutinesUtils {
     inline fun <reified T> Flow<T>.toMain(
         crossinline onSuccess: suspend CoroutineScope.(result: T) -> Unit
     ): Job {
-        return CoroutineScope(Dispatchers.Main).launch {
+        return CoroutineScope(Dispatchers.Main + coroutineExceptionHandlerEmpty).launch {
             catch {
                 if (Constants.IS_DEBUG) {
                     it.printStackTrace()
                 }
             }.collect {
-                onSuccess(it)
+                try {
+                    onSuccess(it)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    if (Constants.IS_DEBUG) {
+                        e.printStackTrace()
+                    }
+                }
             }
         }
     }
@@ -296,17 +335,25 @@ object CoroutinesUtils {
     inline fun <reified T> Flow<T>.sharedFlowToMain(
         crossinline onSuccess: suspend CoroutineScope.(result: T) -> Unit
     ): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             collect {
                 withContext(Dispatchers.Main) {
-                    onSuccess(it)
+                    try {
+                        onSuccess(it)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        if (Constants.IS_DEBUG) {
+                            e.printStackTrace()
+                        }
+                    }
                 }
             }
         }
     }
 
     inline fun <reified T> MutableSharedFlow<T>.myEmit(value: T): Job {
-        return CoroutineScope(Dispatchers.IO).launch {
+        return CoroutineScope(Dispatchers.IO + coroutineExceptionHandlerEmpty).launch {
             emit(value)
         }
     }

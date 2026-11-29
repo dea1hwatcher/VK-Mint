@@ -23,19 +23,19 @@ import dev.ragnarok.filegallery.media.music.MusicPlaybackController.canPlayAfter
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.currentAudio
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.playAfterCurrent
 import dev.ragnarok.filegallery.media.music.PlayerStatus
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.menu.options.AudioLocalServerOption
 import dev.ragnarok.filegallery.place.PlaceFactory.getPlayerPlace
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppPerms.hasReadWriteStoragePermission
 import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsAbs
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.doDownloadAudio
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.view.MySearchView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
 
 class AudiosLocalServerFragment :
     BaseMvpFragment<AudiosLocalServerPresenter, IAudiosLocalServerView>(),
@@ -67,8 +67,8 @@ class AudiosLocalServerFragment :
         searchView = root.findViewById(R.id.searchview)
         searchView?.setOnQueryTextListener(this)
         searchView?.setRightButtonVisibility(true)
-        searchView?.setLeftIcon(R.drawable.magnify)
-        searchView?.setRightIcon(R.drawable.dots_vertical)
+        searchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
+        searchView?.setRightIcon(com.vkmint.common.R.drawable.dots_vertical)
         searchView?.setOnAdditionalButtonClickListener(object :
             MySearchView.OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
@@ -91,7 +91,7 @@ class AudiosLocalServerFragment :
             }
         })
         val goTo: FloatingActionButton = root.findViewById(R.id.goto_button)
-        goTo.setImageResource(R.drawable.audio_player)
+        goTo.setImageResource(com.vkmint.common.R.drawable.audio_player)
         goTo.setOnLongClickListener {
             val curr = currentAudio
             if (curr != null) {
@@ -286,7 +286,7 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.save_item_audio,
                 getString(R.string.download),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -294,7 +294,7 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -303,7 +303,7 @@ class AudiosLocalServerFragment :
                 OptionRequest(
                     AudioLocalServerOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -312,7 +312,7 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.bitrate_item_audio,
                 getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -320,7 +320,7 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.delete_item_audio,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -328,7 +328,7 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.update_time_item_audio,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -336,13 +336,13 @@ class AudiosLocalServerFragment :
             OptionRequest(
                 AudioLocalServerOption.edit_item_audio,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
         menus.header(
             Utils.firstNonEmptyString(audio.artist, " ") + " - " + audio.title,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             audio.thumb_image
         )
         menus.columns(2)

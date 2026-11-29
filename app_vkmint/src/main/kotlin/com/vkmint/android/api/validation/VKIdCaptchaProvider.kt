@@ -4,7 +4,7 @@ import com.vkmint.android.activity.captcha.VKCaptcha
 import com.vkmint.android.activity.captcha.VKCaptchaResult
 import com.vkmint.android.activity.captcha.VKCaptchaResultListener
 import com.vkmint.android.api.exceptions.OutOfDateException
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import java.util.Collections
 
 class VKIdCaptchaProvider :

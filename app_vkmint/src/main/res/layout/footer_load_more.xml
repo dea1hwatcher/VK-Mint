@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center" />
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/footer_load_more_end_of_list"
         android:layout_width="40dp"
         android:layout_height="40dp"

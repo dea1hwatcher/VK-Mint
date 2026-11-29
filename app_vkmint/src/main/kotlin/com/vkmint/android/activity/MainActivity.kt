@@ -146,16 +146,16 @@ import com.vkmint.android.fragment.wall.userdetails.UserDetailsFragment.Companio
 import com.vkmint.android.fragment.wall.wallattachments.WallAttachmentsFragmentFactory
 import com.vkmint.android.fragment.wall.wallattachments.wallsearchcommentsattachments.WallSearchCommentsAttachmentsFragment
 import com.vkmint.android.fragment.wall.wallpost.WallPostFragment
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.listener.ActivityFuturesListener
-import com.vkmint.android.listener.BackPressCallback
-import com.vkmint.android.listener.CanBackPressedCallback
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import com.vkmint.android.listener.OnSectionResumeCallback
-import com.vkmint.android.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.media.music.MusicPlaybackController.ServiceToken
 import com.vkmint.android.media.music.MusicPlaybackController.bindToServiceWithoutStart
@@ -164,8 +164,8 @@ import com.vkmint.android.media.music.MusicPlaybackController.stop
 import com.vkmint.android.media.music.MusicPlaybackController.unbindFromService
 import com.vkmint.android.media.music.MusicPlaybackService
 import com.vkmint.android.media.music.MusicPlaybackService.Companion.startForPlayList
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.Banned
 import com.vkmint.android.model.Comment
@@ -181,8 +181,8 @@ import com.vkmint.android.model.drawer.AbsMenuItem
 import com.vkmint.android.model.drawer.RecentChat
 import com.vkmint.android.model.drawer.SectionMenuItem
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceProvider
@@ -194,18 +194,18 @@ import com.vkmint.android.settings.theme.ThemesController.nextRandom
 import com.vkmint.android.upload.UploadUtils
 import com.vkmint.android.util.Accounts
 import com.vkmint.android.util.Action
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.MainActivityTransforms
 import com.vkmint.android.util.UnixTime
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.andThen
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import com.vkmint.android.view.navigation.AbsNavigationView
 import com.vkmint.android.view.navigation.AbsNavigationView.NavigationDrawerCallbacks
 import com.vkmint.android.view.navigation.SideNavigationView
@@ -255,7 +255,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
                 }
 
                 MaterialAlertDialogBuilder(this)
-                    .setIcon(R.drawable.qr_code)
+                    .setIcon(com.vkmint.common.R.drawable.qr_code)
                     .setMessage(scanner)
                     .setTitle(getString(R.string.scan_qr))
                     .setPositiveButton(R.string.open) { _, _ ->
@@ -764,7 +764,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
         mToolbar ?: return
         val manager = supportFragmentManager
         if (manager.backStackEntryCount > 1 || frontFragment is CanBackPressedCallback && (frontFragment as CanBackPressedCallback?)?.canBackPressed() == true) {
-            mToolbar?.setNavigationIcon(R.drawable.arrow_left)
+            mToolbar?.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
             mToolbar?.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
         } else {
             if (!isFragmentWithoutNavigation) {
@@ -792,7 +792,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
                         OptionRequest(
                             1,
                             getString(R.string.open_clipboard_url),
-                            R.drawable.web,
+                            com.vkmint.common.R.drawable.web,
                             false
                         )
                     )
@@ -800,7 +800,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
                         OptionRequest(
                             2,
                             getString(R.string.settings),
-                            R.drawable.preferences,
+                            com.vkmint.common.R.drawable.preferences,
                             true
                         )
                     )
@@ -809,7 +809,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
                             OptionRequest(
                                 3,
                                 getString(R.string.scan_qr),
-                                R.drawable.qr_code,
+                                com.vkmint.common.R.drawable.qr_code,
                                 false
                             )
                         )
@@ -864,7 +864,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
                     }
                 }
             } else {
-                mToolbar?.setNavigationIcon(R.drawable.arrow_left)
+                mToolbar?.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
                 if (mainActivityTransform != MainActivityTransforms.SWIPEBLE) {
                     mToolbar?.setNavigationOnClickListener {
                         openNavigationPage(
@@ -1324,6 +1324,7 @@ open class MainActivity : AppCompatActivity(), NavigationDrawerCallbacks, OnSect
     }
 
     override fun onDestroy() {
+        getInstance()?.dismissForActivity(this)
         mCompositeJob.cancel()
         supportFragmentManager.removeOnBackStackChangedListener(mOnBackStackChangedListener)
 

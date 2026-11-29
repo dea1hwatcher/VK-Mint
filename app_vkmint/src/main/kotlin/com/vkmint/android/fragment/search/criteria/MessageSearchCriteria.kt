@@ -4,8 +4,8 @@ import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.R
 import com.vkmint.android.fragment.search.options.SimpleDateOption
-import com.vkmint.android.readObjectLong
-import com.vkmint.android.writeObjectLong
+import com.vkmint.common.readObjectLong
+import com.vkmint.common.writeObjectLong
 
 class MessageSearchCriteria : BaseSearchCriteria {
     var peerId: Long? = null

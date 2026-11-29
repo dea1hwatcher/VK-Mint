@@ -8,16 +8,17 @@ import dev.ragnarok.filegallery.fragment.base.RxSupportPresenter
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.observeServiceBinding
 import dev.ragnarok.filegallery.media.music.MusicPlaybackService.Companion.startForPlayList
 import dev.ragnarok.filegallery.model.Audio
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.place.PlaceFactory.getPlayerPlace
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.util.FindAt
+import com.vkmint.common.util.FindAt
 import dev.ragnarok.filegallery.util.Utils.parseLocalServerURL
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
+import com.vkmint.common.util.useCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -255,9 +256,10 @@ class AudiosLocalServerPresenter :
 
     private fun doBitrate(url: String): Flow<Int> {
         return flow {
-            val retriever = MediaMetadataRetriever()
-            retriever.setDataSource(url, HashMap())
-            val bitrate = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            val bitrate = MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(url, HashMap())
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            }
             if (bitrate != null) {
                 emit((bitrate.toLong() / 1000).toInt())
             } else {

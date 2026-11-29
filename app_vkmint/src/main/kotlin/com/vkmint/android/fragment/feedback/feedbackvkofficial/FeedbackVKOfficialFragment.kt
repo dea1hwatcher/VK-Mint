@@ -28,14 +28,14 @@ import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.model.FeedbackVKOfficial.ActionBrowserURL
 import com.vkmint.android.model.FeedbackVKOfficial.ActionMessage
 import com.vkmint.android.model.FeedbackVKOfficial.ActionURL
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory.getMessagesLookupPlace
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.navigation.AbsNavigationView
 
 class FeedbackVKOfficialFragment :

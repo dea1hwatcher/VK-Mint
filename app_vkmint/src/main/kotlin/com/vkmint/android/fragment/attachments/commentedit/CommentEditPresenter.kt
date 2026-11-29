@@ -13,7 +13,7 @@ import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.LocalPhoto
 import com.vkmint.android.model.Photo
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.upload.UploadDestination
 import com.vkmint.android.upload.UploadResult

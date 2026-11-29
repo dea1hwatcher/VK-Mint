@@ -21,15 +21,15 @@ import com.vkmint.android.UserAgentTool
 import com.vkmint.android.api.Auth
 import com.vkmint.android.api.util.VKStringUtils
 import com.vkmint.android.api.validation.IValidateProvider
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.theme.ThemesController.currentStyle
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import kotlinx.coroutines.flow.filter
 import kotlin.math.max
 

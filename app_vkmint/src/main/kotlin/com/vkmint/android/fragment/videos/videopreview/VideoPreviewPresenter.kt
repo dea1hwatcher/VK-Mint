@@ -15,7 +15,7 @@ import com.vkmint.android.domain.interfaces.IFaveInteractor
 import com.vkmint.android.domain.interfaces.IOwnersRepository
 import com.vkmint.android.domain.interfaces.IVideosInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Video

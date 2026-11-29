@@ -12,7 +12,7 @@ import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.util.AppTextUtils
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 
 class LocalVideosAdapter(private val data: List<LocalVideo>) :
     RecyclerView.Adapter<LocalVideosAdapter.ViewHolder>() {
@@ -36,7 +36,7 @@ class LocalVideosAdapter(private val data: List<LocalVideo>) :
             .load(buildUriForPicasso(Content_Local.VIDEO, video.id))
             .tag(TAG)
             .memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         resolveSelectionVisibility(video, holder)
         resolveIndexText(video, holder)

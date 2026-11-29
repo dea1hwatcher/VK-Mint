@@ -1,7 +1,7 @@
 package com.vkmint.android.fragment.base.compat
 
 import android.os.Bundle
-import com.vkmint.android.activity.NoMainActivity
+import com.vkmint.common.activity.NoMainActivity
 import com.vkmint.android.fragment.base.core.IErrorView
 import com.vkmint.android.fragment.base.core.IMvpView
 import com.vkmint.android.fragment.base.core.IPresenter

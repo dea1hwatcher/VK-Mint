@@ -25,10 +25,10 @@ import com.vkmint.android.model.Peer
 import com.vkmint.android.model.PeerUpdate
 import com.vkmint.android.model.SaveMessageBuilder
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.AssertUtils.assertPositive
+import com.vkmint.common.util.AssertUtils.assertPositive
 import com.vkmint.android.util.HelperSimple
 import com.vkmint.android.util.PersistentLogger.logThrowable
 import com.vkmint.android.util.ShortcutUtils.addDynamicShortcut
@@ -41,13 +41,13 @@ import com.vkmint.android.util.Utils.isHiddenAccount
 import com.vkmint.android.util.Utils.isHiddenCurrent
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.Utils.needReloadDialogs
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.emptyTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.coroutines.StepMultipleFlowJob
+import com.vkmint.common.util.coroutines.StepMultipleFlowJob
 import kotlinx.coroutines.flow.flatMapConcat
 
 class DialogsPresenter(

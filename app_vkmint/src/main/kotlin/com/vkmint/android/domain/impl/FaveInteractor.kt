@@ -51,7 +51,7 @@ import com.vkmint.android.model.criteria.FavePhotosCriteria
 import com.vkmint.android.model.criteria.FavePostsCriteria
 import com.vkmint.android.model.criteria.FaveProductsCriteria
 import com.vkmint.android.model.criteria.FaveVideosCriteria
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.VKOwnIds

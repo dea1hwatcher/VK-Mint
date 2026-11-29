@@ -17,7 +17,7 @@
         android:layout_marginBottom="4dp"
         app:cardElevation="1dp">
 
-        <com.vkmint.android.view.AspectRatioImageView
+        <com.vkmint.common.view.AspectRatioImageView
             android:id="@+id/item_poll_image"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -1,6 +1,6 @@
 package com.vkmint.android.model
 
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 class BirthDay(val user: User) {
     val day: Int

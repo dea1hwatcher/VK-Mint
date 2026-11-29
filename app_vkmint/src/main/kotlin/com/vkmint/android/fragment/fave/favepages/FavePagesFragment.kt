@@ -18,7 +18,7 @@ import com.vkmint.android.model.Owner
 import com.vkmint.android.place.PlaceFactory.getMentionsPlace
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class FavePagesFragment : BaseMvpFragment<FavePagesPresenter, IFavePagesView>(), IFavePagesView,
     FavePagesAdapter.ClickListener {
@@ -44,7 +44,7 @@ class FavePagesFragment : BaseMvpFragment<FavePagesPresenter, IFavePagesView>(),
         })
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

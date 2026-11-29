@@ -15,15 +15,15 @@ import com.vkmint.android.longpoll.NotificationHelper
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.Post
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.push.OwnerInfo
 import com.vkmint.android.service.ChatDownloadWorker
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingle
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlinx.coroutines.flow.flow
 import java.io.File
 import java.io.FileOutputStream
@@ -392,7 +392,7 @@ class PostDownload(private val context: Context) {
                             R.string.for_post
                         ) + " " + peer_title
                     )
-                    .setSmallIcon(R.drawable.save)
+                    .setSmallIcon(com.vkmint.common.R.drawable.save)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setAutoCancel(false)
                     .setOngoing(true)

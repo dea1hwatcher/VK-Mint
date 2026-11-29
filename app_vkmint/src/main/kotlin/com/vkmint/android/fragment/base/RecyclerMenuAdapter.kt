@@ -12,7 +12,7 @@ import androidx.annotation.LayoutRes
 import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.RecyclerMenuAdapter.MenuItemHolder
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.Icon
 import com.vkmint.android.model.menu.AdvancedItem
 import com.vkmint.android.picasso.PicassoInstance.Companion.with

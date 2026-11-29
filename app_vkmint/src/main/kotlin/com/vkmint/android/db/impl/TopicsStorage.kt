@@ -14,15 +14,15 @@ import com.vkmint.android.db.interfaces.ITopicsStore
 import com.vkmint.android.db.model.entity.OwnerEntities
 import com.vkmint.android.db.model.entity.PollDboEntity
 import com.vkmint.android.db.model.entity.TopicDboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.criteria.TopicsCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -49,14 +49,13 @@ internal class TopicsStorage(base: AppStorages) : AbsStorage(base), ITopicsStore
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val topics = ArrayList<TopicDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    topics.add(mapDbo(cursor))
+                    topics.add(mapDbo(c))
                 }
-                cursor.close()
             }
             emit(topics)
         }

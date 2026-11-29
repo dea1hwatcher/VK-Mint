@@ -2,7 +2,7 @@ package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.VKApiChat
 import com.vkmint.android.api.model.response.ChatsInfoResponse
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 

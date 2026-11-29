@@ -5,11 +5,11 @@ import com.vkmint.android.api.PercentagePublisher
 import com.vkmint.android.api.interfaces.INetworker
 import com.vkmint.android.api.model.server.UploadServer
 import com.vkmint.android.api.model.server.VKApiAudioUploadServer
-import com.vkmint.android.contentLength
+import com.vkmint.common.contentLength
 import com.vkmint.android.exception.NotFoundException
 import com.vkmint.android.model.Audio
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toSource
+import com.vkmint.common.toSource
 import com.vkmint.android.upload.IUploadable
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.upload.UploadResult

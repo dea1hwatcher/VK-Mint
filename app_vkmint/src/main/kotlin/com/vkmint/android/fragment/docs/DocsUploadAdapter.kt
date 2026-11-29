@@ -10,9 +10,9 @@ import com.vkmint.android.R
 import com.vkmint.android.fragment.base.holder.IdentificableHolder
 import com.vkmint.android.fragment.base.holder.SharedHolders
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.upload.Upload
-import com.vkmint.android.view.CircleRoadProgress
+import com.vkmint.common.view.CircleRoadProgress
 
 class DocsUploadAdapter(
     private var data: List<Upload>,

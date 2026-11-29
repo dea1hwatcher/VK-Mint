@@ -44,17 +44,17 @@ import dev.ragnarok.filegallery.fragment.player.AudioPlayerFragment
 import dev.ragnarok.filegallery.fragment.tagdir.TagDirFragment
 import dev.ragnarok.filegallery.fragment.tagowner.TagOwnerFragment
 import dev.ragnarok.filegallery.fragment.theme.ThemeFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
-import dev.ragnarok.filegallery.listener.CanBackPressedCallback
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import dev.ragnarok.filegallery.listener.OnSectionResumeCallback
-import dev.ragnarok.filegallery.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.ServiceToken
 import dev.ragnarok.filegallery.media.music.MusicPlaybackService
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.SectionItem
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.place.Place
 import dev.ragnarok.filegallery.place.PlaceFactory.getFileManagerPlace
 import dev.ragnarok.filegallery.place.PlaceFactory.getLocalMediaServerPlace
@@ -70,14 +70,14 @@ import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsAbs
 import dev.ragnarok.filegallery.util.AppPerms.requestPermissionsResultAbs
 import dev.ragnarok.filegallery.util.HelperSimple.NOTIFICATION_PERMISSION
 import dev.ragnarok.filegallery.util.HelperSimple.needHelp
-import dev.ragnarok.filegallery.util.Logger
+import com.vkmint.common.util.Logger
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.ViewUtils.keyboardHide
-import dev.ragnarok.filegallery.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import java.io.File
 import kotlin.math.max
 
@@ -273,7 +273,7 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
             val scanner = result.data?.extras?.getString(Extra.URL)
             if (scanner.nonNullNoEmpty()) {
                 MaterialAlertDialogBuilder(this)
-                    .setIcon(R.drawable.qr_code)
+                    .setIcon(com.vkmint.common.R.drawable.qr_code)
                     .setMessage(scanner)
                     .setTitle(getString(R.string.scan_qr))
                     .setNeutralButton(R.string.button_copy) { _, _ ->
@@ -294,7 +294,7 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
         mToolbar ?: return
         val manager: FragmentManager = supportFragmentManager
         if (manager.backStackEntryCount > 1 || frontFragment is CanBackPressedCallback && (frontFragment as CanBackPressedCallback).canBackPressed()) {
-            mToolbar?.setNavigationIcon(R.drawable.arrow_left)
+            mToolbar?.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
             mToolbar?.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
         } else {
             mToolbar?.setNavigationIcon(R.drawable.client_round)
@@ -309,7 +309,7 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
                         OptionRequest(
                             0,
                             getString(R.string.day_mode_title),
-                            R.drawable.ic_outline_wb_sunny,
+                            com.vkmint.common.R.drawable.ic_outline_wb_sunny,
                             false
                         )
                     )
@@ -318,7 +318,7 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
                         OptionRequest(
                             0,
                             getString(R.string.night_mode_title),
-                            R.drawable.ic_outline_nights_stay,
+                            com.vkmint.common.R.drawable.ic_outline_nights_stay,
                             false
                         )
                     )
@@ -327,7 +327,7 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
                     OptionRequest(
                         1,
                         getString(R.string.scan_qr),
-                        R.drawable.qr_code,
+                        com.vkmint.common.R.drawable.qr_code,
                         false
                     )
                 )

@@ -22,18 +22,18 @@ import com.vkmint.android.media.music.MusicPlaybackController.playerStatus
 import com.vkmint.android.media.music.MusicPlaybackController.stop
 import com.vkmint.android.media.music.PlayerStatus
 import com.vkmint.android.model.Audio
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils.TrackIsDownloaded
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.WeakViewAnimatorAdapter
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.WeakViewAnimatorAdapter
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class AudiosAdapter(
     data: MutableList<Audio>,
@@ -76,7 +76,7 @@ class AudiosAdapter(
 
     @get:DrawableRes
     private val audioCoverSimple: Int
-        get() = if (isAudioRoundIcon) R.drawable.audio_button else R.drawable.audio_button_material
+        get() = if (isAudioRoundIcon) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private val transformCover: Transformation by lazy {
         if (isAudioRoundIcon) RoundTransformation() else PolyTransformation()
@@ -105,10 +105,10 @@ class AudiosAdapter(
 
     private fun updateDownloadState(holder: AudioHolder, audio: Audio) {
         if (audio.downloadIndicator == 2) {
-            holder.saved.setImageResource(R.drawable.remote_cloud)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.remote_cloud)
             Utils.setColorFilter(holder.saved, CurrentTheme.getColorSecondary(holder.saved.context))
         } else {
-            holder.saved.setImageResource(R.drawable.save)
+            holder.saved.setImageResource(com.vkmint.common.R.drawable.save)
             Utils.setColorFilter(holder.saved, CurrentTheme.getColorPrimary(holder.saved.context))
         }
         holder.saved.visibility =
@@ -138,7 +138,7 @@ class AudiosAdapter(
         if (!audio.isLocal && !audio.isLocalServer && Constants.DEFAULT_ACCOUNT_TYPE == AccountType.VK_ANDROID && !audio.isHLS) {
             viewHolder.quality.visibility = View.VISIBLE
             if (audio.isHq) {
-                viewHolder.quality.setImageResource(R.drawable.high_quality)
+                viewHolder.quality.setImageResource(com.vkmint.common.R.drawable.high_quality)
             } else {
                 viewHolder.quality.setImageResource(R.drawable.low_quality)
             }

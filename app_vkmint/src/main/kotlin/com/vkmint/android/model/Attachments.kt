@@ -5,7 +5,7 @@ import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.fragment.base.DocLink
 import com.vkmint.android.fragment.base.PostImage
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.cloneListAsArrayList
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.Utils.safeCountOfMultiple

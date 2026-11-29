@@ -17,7 +17,7 @@ import com.vkmint.android.api.model.response.GroupByIdResponse
 import com.vkmint.android.api.model.response.GroupWallInfoResponse
 import com.vkmint.android.api.services.IGroupsService
 import com.vkmint.android.exception.NotFoundException
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.checkInt
 import com.vkmint.android.util.coroutines.CoroutinesUtils.ignoreElement

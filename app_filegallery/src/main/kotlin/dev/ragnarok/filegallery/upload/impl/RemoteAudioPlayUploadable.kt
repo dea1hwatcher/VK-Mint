@@ -3,11 +3,11 @@ package dev.ragnarok.filegallery.upload.impl
 import android.content.Context
 import dev.ragnarok.filegallery.api.PercentagePublisher
 import dev.ragnarok.filegallery.api.interfaces.INetworker
-import dev.ragnarok.filegallery.contentLength
+import com.vkmint.common.contentLength
 import dev.ragnarok.filegallery.exception.NotFoundException
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toSource
+import com.vkmint.common.toSource
 import dev.ragnarok.filegallery.upload.IUploadable
 import dev.ragnarok.filegallery.upload.Upload
 import dev.ragnarok.filegallery.upload.UploadResult

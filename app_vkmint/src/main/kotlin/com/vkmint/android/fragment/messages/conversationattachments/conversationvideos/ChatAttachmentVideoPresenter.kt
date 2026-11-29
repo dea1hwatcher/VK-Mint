@@ -7,7 +7,7 @@ import com.vkmint.android.api.model.interfaces.VKApiAttachment
 import com.vkmint.android.domain.mappers.Dto2Model
 import com.vkmint.android.fragment.messages.conversationattachments.abschatattachments.BaseChatAttachmentsPresenter
 import com.vkmint.android.model.Video
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

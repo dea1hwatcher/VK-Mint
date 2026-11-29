@@ -1255,11 +1255,6 @@
         <item name="cornerSize">30dp</item>
     </style>
 
-    <style name="ShapeAppearance.MediumRoundedPictures" parent="ShapeAppearance.Material3.MediumComponent">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
-    </style>
-
     <style name="ShapeAppearance.RoundedPlayList" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerFamilyBottomLeft">rounded</item>
         <item name="cornerFamilyBottomRight">rounded</item>
@@ -1267,18 +1262,6 @@
         <item name="cornerSizeBottomLeft">15dp</item>
         <item name="cornerSizeTopRight">0dp</item>
         <item name="cornerSizeTopLeft">0dp</item>
-    </style>
-
-    <style name="Widget.MPM.Menu.Material3" parent="Widget.Material3.PopupMenu.Overflow">
-        <item name="android:popupBackground">@drawable/mpm_popup_menu_background</item>
-        <item name="mpm_paddingBottom">0dp</item>
-        <item name="mpm_paddingStart">0dp</item>
-        <item name="mpm_paddingEnd">0dp</item>
-        <item name="mpm_paddingTop">0dp</item>
-    </style>
-
-    <style name="Widget.MPM.Item" parent="">
-        <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
     <style name="MySplitButton" parent="Widget.Material3.MaterialSplitButton">

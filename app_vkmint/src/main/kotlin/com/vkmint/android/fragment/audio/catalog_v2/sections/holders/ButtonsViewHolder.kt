@@ -8,7 +8,7 @@ import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Block
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Button
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils

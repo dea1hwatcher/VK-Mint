@@ -46,7 +46,7 @@
             android:layout_margin="@dimen/fab_margin"
             android:contentDescription="@string/cd_add"
             android:src="@drawable/plus"
-            app:layout_behavior="dev.ragnarok.filegallery.view.FABBehavior"
+            app:layout_behavior="com.vkmint.common.view.FABBehavior"
             app:maxImageSize="30dp" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

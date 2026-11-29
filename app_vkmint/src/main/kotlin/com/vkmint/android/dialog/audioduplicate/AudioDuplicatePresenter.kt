@@ -8,16 +8,17 @@ import android.provider.MediaStore
 import androidx.core.net.toUri
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.fragment.base.RxSupportPresenter
-import com.vkmint.android.getString
+import com.vkmint.common.getString
 import com.vkmint.android.media.music.MusicPlaybackController.observeServiceBinding
 import com.vkmint.android.media.music.PlayerStatus
 import com.vkmint.android.model.Audio
 import com.vkmint.android.util.Mp3InfoHelper.getBitrate
 import com.vkmint.android.util.Mp3InfoHelper.getLength
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.hls.M3U8
+import com.vkmint.common.util.useCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -50,9 +51,10 @@ class AudioDuplicatePresenter(
 
     private fun doBitrate(url: String): Flow<Int> {
         return flow {
-            val retriever = MediaMetadataRetriever()
-            retriever.setDataSource(url, HashMap())
-            val bitrate = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            val bitrate = MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(url, HashMap())
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            }
             if (bitrate != null) {
                 emit((bitrate.toLong() / 1000).toInt())
             } else {
@@ -92,21 +94,20 @@ class AudioDuplicatePresenter(
 
     private fun doLocalBitrate(context: Context, url: String): Flow<Int> {
         return flow {
-            val cursor = context.contentResolver.query(
+            val fl = context.contentResolver.query(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 arrayOf(MediaStore.MediaColumns.DATA),
                 BaseColumns._ID + "=? ",
                 arrayOf(url.toUri().lastPathSegment),
                 null
-            )
-            if (cursor != null && cursor.moveToFirst()) {
-                val retriever = MediaMetadataRetriever()
-                val fl =
-                    cursor.getString(MediaStore.MediaColumns.DATA)
-                retriever.setDataSource(fl)
-                cursor.close()
-                val bitrate =
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(MediaStore.MediaColumns.DATA) else null
+            }
+            if (fl != null) {
+                val bitrate = MediaMetadataRetriever().useCompat { retriever ->
+                    retriever.setDataSource(fl)
                     retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+                }
                 if (bitrate != null) {
                     emit((bitrate.toLong() / 1000).toInt())
                 } else {

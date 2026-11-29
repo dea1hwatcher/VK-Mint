@@ -11,7 +11,7 @@ import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.model.AudioPlaylist
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.transforms.ImageHelper.getEllipseBitmap
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.settings.Settings
@@ -94,8 +94,8 @@ class HorizontalPlaylistAdapter(data: MutableList<AudioPlaylist>) :
             viewHolder.share.visibility = View.VISIBLE
             if (playlist.owner_id == Settings.get()
                     .accounts().current
-            ) viewHolder.add.setImageResource(R.drawable.ic_outline_delete) else viewHolder.add.setImageResource(
-                R.drawable.plus
+            ) viewHolder.add.setImageResource(com.vkmint.common.R.drawable.ic_outline_delete) else viewHolder.add.setImageResource(
+                com.vkmint.common.R.drawable.plus
             )
         } else {
             viewHolder.add.visibility = View.GONE

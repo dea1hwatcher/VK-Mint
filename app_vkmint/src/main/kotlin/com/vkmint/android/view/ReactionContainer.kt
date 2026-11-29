@@ -12,7 +12,7 @@ import com.vkmint.android.model.ReactionWithAsset
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class ReactionContainer : RowLayout {
     private var colorPrimary = 0

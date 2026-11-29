@@ -2,7 +2,7 @@ package com.vkmint.android.model
 
 import android.content.Context
 import com.vkmint.android.R
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings.get
 import com.vkmint.android.util.Utils.firstNonEmptyString
 

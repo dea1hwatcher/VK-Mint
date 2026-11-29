@@ -7,7 +7,7 @@ import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.AppChatUser
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain

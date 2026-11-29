@@ -12,9 +12,9 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.SelectionUtils.addSelectionProfileSupport
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UsersPart
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.UserInfoResolveUtil
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar

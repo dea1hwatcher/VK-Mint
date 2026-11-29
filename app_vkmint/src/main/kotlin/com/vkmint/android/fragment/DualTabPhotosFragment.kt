@@ -23,8 +23,8 @@ import com.vkmint.android.fragment.photos.localimagealbums.LocalImageAlbumsFragm
 import com.vkmint.android.fragment.photos.localphotos.LocalPhotosFragment
 import com.vkmint.android.fragment.photos.vkphotoalbums.VKPhotoAlbumsFragment
 import com.vkmint.android.fragment.videos.localvideos.LocalVideosFragment
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.model.selection.FileManagerSelectableSource
 import com.vkmint.android.model.selection.LocalGallerySelectableSource
 import com.vkmint.android.model.selection.LocalPhotosSelectableSource

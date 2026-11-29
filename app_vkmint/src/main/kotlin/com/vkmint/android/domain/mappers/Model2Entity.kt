@@ -77,8 +77,8 @@ import com.vkmint.android.model.Video
 import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 
 object Model2Entity {
     fun buildKeyboardEntity(keyboard: Keyboard?): KeyboardEntity? {

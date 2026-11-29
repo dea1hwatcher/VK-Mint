@@ -33,7 +33,7 @@ import com.vkmint.android.link.types.WallCommentThreadLink
 import com.vkmint.android.link.types.WallLink
 import com.vkmint.android.link.types.WallPostLink
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import java.net.URLDecoder
 import java.util.LinkedList
 import kotlin.math.abs

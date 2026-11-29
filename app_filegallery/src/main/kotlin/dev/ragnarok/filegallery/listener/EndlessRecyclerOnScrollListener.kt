@@ -4,7 +4,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.orZero
 
 abstract class EndlessRecyclerOnScrollListener : RecyclerView.OnScrollListener {
     private val MIN_DELAY: Int

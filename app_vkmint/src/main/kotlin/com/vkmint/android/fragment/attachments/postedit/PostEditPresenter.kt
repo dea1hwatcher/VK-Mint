@@ -8,7 +8,7 @@ import com.vkmint.android.api.model.VKApiPost
 import com.vkmint.android.domain.Repository.walls
 import com.vkmint.android.domain.interfaces.IWallsRepository
 import com.vkmint.android.fragment.attachments.abspostedit.AbsPostEditPresenter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.Community
@@ -18,12 +18,12 @@ import com.vkmint.android.model.Photo
 import com.vkmint.android.model.Poll
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.WallEditorAttrs
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.upload.UploadDestination
 import com.vkmint.android.upload.UploadResult
 import com.vkmint.android.upload.UploadUtils
-import com.vkmint.android.util.Logger.d
+import com.vkmint.common.util.Logger.d
 import com.vkmint.android.util.UnixTime.now
 import com.vkmint.android.util.Utils.copyToArrayListWithPredicate
 import com.vkmint.android.util.Utils.intValueIn

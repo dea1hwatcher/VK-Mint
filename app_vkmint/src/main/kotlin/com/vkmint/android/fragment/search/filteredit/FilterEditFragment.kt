@@ -10,6 +10,7 @@ import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.InputType
 import android.view.View
 import android.widget.TextView
@@ -38,12 +39,12 @@ import com.vkmint.android.fragment.search.options.SimpleGPSOption
 import com.vkmint.android.fragment.search.options.SimpleNumberOption
 import com.vkmint.android.fragment.search.options.SimpleTextOption
 import com.vkmint.android.fragment.search.options.SpinnerOption
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.trimmedIsNullOrEmpty
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.trimmedIsNullOrEmpty
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.InputTextDialog
 import com.vkmint.android.util.UnixTime
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import com.vkmint.android.view.DateTimePicker
 import java.util.Timer
 import java.util.TimerTask
@@ -61,6 +62,7 @@ class FilterEditFragment : BottomSheetDialogFragment(), OptionClickListener {
     private var mAdapter: SearchOptionsAdapter? = null
     private var mAccountId = 0L
     private var mEmptyText: TextView? = null
+    private var activeLocation: MyLocation? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         mAccountId = requireArguments().getLong(Extra.ACCOUNT_ID)
@@ -78,7 +80,7 @@ class FilterEditFragment : BottomSheetDialogFragment(), OptionClickListener {
         val root = View.inflate(requireActivity(), R.layout.sheet_filter_edirt, null)
         val toolbar: Toolbar = root.findViewById(R.id.toolbar)
         toolbar.setTitle(R.string.search_options)
-        toolbar.setNavigationIcon(R.drawable.check)
+        toolbar.setNavigationIcon(com.vkmint.common.R.drawable.check)
         toolbar.setNavigationOnClickListener { onSaveClick() }
         mEmptyText = root.findViewById(R.id.empty_text)
         val mRecyclerView: RecyclerView = root.findViewById(R.id.recycler_view)
@@ -322,16 +324,21 @@ class FilterEditFragment : BottomSheetDialogFragment(), OptionClickListener {
     }
 
     override fun onGPSOptionClick(gpsOption: SimpleGPSOption) {
-        MyLocation().getLocation(requireActivity(), object : LocationResult {
+        activeLocation?.cancel()
+        val myLocation = MyLocation()
+        activeLocation = myLocation
+        myLocation.getLocation(requireActivity(), object : LocationResult {
             override fun gotLocation(location: Location?) {
                 if (isAdded) {
-                    val uiHandler = Handler(requireActivity().mainLooper)
+                    val uiHandler = Handler(Looper.getMainLooper())
                     uiHandler.post {
-                        if (location != null) {
-                            gpsOption.lat_gps = location.latitude
-                            gpsOption.long_gps = location.longitude
+                        if (isAdded) {
+                            if (location != null) {
+                                gpsOption.lat_gps = location.latitude
+                                gpsOption.long_gps = location.longitude
+                            }
+                            mergeGPSOptionValue(gpsOption)
                         }
-                        mergeGPSOptionValue(gpsOption)
                     }
                 }
             }
@@ -411,10 +418,29 @@ class FilterEditFragment : BottomSheetDialogFragment(), OptionClickListener {
         fun gotLocation(location: Location?)
     }
 
+    override fun onDestroyView() {
+        activeLocation?.cancel()
+        activeLocation = null
+        mAdapter?.setOptionClickListener(null)
+        mAdapter = null
+        mEmptyText = null
+        super.onDestroyView()
+    }
+
     private inner class MyLocation {
         var timer1: Timer? = null
         var lm: LocationManager? = null
         var locationResult: LocationResult? = null
+        private val mainHandler = Handler(Looper.getMainLooper())
+
+        fun cancel() {
+            timer1?.cancel()
+            timer1 = null
+            mainHandler.removeCallbacksAndMessages(null)
+            lm?.removeUpdates(gpsLocation)
+            lm?.removeUpdates(networkLocation)
+            locationResult = null
+        }
         val gpsLocation: LocationListener = object : LocationListener {
             @SuppressLint("MissingPermission")
             override fun onLocationChanged(location: Location) {
@@ -507,41 +533,48 @@ class FilterEditFragment : BottomSheetDialogFragment(), OptionClickListener {
         inner class GetLastLocation : TimerTask() {
             @SuppressLint("MissingPermission")
             override fun run() {
-                if (ContextCompat.checkSelfPermission(
-                        requireActivity(),
-                        Manifest.permission.ACCESS_FINE_LOCATION
-                    ) != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
-                        requireActivity(),
-                        Manifest.permission.ACCESS_COARSE_LOCATION
-                    ) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    requestGPSPermission.launch()
-                    return
-                }
-                lm?.removeUpdates(gpsLocation)
-                lm?.removeUpdates(networkLocation)
-                var net_loc: Location? = null
-                var gps_loc: Location? = null
-                if (gps_enabled) gps_loc = lm?.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                if (network_enabled) net_loc =
-                    lm?.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+                mainHandler.post {
+                    val hostActivity = activity
+                    if (!isAdded || hostActivity == null) {
+                        cancel()
+                        return@post
+                    }
+                    if (ContextCompat.checkSelfPermission(
+                            hostActivity,
+                            Manifest.permission.ACCESS_FINE_LOCATION
+                        ) != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
+                            hostActivity,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                        ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        requestGPSPermission.launch()
+                        return@post
+                    }
+                    lm?.removeUpdates(gpsLocation)
+                    lm?.removeUpdates(networkLocation)
+                    var net_loc: Location? = null
+                    var gps_loc: Location? = null
+                    if (gps_enabled) gps_loc = lm?.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                    if (network_enabled) net_loc =
+                        lm?.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
 
-                // If there are both values, use the latest one.
-                if (gps_loc != null && net_loc != null) {
-                    if (gps_loc.time > net_loc.time) locationResult?.gotLocation(gps_loc) else locationResult?.gotLocation(
-                        net_loc
-                    )
-                    return
+                    // If there are both values, use the latest one.
+                    if (gps_loc != null && net_loc != null) {
+                        if (gps_loc.time > net_loc.time) locationResult?.gotLocation(gps_loc) else locationResult?.gotLocation(
+                            net_loc
+                        )
+                        return@post
+                    }
+                    if (gps_loc != null) {
+                        locationResult?.gotLocation(gps_loc)
+                        return@post
+                    }
+                    if (net_loc != null) {
+                        locationResult?.gotLocation(net_loc)
+                        return@post
+                    }
+                    locationResult?.gotLocation(null)
                 }
-                if (gps_loc != null) {
-                    locationResult?.gotLocation(gps_loc)
-                    return
-                }
-                if (net_loc != null) {
-                    locationResult?.gotLocation(net_loc)
-                    return
-                }
-                locationResult?.gotLocation(null)
             }
         }
     }

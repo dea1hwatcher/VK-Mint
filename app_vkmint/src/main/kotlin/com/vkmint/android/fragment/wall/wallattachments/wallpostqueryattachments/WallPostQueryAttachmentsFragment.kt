@@ -24,8 +24,8 @@ import com.vkmint.android.listener.PicassoPauseOnScrollListener
 import com.vkmint.android.model.Post
 import com.vkmint.android.place.PlaceUtil.goToPostEditor
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
 
 class WallPostQueryAttachmentsFragment :
     PlaceSupportMvpFragment<WallPostQueryAttachmentsPresenter, IWallPostQueryAttachmentsView>(),
@@ -53,7 +53,7 @@ class WallPostQueryAttachmentsFragment :
         mLoadMore = root.findViewById(R.id.goto_button)
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(
@@ -155,7 +155,7 @@ class WallPostQueryAttachmentsFragment :
 
     override fun onSetLoadingStatus(isLoad: Int) {
         when (isLoad) {
-            1 -> mLoadMore?.setImageResource(R.drawable.audio_died)
+            1 -> mLoadMore?.setImageResource(com.vkmint.common.R.drawable.audio_died)
             2 -> mLoadMore?.setImageResource(R.drawable.view)
             else -> mLoadMore?.setImageResource(R.drawable.ic_arrow_down)
         }

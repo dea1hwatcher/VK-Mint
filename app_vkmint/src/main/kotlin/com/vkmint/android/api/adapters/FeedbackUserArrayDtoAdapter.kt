@@ -1,7 +1,7 @@
 package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.feedback.UserArray
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

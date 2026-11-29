@@ -2,7 +2,7 @@ package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.ChatUserDto
 import com.vkmint.android.api.model.VKApiUser
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.json.JsonElement
 
 class ChatUserDtoAdapter : AbsDtoAdapter<ChatUserDto>("ChatUserDto") {

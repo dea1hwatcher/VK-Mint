@@ -3,9 +3,9 @@ package dev.ragnarok.filegallery.model.tags
 import android.os.Parcel
 import android.os.Parcelable
 import dev.ragnarok.fenrir.module.StringHash.calculateCRC32
-import dev.ragnarok.filegallery.getBoolean
+import com.vkmint.common.getBoolean
 import dev.ragnarok.filegallery.model.FileType
-import dev.ragnarok.filegallery.putBoolean
+import com.vkmint.common.putBoolean
 
 class TagDir : Parcelable {
     var id = 0L

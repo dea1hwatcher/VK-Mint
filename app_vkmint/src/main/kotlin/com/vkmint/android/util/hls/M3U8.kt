@@ -2,7 +2,7 @@ package com.vkmint.android.util.hls
 
 import com.google.common.io.ByteStreams
 import com.vkmint.android.Constants
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

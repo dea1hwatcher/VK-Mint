@@ -27,15 +27,15 @@ import com.vkmint.android.db.model.entity.OwnerEntities
 import com.vkmint.android.db.model.entity.UserDetailsEntity
 import com.vkmint.android.db.model.entity.UserEntity
 import com.vkmint.android.domain.mappers.Entity2Model
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
 import com.vkmint.android.model.Manager
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.UserInfoResolveUtil.getUserActivityLine
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.safeCountOf
@@ -84,15 +84,14 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val args = arrayOf(userId.toString())
             val cursor = contentResolver.query(uri, null, where, args, null)
             var details: UserDetailsEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    val json = cursor.getBlob(UsersDetailsColumns.DATA)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    val json = c.getBlob(UsersDetailsColumns.DATA)
                     if (json.nonNullNoEmpty()) {
                         details =
                             MsgPack.decodeFromByteArrayEx(UserDetailsEntity.serializer(), json)
                     }
                 }
-                cursor.close()
             }
             emit(details)
         }
@@ -108,15 +107,14 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val args = arrayOf(groupId.toString())
             val cursor = contentResolver.query(uri, null, where, args, null)
             var details: CommunityDetailsEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    val json = cursor.getBlob(GroupsDetailsColumns.DATA)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    val json = c.getBlob(GroupsDetailsColumns.DATA)
                     if (json.nonNullNoEmpty()) {
                         details =
                             MsgPack.decodeFromByteArrayEx(CommunityDetailsEntity.serializer(), json)
                     }
                 }
-                cursor.close()
             }
             emit(details)
         }
@@ -202,15 +200,14 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val cursor = context.contentResolver.query(uri, null, where, args, null)
             @SuppressLint("UseSparseArrays") val map: MutableMap<Long, FriendListEntity> =
                 HashMap(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    val dbo = mapFriendsList(cursor)
+                    val dbo = mapFriendsList(c)
                     map[dbo.id] = dbo
                 }
-                cursor.close()
             }
             emit(map)
         }
@@ -222,22 +219,17 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val uri = getUserContentUriFor(accountId)
             val where = BaseColumns._ID + " = ?"
             val args = arrayOf(userId.toString())
-            val cursor = context.contentResolver.query(uri, uProjection, where, args, null)
-            if (cursor != null) {
+            val userActivityLine = context.contentResolver.query(uri, uProjection, where, args, null)?.use { cursor ->
                 if (cursor.moveToNext()) {
-                    val online =
-                        cursor.getBoolean(UsersColumns.ONLINE)
-                    val lastSeen =
-                        cursor.getLong(UsersColumns.LAST_SEEN)
+                    val online = cursor.getBoolean(UsersColumns.ONLINE)
+                    val lastSeen = cursor.getLong(UsersColumns.LAST_SEEN)
                     val sex = cursor.getInt(UsersColumns.SEX)
-                    val userActivityLine =
-                        getUserActivityLine(context, lastSeen, online, sex, false)
-                    emit(userActivityLine)
-                    return@flow
+                    getUserActivityLine(context, lastSeen, online, sex, false)
+                } else {
+                    null
                 }
-                cursor.close()
             }
-            emit(null)
+            emit(userActivityLine)
         }
     }
 
@@ -248,11 +240,10 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val uri = getUserContentUriFor(accountId)
             val cursor = context.contentResolver.query(uri, null, where, args, null)
             var dbo: UserEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    dbo = mapUserDbo(cursor)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    dbo = mapUserDbo(c)
                 }
-                cursor.close()
             }
             emit(dbo)
         }
@@ -268,11 +259,10 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val uri = getGroupsContentUriFor(accountId)
             val cursor = context.contentResolver.query(uri, null, where, args, null)
             var dbo: CommunityEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    dbo = mapCommunityDbo(cursor)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    dbo = mapCommunityDbo(c)
                 }
-                cursor.close()
             }
             emit(dbo)
         }
@@ -285,11 +275,10 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val args = arrayOf(domain)
             val cursor = contentResolver.query(uri, null, where, args, null)
             var entity: UserEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    entity = mapUserDbo(cursor)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    entity = mapUserDbo(c)
                 }
-                cursor.close()
             }
             emit(entity)
         }
@@ -301,10 +290,11 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val where = UsersColumns.BDATE + " IS NOT NULL AND " + UsersColumns.IS_FRIEND + " = 1"
             val cursor = contentResolver.query(uri, null, where, null, UsersColumns.BDATE + " DESC")
             val listEntity: ArrayList<User> = ArrayList()
-            while (cursor?.moveToNext() == true) {
-                Entity2Model.map(mapUserDbo(cursor))?.let { it1 -> listEntity.add(it1) }
+            cursor?.use { c ->
+                while (c.moveToNext()) {
+                    Entity2Model.map(mapUserDbo(c))?.let { it1 -> listEntity.add(it1) }
+                }
             }
-            cursor?.close()
             emit(listEntity)
         }
     }
@@ -319,11 +309,10 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             val args = arrayOf(domain)
             val cursor = contentResolver.query(uri, null, where, args, null)
             var entity: CommunityEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    entity = mapCommunityDbo(cursor)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    entity = mapCommunityDbo(c)
                 }
-                cursor.close()
             }
             emit(entity)
         }
@@ -345,14 +334,13 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             }
             val cursor = contentResolver.query(uri, null, where, args, null, null)
             val dbos: MutableList<UserEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapUserDbo(cursor))
+                    dbos.add(mapUserDbo(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -377,14 +365,13 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             }
             val cursor = contentResolver.query(uri, null, where, args, null, null)
             val dbos: MutableList<CommunityEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapCommunityDbo(cursor))
+                    dbos.add(mapCommunityDbo(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -437,16 +424,14 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             flow {
                 val copy: MutableSet<Long> = HashSet(ids)
                 val projection = arrayOf(BaseColumns._ID)
-                val cursor = contentResolver.query(
+                contentResolver.query(
                     getUserContentUriFor(accountId),
                     projection, BaseColumns._ID + " IN ( " + Utils.join(",", copy) + ")", null, null
-                )
-                if (cursor != null) {
+                )?.use { cursor ->
                     while (cursor.moveToNext()) {
                         val id = cursor.getLong(BaseColumns._ID)
                         copy.remove(id)
                     }
-                    cursor.close()
                 }
                 emit(copy)
             }
@@ -463,16 +448,14 @@ internal class OwnersStorage(context: AppStorages) : AbsStorage(context), IOwner
             flow {
                 val copy: MutableSet<Long> = HashSet(ids)
                 val projection = arrayOf(BaseColumns._ID)
-                val cursor = contentResolver.query(
+                contentResolver.query(
                     getGroupsContentUriFor(accountId),
                     projection, BaseColumns._ID + " IN ( " + Utils.join(",", copy) + ")", null, null
-                )
-                if (cursor != null) {
+                )?.use { cursor ->
                     while (cursor.moveToNext()) {
                         val id = cursor.getLong(BaseColumns._ID)
                         copy.remove(id)
                     }
-                    cursor.close()
                 }
                 emit(copy)
             }

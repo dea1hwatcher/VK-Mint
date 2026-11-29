@@ -3,9 +3,9 @@ package com.vkmint.android.fragment.addproxy
 import android.os.Bundle
 import com.vkmint.android.Includes.proxySettings
 import com.vkmint.android.fragment.base.RxSupportPresenter
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.IProxySettings
-import com.vkmint.android.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
 import com.vkmint.android.util.ValidationUtil.isValidIpAddress
 import com.vkmint.android.util.ValidationUtil.isValidURL
 

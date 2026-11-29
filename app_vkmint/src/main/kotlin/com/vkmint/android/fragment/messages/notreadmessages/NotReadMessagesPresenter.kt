@@ -8,7 +8,7 @@ import com.vkmint.android.fragment.messages.AbsMessageListPresenter
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Side
 import com.vkmint.android.util.Utils

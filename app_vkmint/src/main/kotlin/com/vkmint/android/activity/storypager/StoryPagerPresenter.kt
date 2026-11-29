@@ -12,9 +12,9 @@ import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.VideoSize
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.DownloadWorkUtils.makeLegalFilename

@@ -9,10 +9,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.Constants
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.ContactConversation
 import com.vkmint.android.model.Sex
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.UserInfoResolveUtil

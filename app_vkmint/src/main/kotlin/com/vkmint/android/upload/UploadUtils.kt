@@ -10,10 +10,10 @@ import android.util.Log
 import androidx.core.graphics.scale
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
-import com.vkmint.android.contentLength
-import com.vkmint.android.getString
+import com.vkmint.common.contentLength
+import com.vkmint.common.getString
 import com.vkmint.android.model.LocalPhoto
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.IOUtils.closeStreamQuietly
 import com.vkmint.android.util.IOUtils.recycleBitmapQuietly
 import okio.Source
@@ -212,14 +212,11 @@ object UploadUtils {
                 fileName = uri.lastPathSegment
             } else if (scheme == "content") {
                 val proj = arrayOf(MediaStore.MediaColumns.DISPLAY_NAME)
-                val cursor = context.contentResolver.query(uri, proj, null, null, null)
-                if (cursor != null && cursor.count != 0) {
-                    val columnIndex =
-                        MediaStore.MediaColumns.DISPLAY_NAME
-                    cursor.moveToFirst()
-                    fileName = cursor.getString(columnIndex)
+                context.contentResolver.query(uri, proj, null, null, null)?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        fileName = cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)
+                    }
                 }
-                cursor?.close()
             }
         } catch (_: Exception) {
         }

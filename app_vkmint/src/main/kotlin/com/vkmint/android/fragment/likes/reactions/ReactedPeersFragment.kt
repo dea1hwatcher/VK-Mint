@@ -7,8 +7,8 @@ import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.absownerslist.AbsOwnersListFragment
 import com.vkmint.android.fragment.absownerslist.ISimpleOwnersView
-import com.vkmint.android.readObjectInteger
-import com.vkmint.android.writeObjectInteger
+import com.vkmint.common.readObjectInteger
+import com.vkmint.common.writeObjectInteger
 
 class ReactedPeersFragment : AbsOwnersListFragment<ReactedPeersPresenter, ISimpleOwnersView>() {
     override fun onResume() {

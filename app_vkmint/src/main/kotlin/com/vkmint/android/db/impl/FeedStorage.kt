@@ -14,15 +14,15 @@ import com.vkmint.android.db.model.entity.DboEntity
 import com.vkmint.android.db.model.entity.NewsDboEntity
 import com.vkmint.android.db.model.entity.OwnerEntities
 import com.vkmint.android.db.model.entity.PostDboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.criteria.FeedCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -51,14 +51,13 @@ internal class FeedStorage(base: AppStorages) : AbsStorage(base), IFeedStorage {
             } else {
                 context.contentResolver.query(uri, null, null, null, null)
             }
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    data.add(mapNewsBase(cursor))
+                    data.add(mapNewsBase(c))
                 }
-                cursor.close()
             }
             emit(data)
         }

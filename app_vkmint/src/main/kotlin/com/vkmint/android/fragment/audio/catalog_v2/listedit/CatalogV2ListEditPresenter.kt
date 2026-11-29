@@ -2,7 +2,7 @@ package com.vkmint.android.fragment.audio.catalog_v2.listedit
 
 import com.vkmint.android.fragment.base.core.AbsPresenter
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.swap
+import com.vkmint.common.swap
 
 class CatalogV2ListEditPresenter :
     AbsPresenter<ICatalogV2ListEditView>() {

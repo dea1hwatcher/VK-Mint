@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.vkmint.android.view.TouchImageView
+    <com.vkmint.common.view.TouchImageView
         android:id="@+id/image_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -17,7 +17,7 @@
         android:layout_centerInParent="true"
         android:visibility="gone" />
 
-    <com.vkmint.android.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
         android:contentDescription="@string/cd_scroll_up"
         android:src="@drawable/refresh"
         android:visibility="gone"
-        app:layout_behavior="com.vkmint.android.view.FABBehavior"
+        app:layout_behavior="com.vkmint.common.view.FABBehavior"
         app:maxImageSize="30dp" />
 
 </RelativeLayout>

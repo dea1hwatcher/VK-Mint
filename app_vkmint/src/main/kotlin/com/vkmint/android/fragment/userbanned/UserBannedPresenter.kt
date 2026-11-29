@@ -7,7 +7,7 @@ import com.vkmint.android.domain.interfaces.IAccountsInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.BannedPart
 import com.vkmint.android.model.Owner
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

@@ -6,6 +6,14 @@ import androidx.annotation.RawRes
 import androidx.core.graphics.toColorInt
 
 object Common {
+    @Volatile
+    var isDebug: Boolean = BuildConfig.DEBUG
+
+    @Volatile
+    lateinit var uiBridge: CommonUiBridge
+
+    fun hasUiBridge(): Boolean = ::uiBridge.isInitialized
+
     private const val RANDOM_PAGAN_SYMBOL_NUMBER = 25
     private var randomPaganSymbol = -1
 
@@ -27,7 +35,7 @@ object Common {
         return color
     }
 
-    private fun getColorSecondary(context: Context): Int {
+    fun getColorSecondary(context: Context): Int {
         return getColorFromAttrs(
             com.google.android.material.R.attr.colorSecondary,
             context,
@@ -35,8 +43,12 @@ object Common {
         )
     }
 
-    private fun getColorPrimary(context: Context): Int {
+    fun getColorPrimary(context: Context): Int {
         return getColorFromAttrs(androidx.appcompat.R.attr.colorPrimary, context, "#000000")
+    }
+
+    fun getColorControlNormal(context: Context): Int {
+        return getColorFromAttrs(androidx.appcompat.R.attr.colorControlNormal, context, "#000000")
     }
 
     fun requirePaganSymbol(paganSymbol: Int, context: Context): PaganSymbolWall {

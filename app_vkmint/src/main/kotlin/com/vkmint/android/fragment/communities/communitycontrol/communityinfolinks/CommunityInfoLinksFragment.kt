@@ -16,7 +16,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.api.model.VKApiCommunity
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Community
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
 

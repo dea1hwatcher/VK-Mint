@@ -3,7 +3,7 @@ package dev.ragnarok.filegallery.service
 import android.content.Context
 import android.content.Intent
 import dev.ragnarok.filegallery.Includes
-import dev.ragnarok.filegallery.util.IntentService
+import com.vkmint.common.util.IntentService
 
 class NotificationIntentService : IntentService(NotificationIntentService::class.java.name) {
     override fun onHandleIntent(intent: Intent?) {

@@ -37,13 +37,13 @@ import com.vkmint.android.util.Utils.findIndexById
 import com.vkmint.android.util.Utils.firstNonEmptyString
 import com.vkmint.android.util.Utils.getCauseIfRuntime
 import com.vkmint.android.util.Utils.makeImmutablePendingIntent
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import com.vkmint.android.util.coroutines.CoroutinesUtils.myEmit
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
@@ -153,7 +153,7 @@ class UploadManagerImpl(
         }
         val builder: NotificationCompat.Builder =
             NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_notification_upload)
+                .setSmallIcon(com.vkmint.common.R.drawable.ic_notification_upload)
                 .setContentTitle(context.getString(R.string.files_uploading_error_notification_title))
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
@@ -170,7 +170,7 @@ class UploadManagerImpl(
         )
         val actionRetryUpload =
             NotificationCompat.Action.Builder(
-                R.drawable.ic_notification_upload,
+                com.vkmint.common.R.drawable.ic_notification_upload,
                 context.resources.getString(R.string.retry), retryUploadPendingIntent
             ).build()
         builder.addAction(actionRetryUpload)
@@ -200,7 +200,7 @@ class UploadManagerImpl(
             val builder: NotificationCompat.Builder =
                 NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
                     .setContentTitle(context.getString(R.string.files_uploading_notification_title) + " " + it.progress.toString() + "%")
-                    .setSmallIcon(R.drawable.ic_notification_upload)
+                    .setSmallIcon(com.vkmint.common.R.drawable.ic_notification_upload)
                     .setOngoing(true)
                     .setProgress(100, it.progress, false)
             if (AppPerms.hasNotificationPermissionSimple(context)) {

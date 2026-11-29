@@ -8,7 +8,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.fragment.docs.DocsAdapter
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.DocumentSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Document
 
 class DocsSearchFragment :

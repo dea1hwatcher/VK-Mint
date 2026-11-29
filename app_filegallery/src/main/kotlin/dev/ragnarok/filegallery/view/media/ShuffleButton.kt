@@ -18,8 +18,8 @@ class ShuffleButton(context: Context, attrs: AttributeSet?) : AppCompatImageButt
 
     fun updateShuffleState() {
         when (MusicPlaybackController.shuffleMode) {
-            MusicPlaybackService.SHUFFLE -> setImageResource(R.drawable.shuffle)
-            MusicPlaybackService.SHUFFLE_NONE -> setImageResource(R.drawable.shuffle_disabled)
+            MusicPlaybackService.SHUFFLE -> setImageResource(com.vkmint.common.R.drawable.shuffle)
+            MusicPlaybackService.SHUFFLE_NONE -> setImageResource(com.vkmint.common.R.drawable.shuffle_disabled)
             else -> {}
         }
     }

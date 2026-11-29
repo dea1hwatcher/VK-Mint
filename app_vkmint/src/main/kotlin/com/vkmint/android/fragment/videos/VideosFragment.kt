@@ -34,12 +34,12 @@ import com.vkmint.android.dialog.PostShareDialog.Methods
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.base.MenuAdapter
 import com.vkmint.android.fragment.docs.DocsUploadAdapter
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.LocalVideo
 import com.vkmint.android.model.Text
@@ -48,7 +48,7 @@ import com.vkmint.android.model.menu.Item
 import com.vkmint.android.model.selection.FileManagerSelectableSource
 import com.vkmint.android.model.selection.LocalVideosSelectableSource
 import com.vkmint.android.model.selection.Sources
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getAlbumsByVideoPlace
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.place.PlaceFactory.getVideoPreviewPlace
@@ -60,7 +60,7 @@ import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.shareLink
 import com.vkmint.android.util.Utils.singletonArrayList
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import kotlin.math.max
 
 class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), IVideosListView,
@@ -236,7 +236,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
         }
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(
@@ -390,7 +390,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
                 ) getString(R.string.open) else getString(R.string.play),
                 if (Settings.get()
                         .main().isDo_auto_play_video
-                ) R.drawable.arrow_right_bold else R.drawable.play,
+                ) com.vkmint.common.R.drawable.arrow_right_bold else com.vkmint.common.R.drawable.play,
                 false
             )
         )
@@ -400,7 +400,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
                     OptionRequest(
                         0,
                         getString(R.string.add_to_my_videos),
-                        R.drawable.plus,
+                        com.vkmint.common.R.drawable.plus,
                         false
                     )
                 )
@@ -410,7 +410,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
                 OptionRequest(
                     1,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )
@@ -429,7 +429,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
             OptionRequest(
                 3,
                 getString(R.string.copy_url),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 false
             )
         )
@@ -437,7 +437,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
             OptionRequest(
                 4,
                 getString(R.string.share),
-                R.drawable.share,
+                com.vkmint.common.R.drawable.share,
                 true
             )
         )
@@ -457,7 +457,7 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
                 true
             )
         )
-        menus.header(video.title, R.drawable.video, video.image)
+        menus.header(video.title, com.vkmint.common.R.drawable.video, video.image)
         menus.columns(2)
         menus.show(
             childFragmentManager,
@@ -526,14 +526,14 @@ class VideosFragment : BaseMvpFragment<VideosListPresenter, IVideosListView>(), 
     override fun displayShareDialog(accountId: Long, video: Video, canPostToMyWall: Boolean) {
         val items: MutableList<Item> = ArrayList()
         if (!video.private) {
-            items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+            items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         }
 
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
 
         if (canPostToMyWall) {

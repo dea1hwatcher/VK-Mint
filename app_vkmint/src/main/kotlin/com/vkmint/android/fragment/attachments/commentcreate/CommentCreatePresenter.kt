@@ -11,7 +11,7 @@ import com.vkmint.android.fragment.attachments.absattachmentsedit.AbsAttachments
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.LocalPhoto
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.upload.UploadDestination
 import com.vkmint.android.upload.UploadUtils
 import com.vkmint.android.util.Utils.removeIf

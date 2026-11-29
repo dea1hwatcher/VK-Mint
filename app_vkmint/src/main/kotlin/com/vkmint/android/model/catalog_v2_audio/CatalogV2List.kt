@@ -5,7 +5,7 @@ import android.os.Parcelable
 import com.vkmint.android.Constants
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2ListResponse
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_CATALOG
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 
 class CatalogV2List : Parcelable {
     var default_section: String? = null

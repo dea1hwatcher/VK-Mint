@@ -6,8 +6,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.api.adapters.AudioDtoAdapter
-import dev.ragnarok.filegallery.getBoolean
-import dev.ragnarok.filegallery.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.TrackIsDownloaded
 import dev.ragnarok.filegallery.util.Utils.stringEmptyIfNull
 import kotlinx.serialization.Serializable
@@ -107,9 +107,9 @@ class Audio : Parcelable {
     val songIcon: Int
         get() {
             if (url.isNullOrEmpty()) {
-                return R.drawable.audio_died
+                return com.vkmint.common.R.drawable.audio_died
             }
-            return R.drawable.song
+            return com.vkmint.common.R.drawable.song
         }
 
     fun setUrl(url: String?): Audio {

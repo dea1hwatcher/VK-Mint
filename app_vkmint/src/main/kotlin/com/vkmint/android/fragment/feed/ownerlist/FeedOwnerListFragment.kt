@@ -23,7 +23,7 @@ import com.vkmint.android.activity.ActivityUtils.setToolbarTitle
 import com.vkmint.android.activity.selectprofiles.SelectProfilesActivity.Companion.startFaveSelection
 import com.vkmint.android.db.model.entity.FeedOwnersEntity
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.Owner
 import com.vkmint.android.place.Place
@@ -31,7 +31,7 @@ import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.InputTextDialog
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.navigation.AbsNavigationView
 
 class FeedOwnerListFragment :

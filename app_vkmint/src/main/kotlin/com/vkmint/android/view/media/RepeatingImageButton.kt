@@ -100,9 +100,9 @@ class RepeatingImageButton(context: Context, attrs: AttributeSet?) : AppCompatIm
 
     fun updateState() {
         if (id == R.id.action_button_next) {
-            setImageResource(R.drawable.page_last)
+            setImageResource(com.vkmint.common.R.drawable.page_last)
         } else if (id == R.id.action_button_previous) {
-            setImageResource(R.drawable.page_first)
+            setImageResource(com.vkmint.common.R.drawable.page_first)
         }
     }
 

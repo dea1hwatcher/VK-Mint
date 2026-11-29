@@ -25,7 +25,7 @@ import com.squareup.picasso3.Transformation
 import com.vkmint.android.Constants
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.fragment.base.AttachmentsHolder
 import com.vkmint.android.fragment.base.AttachmentsHolder.Companion.forPost
@@ -33,7 +33,7 @@ import com.vkmint.android.fragment.base.AttachmentsViewBinder
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.criteria.NewsFeedCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.listener.OnSectionResumeCallback
@@ -45,12 +45,12 @@ import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils.getDateFromUnixTime
 import com.vkmint.android.util.PostDownload
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
 import com.vkmint.android.view.CircleCounterButton
 import com.vkmint.android.view.LinkHelperTextView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class WallPostFragment : PlaceSupportMvpFragment<WallPostPresenter, IWallPostView>(),
     LinkHelperTextView.OnHashTagClickListener, IWallPostView, MenuProvider {

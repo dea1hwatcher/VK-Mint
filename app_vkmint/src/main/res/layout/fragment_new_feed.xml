@@ -72,6 +72,6 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="@string/cd_scroll_up"
         android:src="@drawable/chevron_up"
-        app:layout_behavior="com.vkmint.android.view.FABBehavior" />
+        app:layout_behavior="com.vkmint.common.view.FABBehavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

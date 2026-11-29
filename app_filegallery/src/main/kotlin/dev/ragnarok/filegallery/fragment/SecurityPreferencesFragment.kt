@@ -28,16 +28,16 @@ import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.activity.ActivityUtils
 import dev.ragnarok.filegallery.activity.CreatePinActivity
 import dev.ragnarok.filegallery.fragment.pin.createpin.CreatePinFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
-import dev.ragnarok.filegallery.listener.CanBackPressedCallback
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.SecuritySettings
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.trimmedNonNullNoEmpty
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.trimmedNonNullNoEmpty
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class SecurityPreferencesFragment : AbsPreferencesFragment(),
     PreferencesAdapter.OnScreenChangeListener,
@@ -98,7 +98,7 @@ class SecurityPreferencesFragment : AbsPreferencesFragment(),
 
         searchView = root.findViewById(R.id.searchview)
         searchView?.setRightButtonVisibility(false)
-        searchView?.setLeftIcon(R.drawable.magnify)
+        searchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         layoutManager = LinearLayoutManager(requireActivity())
         val isNull = createPreferenceAdapter()
         preferencesView = (root.findViewById<RecyclerView>(R.id.recycler_view)).apply {
@@ -106,7 +106,7 @@ class SecurityPreferencesFragment : AbsPreferencesFragment(),
             adapter = preferencesAdapter
             layoutAnimation = AnimationUtils.loadLayoutAnimation(
                 requireActivity(),
-                R.anim.preference_layout_fall_down
+                com.vkmint.common.R.anim.preference_layout_fall_down
             )
         }
         if (isNull) {

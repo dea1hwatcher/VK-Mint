@@ -13,11 +13,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.AppChatUser
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserPlatform
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.AppTextUtils

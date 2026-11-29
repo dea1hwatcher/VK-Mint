@@ -12,7 +12,7 @@ import com.vkmint.android.media.story.IStoryPlayer.IStatusChangeListener
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.VideoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.Utils

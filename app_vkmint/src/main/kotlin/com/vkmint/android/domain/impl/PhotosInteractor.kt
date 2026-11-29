@@ -33,7 +33,7 @@ import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoTags
 import com.vkmint.android.model.criteria.PhotoAlbumsCriteria
 import com.vkmint.android.model.criteria.PhotoCriteria
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.VKOwnIds

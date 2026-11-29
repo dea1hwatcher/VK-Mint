@@ -6,7 +6,7 @@ import com.vkmint.android.domain.interfaces.IFeedbackInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class FeedbackVKOfficialPresenter(accountId: Long, savedInstanceState: Bundle?) :

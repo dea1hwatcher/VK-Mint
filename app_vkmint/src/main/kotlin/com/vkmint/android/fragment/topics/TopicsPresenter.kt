@@ -6,7 +6,7 @@ import com.vkmint.android.domain.interfaces.IBoardInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.Topic
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class TopicsPresenter(accountId: Long, private val ownerId: Long, savedInstanceState: Bundle?) :

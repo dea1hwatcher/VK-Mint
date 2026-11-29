@@ -26,12 +26,12 @@ import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.NotificationHelper
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.Video
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.settings.Settings
 import dev.ragnarok.filegallery.settings.theme.ThemesController
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.inMainThread
-import dev.ragnarok.filegallery.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import okhttp3.Request
 import java.io.BufferedInputStream
 import java.io.File
@@ -324,7 +324,7 @@ object DownloadWorkUtils {
                 mNotifyManager.notify(
                     NotificationHelper.NOTIFICATION_DOWNLOADING_GROUP,
                     NotificationCompat.Builder(context, AppNotificationChannels.DOWNLOAD_CHANNEL_ID)
-                        .setSmallIcon(R.drawable.save)
+                        .setSmallIcon(com.vkmint.common.R.drawable.save)
                         .setCategory(NotificationCompat.CATEGORY_EVENT)
                         .setGroup("DOWNLOADING_OPERATION").setGroupSummary(true).build()
                 )
@@ -341,11 +341,11 @@ object DownloadWorkUtils {
                 applicationContext.getString(R.string.downloading),
                 applicationContext.getString(R.string.downloading) + " "
                         + file_v.buildFilename(),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 false
             )
             mBuilder.addAction(
-                R.drawable.close,
+                com.vkmint.common.R.drawable.close,
                 applicationContext.getString(R.string.cancel),
                 WorkManager.getInstance(applicationContext).createCancelPendingIntent(id)
             )
@@ -459,7 +459,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.error)
                             + " " + e.localizedMessage + ". " + file_v.buildFilename(),
-                    R.drawable.ic_error_toast_vector,
+                    com.vkmint.common.R.drawable.ic_error_toast_vector,
                     true
                 )
                 mBuilder.color = "#ff0000".toColor()
@@ -492,7 +492,7 @@ object DownloadWorkUtils {
             val builder = NotificationCompat.Builder(applicationContext, channel.id)
             builder.setContentTitle(applicationContext.getString(R.string.work_manager))
                 .setContentText(applicationContext.getString(R.string.foreground_downloader))
-                .setSmallIcon(R.drawable.web)
+                .setSmallIcon(com.vkmint.common.R.drawable.web)
                 .setColor("#dd0000".toColor())
                 .setOngoing(true)
 
@@ -527,7 +527,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.success)
                             + " " + file_v.buildFilename(),
-                    R.drawable.save,
+                    com.vkmint.common.R.drawable.save,
                     true
                 )
                 mBuilder.color = ThemesController.getCurrentTheme().colorDayPrimary
@@ -592,7 +592,7 @@ object DownloadWorkUtils {
                     applicationContext.getString(R.string.downloading),
                     applicationContext.getString(R.string.success)
                             + " " + file_v.buildFilename(),
-                    R.drawable.save,
+                    com.vkmint.common.R.drawable.save,
                     true
                 )
                 mBuilder.color = ThemesController.getCurrentTheme().colorDayPrimary

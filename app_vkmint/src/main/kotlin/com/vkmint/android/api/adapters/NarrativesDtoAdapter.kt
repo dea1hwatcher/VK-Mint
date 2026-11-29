@@ -1,7 +1,7 @@
 package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.VKApiNarratives
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray

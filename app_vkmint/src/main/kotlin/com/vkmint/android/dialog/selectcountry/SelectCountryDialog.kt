@@ -11,7 +11,7 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.fragment.base.BaseMvpDialogFragment
 import com.vkmint.android.fragment.search.filteredit.FilterEditFragment
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.database.Country
 
 class SelectCountryDialog : BaseMvpDialogFragment<CountriesPresenter, ICountriesView>(),

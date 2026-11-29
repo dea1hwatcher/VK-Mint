@@ -31,7 +31,7 @@ import com.vkmint.android.api.interfaces.providers.IVKRestProvider
 import com.vkmint.android.api.rest.IServiceRest
 import com.vkmint.android.api.rest.SimplePostHttp
 import com.vkmint.android.exception.TokenTypeInvalidException
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toFlowThrowable

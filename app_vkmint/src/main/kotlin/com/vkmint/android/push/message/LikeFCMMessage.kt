@@ -9,14 +9,14 @@ import com.google.firebase.messaging.RemoteMessage
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.MainActivity
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.longpoll.AppNotificationChannels.getLikesChannel
 import com.vkmint.android.longpoll.AppNotificationChannels.likesChannelId
 import com.vkmint.android.longpoll.NotificationHelper
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.CommentedType
 import com.vkmint.android.model.Photo
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory.getCommentsPlace
 import com.vkmint.android.place.PlaceFactory.getPostPreviewPlace

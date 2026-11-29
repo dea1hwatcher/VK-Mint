@@ -16,7 +16,7 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.api.model.VKApiUser
 import com.vkmint.android.model.Peer
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import kotlinx.coroutines.flow.Flow

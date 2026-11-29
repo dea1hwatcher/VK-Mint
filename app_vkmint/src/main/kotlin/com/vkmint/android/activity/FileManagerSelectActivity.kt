@@ -1,11 +1,13 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.vkmint.android.Extra
-import com.vkmint.android.activity.slidr.Slidr
-import com.vkmint.android.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
 import com.vkmint.android.fragment.filemanagerselect.FileManagerSelectFragment
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils

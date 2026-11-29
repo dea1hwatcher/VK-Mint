@@ -6,8 +6,8 @@ import com.vkmint.android.domain.interfaces.IFeedbackInteractor
 import com.vkmint.android.fragment.base.PlaceSupportPresenter
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.feedback.Feedback
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class FeedbackPresenter(accountId: Long, savedInstanceState: Bundle?) :

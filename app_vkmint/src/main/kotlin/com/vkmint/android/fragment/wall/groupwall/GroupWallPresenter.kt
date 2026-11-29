@@ -25,8 +25,8 @@ import com.vkmint.android.model.Peer
 import com.vkmint.android.model.PostFilter
 import com.vkmint.android.model.Token
 import com.vkmint.android.model.criteria.WallCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.ISettings.IAccountsSettings
 import com.vkmint.android.util.ShortcutUtils.createWallShortcutRx
 import com.vkmint.android.util.Utils.singletonArrayList

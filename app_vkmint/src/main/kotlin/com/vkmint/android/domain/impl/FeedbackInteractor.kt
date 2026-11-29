@@ -24,7 +24,7 @@ import com.vkmint.android.domain.mappers.FeedbackEntity2Model.buildFeedback
 import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.model.criteria.NotificationsCriteria
 import com.vkmint.android.model.feedback.Feedback
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.VKOwnIds
 import com.vkmint.android.util.coroutines.CoroutinesUtils.ignoreElement

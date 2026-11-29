@@ -1,7 +1,7 @@
 package com.vkmint.android.api.model
 
 import com.vkmint.android.api.adapters.UserDtoAdapter
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
 import kotlinx.serialization.Serializable
 

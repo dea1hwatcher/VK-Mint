@@ -15,16 +15,16 @@ import com.google.android.material.imageview.ShapeableImageView
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.Constants
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNull
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNull
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.link.internal.FeedbackLinkSpanFactory
 import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory.getSimpleGalleryPlace
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
@@ -183,7 +183,7 @@ class FeedbackVKOfficialAdapter(
                     with()
                         .load(page.headerOwnerAvatarUrl)
                         .tag(Constants.PICASSO_TAG)
-                        .placeholder(R.drawable.background_gray)
+                        .placeholder(com.vkmint.common.R.drawable.background_gray)
                         .transform(transformation)
                         .into(holder.avatar)
                     holder.avatar.setOnClickListener {
@@ -236,7 +236,7 @@ class FeedbackVKOfficialAdapter(
             with()
                 .load(img.url)
                 .tag(Constants.PICASSO_TAG)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.additional)
         }
         when {
@@ -254,7 +254,7 @@ class FeedbackVKOfficialAdapter(
                 with()
                     .load(page.attachments?.get(0)?.getUrlForSize(PhotoSize.X, false))
                     .tag(Constants.PICASSO_TAG)
-                    .placeholder(R.drawable.background_gray)
+                    .placeholder(com.vkmint.common.R.drawable.background_gray)
                     .into(holder.photoImage)
                 holder.photoImage.setOnClickListener {
                     page.attachments?.get(0)?.let { r ->

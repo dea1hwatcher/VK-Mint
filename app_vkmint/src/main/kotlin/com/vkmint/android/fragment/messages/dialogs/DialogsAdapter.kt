@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.ChatAction
 import com.vkmint.android.model.Community
@@ -24,9 +24,9 @@ import com.vkmint.android.model.Dialog
 import com.vkmint.android.model.MessageType
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserPlatform
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
@@ -40,8 +40,14 @@ import java.util.Date
 
 class DialogsAdapter(context: Context, private var mDialogs: List<Dialog>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private val DF_TODAY = SimpleDateFormat("HH:mm", Utils.appLocale)
-    private val DF_OLD = SimpleDateFormat("dd/MM", Utils.appLocale)
+    private val DF_TODAY = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat =
+            SimpleDateFormat("HH:mm", Utils.appLocale)
+    }
+    private val DF_OLD = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat =
+            SimpleDateFormat("dd/MM", Utils.appLocale)
+    }
     private val mTransformation: Transformation = CurrentTheme.createTransformationForAvatar()
 
     @DrawableRes
@@ -255,7 +261,7 @@ class DialogsAdapter(context: Context, private var mDialogs: List<Dialog>) :
         holder.ivDialogType.setImageResource(if (dialog.isGroupChannel) R.drawable.channel else R.drawable.person_multiple)
         holder.ivDialogType.visibility = if (dialog.isChat) View.VISIBLE else View.GONE
         holder.ivUnreadTicks.visibility = if (dialog.isLastMessageOut) View.VISIBLE else View.GONE
-        holder.ivUnreadTicks.setImageResource(if (lastMessageRead) R.drawable.check_all else R.drawable.check)
+        holder.ivUnreadTicks.setImageResource(if (lastMessageRead) R.drawable.check_all else com.vkmint.common.R.drawable.check)
         holder.silent.visibility = if (Settings.get().notifications()
                 .isSilentPeer(accountId, dialog.getOwnerObjectId())
         ) View.VISIBLE else View.GONE
@@ -307,11 +313,11 @@ class DialogsAdapter(context: Context, private var mDialogs: List<Dialog>) :
         if (lastMessageJavaTime < mStartOfToday) {
             holder.tvDate.setTextColor(CurrentTheme.getSecondaryTextColorCode(holder.tvDate.context))
             if (getStatus(dialog) == DIV_YESTERDAY || getStatus(dialog) == DIV_PINNED) holder.tvDate.text =
-                DF_TODAY.format(
+                DF_TODAY.get()?.format(
                     DATE
-                ) else holder.tvDate.text = DF_OLD.format(DATE)
+                ) else holder.tvDate.text = DF_OLD.get()?.format(DATE)
         } else {
-            holder.tvDate.text = DF_TODAY.format(DATE)
+            holder.tvDate.text = DF_TODAY.get()?.format(DATE)
             holder.tvDate.setTextColor(CurrentTheme.getColorPrimary(holder.tvDate.context))
         }
 

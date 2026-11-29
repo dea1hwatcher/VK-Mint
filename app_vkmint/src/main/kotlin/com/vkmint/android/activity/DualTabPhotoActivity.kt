@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -9,8 +11,8 @@ import com.vkmint.android.fragment.DualTabPhotosFragment
 import com.vkmint.android.fragment.photos.localphotos.LocalPhotosFragment
 import com.vkmint.android.fragment.photos.vkphotos.IVKPhotosView
 import com.vkmint.android.fragment.photos.vkphotos.VKPhotosFragment
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.model.LocalImageAlbum
 import com.vkmint.android.model.selection.Sources
 import com.vkmint.android.place.Place

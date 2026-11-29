@@ -7,7 +7,7 @@ import com.vkmint.android.UserAgentTool.getAccountUserAgent
 import com.vkmint.android.api.HttpLoggerAndParser.makeVK
 import com.vkmint.android.api.HttpLoggerAndParser.vkHeader
 import com.vkmint.android.exception.UnauthorizedException
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import okhttp3.FormBody
 import okhttp3.Interceptor

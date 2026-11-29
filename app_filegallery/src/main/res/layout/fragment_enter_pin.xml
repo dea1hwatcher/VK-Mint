@@ -89,10 +89,11 @@
         android:layout_weight="1"
         android:gravity="center">
 
-        <dev.ragnarok.filegallery.view.KeyboardView
+        <com.vkmint.common.view.KeyboardView
             android:id="@+id/keyboard"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
+            app:keyboard_layout="@layout/fragment_pin_keyboard"
             app:keyboard_theme="fullscreen" />
 
     </LinearLayout>

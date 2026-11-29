@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.vkmint.android.R
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 
 open class UpEditFab : FloatingActionButton {
@@ -32,7 +32,7 @@ open class UpEditFab : FloatingActionButton {
     }
 
     internal fun updateIcon() {
-        setImageResource(if (isEdit) R.drawable.pencil else R.drawable.ic_outline_keyboard_arrow_up)
+        setImageResource(if (isEdit) R.drawable.pencil else com.vkmint.common.R.drawable.ic_outline_keyboard_arrow_up)
     }
 
     fun getRecyclerObserver(itemPosTrigger: Int): RecyclerView.OnScrollListener {

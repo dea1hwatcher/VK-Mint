@@ -2,7 +2,7 @@ package com.vkmint.android.media.record
 
 import android.content.Context
 import android.os.Environment
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import java.io.File
 
 class AudioRecordWrapper(

@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.inputmethod.InputMethodManager
@@ -10,16 +12,16 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.gifpager.GifPagerActivity
 import com.vkmint.android.activity.photopager.PhotoPagerActivity.Companion.newInstance
 import com.vkmint.android.activity.shortvideopager.ShortVideoPagerActivity
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
 import com.vkmint.android.activity.storypager.StoryPagerActivity
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment.Companion.newInstance
 import com.vkmint.android.fragment.messages.chat.ChatFragment.Companion.newInstance
 import com.vkmint.android.fragment.messages.notreadmessages.NotReadMessagesFragment
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.model.Document
 import com.vkmint.android.model.Peer

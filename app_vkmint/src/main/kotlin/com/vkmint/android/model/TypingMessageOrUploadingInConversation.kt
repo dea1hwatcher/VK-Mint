@@ -1,6 +1,6 @@
 package com.vkmint.android.model
 
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 class TypingMessageOrUploadingInConversation(
     val accountId: Long,

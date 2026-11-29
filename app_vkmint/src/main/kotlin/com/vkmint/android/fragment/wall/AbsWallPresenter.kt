@@ -34,8 +34,8 @@ import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.Story
 import com.vkmint.android.model.criteria.WallCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.IUploadManager
 import com.vkmint.android.upload.MessageMethod
@@ -54,12 +54,12 @@ import com.vkmint.android.util.Utils.indexOf
 import com.vkmint.android.util.Utils.intValueIn
 import com.vkmint.android.util.Utils.intValueNotIn
 import com.vkmint.android.util.Utils.isHiddenAccount
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import kotlinx.coroutines.flow.filter
 import java.io.File
 import java.io.FileOutputStream
@@ -556,7 +556,7 @@ abstract class AbsWallPresenter<V : IWallView> internal constructor(
                     createCustomToast(context, null)?.showToastError("Save Failed")
                 }
             }
-            .setIcon(R.drawable.qr_code)
+            .setIcon(com.vkmint.common.R.drawable.qr_code)
             .setTitle(R.string.show_qr)
             .setView(view)
             .show()

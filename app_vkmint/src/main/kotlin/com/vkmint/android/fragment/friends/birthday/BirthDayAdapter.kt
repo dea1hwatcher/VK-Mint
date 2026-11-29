@@ -13,7 +13,7 @@ import com.vkmint.android.activity.SelectionUtils.addSelectionProfileSupport
 import com.vkmint.android.model.BirthDay
 import com.vkmint.android.model.User
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar
 import com.vkmint.android.util.ViewUtils.getOnlineIcon

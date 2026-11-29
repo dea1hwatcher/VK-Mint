@@ -10,7 +10,7 @@ import com.vkmint.android.fragment.messages.chat.MessagesAdapter
 import com.vkmint.android.fragment.messages.chat.MessagesAdapter.OnMessageActionListener
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.MessageSearchCriteria
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Keyboard
 import com.vkmint.android.model.LastReadId
 import com.vkmint.android.model.Message

@@ -10,11 +10,11 @@ import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
 import com.vkmint.android.fragment.search.criteria.NewsFeedCriteria
 import com.vkmint.android.fragment.search.nextfrom.StringNextFrom
 import com.vkmint.android.fragment.search.options.SimpleGPSOption
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.Post
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain

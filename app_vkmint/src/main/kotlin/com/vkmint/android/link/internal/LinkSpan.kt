@@ -10,11 +10,11 @@ import android.view.View
 import androidx.fragment.app.FragmentActivity
 import com.vkmint.android.R
 import com.vkmint.android.link.LinkHelper
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 
 class LinkSpan(
     private val context: Context,
@@ -37,7 +37,7 @@ class LinkSpan(
                         R.string.open
                     }
                 ),
-                R.drawable.web,
+                com.vkmint.common.R.drawable.web,
                 true
             )
         )
@@ -45,7 +45,7 @@ class LinkSpan(
             OptionRequest(
                 1,
                 context.getString(R.string.copy_simple),
-                R.drawable.content_copy,
+                com.vkmint.common.R.drawable.content_copy,
                 true
             )
         )

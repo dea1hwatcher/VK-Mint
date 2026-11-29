@@ -3,9 +3,9 @@ package com.vkmint.android.fragment.search.options
 import android.content.Context
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.orZero
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.orZero
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class SpinnerOption : BaseOption {
     var value: Entry? = null

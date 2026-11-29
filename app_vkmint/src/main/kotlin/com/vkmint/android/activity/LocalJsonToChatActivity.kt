@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.ComponentName
 import android.content.Intent
 import android.content.ServiceConnection
@@ -17,7 +19,7 @@ import com.vkmint.android.activity.storypager.StoryPagerActivity
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment.Companion.newInstance
 import com.vkmint.android.fragment.messages.localjsontochat.LocalJsonToChatFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.media.music.MusicPlaybackService
@@ -26,7 +28,7 @@ import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
 

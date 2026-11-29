@@ -3,15 +3,15 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import android.util.ArrayMap
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2ArtistItem
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Block
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Link
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2RecommendationPlaylist
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.upload.Upload
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class ParcelableModelWrapper : Parcelable {
     companion object {

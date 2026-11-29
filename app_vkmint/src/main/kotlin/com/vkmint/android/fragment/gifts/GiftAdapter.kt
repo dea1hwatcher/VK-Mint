@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.Gift
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.ViewUtils.displayAvatar

@@ -26,7 +26,7 @@ import dev.ragnarok.filegallery.model.Video
 import dev.ragnarok.filegallery.model.tags.TagDir
 import dev.ragnarok.filegallery.place.PlaceFactory
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import java.io.File
 
 class TagDirFragment : BaseMvpFragment<TagDirPresenter, ITagDirView>(), ITagDirView,
@@ -58,7 +58,7 @@ class TagDirFragment : BaseMvpFragment<TagDirPresenter, ITagDirView>(), ITagDirV
 
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnBackButtonClickListener(object : MySearchView.OnBackButtonClickListener {
             override fun onBackButtonClick() {
                 presenter?.doSearch(mySearchView.text?.toString())

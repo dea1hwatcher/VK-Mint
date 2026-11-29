@@ -2,7 +2,7 @@ package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.Error
 import com.vkmint.android.api.model.response.LoginResponse
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.json.JsonElement
 
 class LoginResponseDtoAdapter : AbsDtoAdapter<LoginResponse>("LoginResponse") {

@@ -4,8 +4,8 @@ import android.net.Uri
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.core.net.toUri
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 
 class LocalPhoto : Parcelable, Comparable<LocalPhoto>, ISelectable {
     var imageId: Long = 0

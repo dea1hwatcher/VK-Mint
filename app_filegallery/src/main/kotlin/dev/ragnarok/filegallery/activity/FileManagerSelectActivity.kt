@@ -1,11 +1,13 @@
 package dev.ragnarok.filegallery.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import dev.ragnarok.filegallery.Extra
-import dev.ragnarok.filegallery.activity.slidr.Slidr
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
 import dev.ragnarok.filegallery.fragment.filemanagerselect.FileManagerSelectFragment
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.util.Utils

@@ -33,7 +33,7 @@
                 android:textSize="16sp"
                 tools:text="Header" />
 
-            <dev.ragnarok.filegallery.view.RoundCornerLinearView
+            <com.vkmint.common.view.RoundCornerLinearView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -55,10 +55,10 @@
                     android:paddingBottom="4dp"
                     android:stateListAnimator="@animator/clicked"
                     android:textColor="#ffffff" />
-            </dev.ragnarok.filegallery.view.RoundCornerLinearView>
+            </com.vkmint.common.view.RoundCornerLinearView>
         </LinearLayout>
 
-        <dev.ragnarok.filegallery.view.MySearchView
+        <com.vkmint.common.view.MySearchView
             android:id="@+id/searchview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,7 +93,7 @@
         android:text="@string/directory_is_empty"
         android:textColor="?android:textColorPrimary" />
 
-    <dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+    <com.vkmint.common.view.natives.animation.ThorVGLottieView
         android:id="@+id/loading"
         android:layout_width="120dp"
         android:layout_height="120dp"

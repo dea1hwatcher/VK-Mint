@@ -48,23 +48,23 @@ import com.squareup.picasso3.Rotatable
 import com.vkmint.android.Constants
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.BaseMvpActivity
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.activity.SendAttachmentsActivity
 import com.vkmint.android.activity.SwipebleActivity
-import com.vkmint.android.activity.slidr.Slidr
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
-import com.vkmint.android.activity.slidr.model.SlidrPosition
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import com.vkmint.android.dialog.PostShareDialog.Methods
 import com.vkmint.android.domain.interfaces.ILikesInteractor
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.fragment.base.MenuAdapter
 import com.vkmint.android.fragment.base.horizontal.ImageListAdapter
-import com.vkmint.android.getParcelableArrayListCompat
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableArrayListCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.EditingPostType
@@ -75,27 +75,29 @@ import com.vkmint.android.model.Text
 import com.vkmint.android.model.TmpSource
 import com.vkmint.android.model.menu.Item
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.place.PlaceUtil
-import com.vkmint.android.push.NotificationScheduler
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
+import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import com.vkmint.android.view.CircleCounterButton
-import com.vkmint.android.view.TouchImageView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
-import com.vkmint.android.view.pager.WeakPicassoLoadCallback
+import com.vkmint.common.view.TouchImageView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.pager.WeakPicassoLoadCallback
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.single
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.math.abs
 
@@ -271,6 +273,7 @@ class PhotoPagerActivity : BaseMvpActivity<PhotoPagerPresenter, IPhotoPagerView>
     private var mLoadingProgressBar: ThorVGLottieView? = null
     private var mCommonBottom: View? = null
     private var mLoadingProgressBarDispose = CancelableJob()
+    private val mShareCompositeJob = CompositeJob()
     private var mLoadingProgressBarLoaded = false
     private var mToolbar: Toolbar? = null
     private var mButtonsRoot: View? = null
@@ -751,50 +754,43 @@ class PhotoPagerActivity : BaseMvpActivity<PhotoPagerPresenter, IPhotoPagerView>
         return if (owner_id < 0) "club" + abs(owner_id) else "id$owner_id"
     }
 
-    private fun doDownloadTempPhoto(name: String, url: String?): File? {
-        val cache = File(cacheDir, "notif-cache")
-        if (!cache.exists()) {
-            cache.mkdirs()
-        }
-        val file = File(cache.absolutePath, name)
-        try {
-            if (!file.exists()) {
-                if (url.isNullOrEmpty()) throw Exception(getString(R.string.null_image_link))
-
-                runBlocking(NotificationScheduler.INSTANCE.coroutineContext) {
-                    try {
-                        Utils.downloadTaskFlow(file, url, Constants.GIF_TIMEOUT).single()
-                    } catch (e: Exception) {
-                        if (Constants.IS_DEBUG) {
-                            e.printStackTrace()
-                        }
+    private fun doDownloadTempPhoto(name: String, url: String?): Flow<File?> {
+        return flow {
+            val cache = File(cacheDir, "notif-cache")
+            if (!cache.exists()) {
+                cache.mkdirs()
+            }
+            val file = File(cache.absolutePath, name)
+            try {
+                if (!file.exists()) {
+                    if (url.isNullOrEmpty()) throw Exception(getString(R.string.null_image_link))
+                    Utils.downloadTaskFlow(file, url, Constants.GIF_TIMEOUT).single()
+                    if (!file.exists()) {
+                        throw Exception(getString(R.string.error))
                     }
                 }
-                if (!file.exists()) {
-                    throw Exception(getString(R.string.error))
-                }
+                emit(file)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                emit(null)
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            return null
         }
-        return file
     }
 
     override fun sharePhoto(accountId: Long, photo: Photo) {
         val items: MutableList<Item> = ArrayList()
-        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         items.add(
             Item(
                 Methods.SHARE_DIRECT,
                 Text(R.string.share_external)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         items.add(
             Item(
@@ -809,13 +805,15 @@ class PhotoPagerActivity : BaseMvpActivity<PhotoPagerPresenter, IPhotoPagerView>
             .setAdapter(mAdapter) { _, which ->
                 when (items[which].key) {
                     Methods.SHARE_DIRECT -> {
-                        Utils.shareExternal(
-                            this,
+                        mShareCompositeJob.add(
                             doDownloadTempPhoto(
                                 (transform_owner(photo.ownerId) + "_" + photo.getObjectId()) + ".jpg",
                                 photo.getUrlForSize(photoSizeFromPrefs, true)
-                            ),
-                            "image/*"
+                            ).fromIOToMain { file ->
+                                if (!isFinishing && !isDestroyed) {
+                                    Utils.shareExternal(this@PhotoPagerActivity, file, "image/*")
+                                }
+                            }
                         )
                     }
 
@@ -861,8 +859,9 @@ class PhotoPagerActivity : BaseMvpActivity<PhotoPagerPresenter, IPhotoPagerView>
     }
 
     override fun onDestroy() {
-        super.onDestroy()
+        mShareCompositeJob.cancel()
         mLoadingProgressBarDispose.cancel()
+        super.onDestroy()
     }
 
     override fun displayPhotoListLoading(loading: Boolean) {

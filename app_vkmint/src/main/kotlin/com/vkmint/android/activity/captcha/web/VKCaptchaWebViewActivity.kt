@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -20,10 +21,10 @@ import com.vkmint.android.activity.captcha.sensors.HandlerThreadProvider
 import com.vkmint.android.activity.captcha.sensors.model.SensorsData
 import com.vkmint.android.activity.captcha.sensors.model.toJson
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import org.json.JSONObject
 import kotlin.math.max
 
@@ -51,6 +52,12 @@ internal class VKCaptchaWebViewActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val url = intent.getStringExtra(VK_CAPTCHA_URL_KEY)
+        if (url.isNullOrEmpty()) {
+            finish()
+            return
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             setTranslucent(true)
         }
@@ -66,7 +73,6 @@ internal class VKCaptchaWebViewActivity : AppCompatActivity() {
 
         webView = findViewById(R.id.webview)
         mLoadingProgressBar = findViewById(R.id.loading_progress_bar)
-        val url = intent.getStringExtra(VK_CAPTCHA_URL_KEY) ?: return
         setupWebView(url)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.item_root)) { v, windowInsets ->
@@ -144,7 +150,7 @@ internal class VKCaptchaWebViewActivity : AppCompatActivity() {
     }
 
     private fun sendVKCaptchaListenSensorsChangedEvent(data: SensorsData) {
-        if (isFinishing) {
+        if (isFinishing || isDestroyed || !::webView.isInitialized) {
             return
         }
         val result = JSONObject().apply {
@@ -172,10 +178,17 @@ internal class VKCaptchaWebViewActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        webView.removeJavascriptInterface(VKCaptchaJSInterface.VK_CAPTCHA_JS_INTERFACE)
+        webViewHandler.removeCallbacksAndMessages(null)
         di.sensorsDataRepository.stopListening()
-        webView.destroy()
+        if (::webView.isInitialized) {
+            webView.stopLoading()
+            webView.removeJavascriptInterface(VKCaptchaJSInterface.VK_CAPTCHA_JS_INTERFACE)
+            (webView.parent as? ViewGroup)?.removeView(webView)
+            webView.removeAllViews()
+            webView.destroy()
+        }
         mLoadingProgressBarDispose.cancel()
+        webViewProvider.release()
         super.onDestroy()
     }
 }

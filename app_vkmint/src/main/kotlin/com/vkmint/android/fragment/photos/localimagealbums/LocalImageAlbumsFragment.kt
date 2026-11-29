@@ -21,7 +21,7 @@ import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.place.PlaceFactory.getLocalImageAlbumPlace
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import kotlin.math.max
 
 class LocalImageAlbumsFragment :
@@ -76,7 +76,7 @@ class LocalImageAlbumsFragment :
         }
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

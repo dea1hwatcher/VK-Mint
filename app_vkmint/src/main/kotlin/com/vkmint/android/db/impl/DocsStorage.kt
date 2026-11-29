@@ -11,14 +11,14 @@ import com.vkmint.android.db.model.entity.DocumentDboEntity
 import com.vkmint.android.db.model.entity.DocumentDboEntity.GraffitiDbo
 import com.vkmint.android.db.model.entity.DocumentDboEntity.VideoPreviewDbo
 import com.vkmint.android.db.model.entity.PhotoSizeEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.DocFilter
 import com.vkmint.android.model.criteria.DocsCriteria
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
@@ -43,14 +43,13 @@ internal class DocsStorage(base: AppStorages) : AbsStorage(base), IDocsStorage {
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val data: MutableList<DocumentDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    data.add(map(cursor))
+                    data.add(map(c))
                 }
-                cursor.close()
             }
             log("DocsStorage.get", start, "count: " + data.size)
             emit(data)

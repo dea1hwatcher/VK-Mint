@@ -1,7 +1,7 @@
 package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.VKApiLyrics
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.AppTextUtils
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray

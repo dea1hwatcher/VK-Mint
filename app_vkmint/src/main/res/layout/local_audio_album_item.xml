@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <com.vkmint.android.view.AspectRatioImageView
+        <com.vkmint.common.view.AspectRatioImageView
             android:id="@+id/item_local_album_cover"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,7 +62,7 @@
 
         </LinearLayout>
 
-        <com.vkmint.android.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/selected"
             android:layout_width="120dp"
             android:layout_height="120dp"

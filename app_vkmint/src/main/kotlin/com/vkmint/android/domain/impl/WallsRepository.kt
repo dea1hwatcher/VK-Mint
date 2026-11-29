@@ -26,8 +26,8 @@ import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.IdPair
 import com.vkmint.android.model.Post
 import com.vkmint.android.model.criteria.WallCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.Utils.safeCountOf

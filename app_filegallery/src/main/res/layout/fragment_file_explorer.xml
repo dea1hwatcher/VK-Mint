@@ -28,7 +28,7 @@
                 app:subtitleTextAppearance="@style/TextAppearance.Material3.BodySmall"
                 app:titleTextAppearance="@style/TextAppearance.Toolbar.Title" />
 
-            <dev.ragnarok.filegallery.view.MySearchView
+            <com.vkmint.common.view.MySearchView
                 android:id="@+id/searchview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -76,7 +76,7 @@
             android:layout_margin="@dimen/fab_margin"
             android:contentDescription="@string/cd_open_player"
             android:src="@drawable/audio_player"
-            app:layout_behavior="dev.ragnarok.filegallery.view.FABBehavior"
+            app:layout_behavior="com.vkmint.common.view.FABBehavior"
             app:maxImageSize="30dp" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -88,7 +88,7 @@
             android:contentDescription="@string/cd_done_selection"
             android:src="@drawable/ic_done"
             android:visibility="gone"
-            app:layout_behavior="dev.ragnarok.filegallery.view.FABBehavior"
+            app:layout_behavior="com.vkmint.common.view.FABBehavior"
             app:maxImageSize="30dp" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
@@ -107,7 +107,7 @@
             android:text="@string/directory_is_empty"
             android:textColor="?android:textColorPrimary" />
 
-        <dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/loading"
             android:layout_width="120dp"
             android:layout_height="120dp"
@@ -119,7 +119,7 @@
 
     </LinearLayout>
 
-    <dev.ragnarok.filegallery.view.RoundCornerLinearView
+    <com.vkmint.common.view.RoundCornerLinearView
         android:id="@+id/current_path_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -143,7 +143,7 @@
             android:paddingBottom="4dp"
             android:stateListAnimator="@animator/clicked"
             android:textColor="#ffffff" />
-    </dev.ragnarok.filegallery.view.RoundCornerLinearView>
+    </com.vkmint.common.view.RoundCornerLinearView>
 
 </RelativeLayout>
 

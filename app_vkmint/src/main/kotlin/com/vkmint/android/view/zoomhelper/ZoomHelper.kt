@@ -5,15 +5,17 @@ import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
+import android.content.ContextWrapper
 import android.graphics.Color
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.vkmint.android.R
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.view.zoomhelper.ZoomHelper.Companion.getZoomableViewTag
 import com.vkmint.android.view.zoomhelper.ZoomHelper.Companion.skipLayout
+import java.lang.ref.WeakReference
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -106,6 +108,10 @@ class ZoomHelper {
     private var placeHolderDelay: Long = 80
     private var placeHolderDismissDelay: Long = 30
     private var placeHolderEnabled = true
+    private var dismissAnimator: ValueAnimator? = null
+    private var hidePlaceholderRunnable: Runnable? = null
+    private var dismissPlaceholderRunnable: Runnable? = null
+    private var hostActivityRef: WeakReference<Activity>? = null
 
     var isPlaceHolderEnabled: Boolean
         get() = placeHolderEnabled
@@ -193,7 +199,13 @@ class ZoomHelper {
                     )
                 )
 
+                hostActivityRef = findActivity(context)?.let(::WeakReference)
                 dialog = Dialog(context, layoutTheme)
+                dialog?.setOnDismissListener {
+                    if (isZooming || isAnimating) {
+                        dismissDialog()
+                    }
+                }
                 dialog?.addContentView(
                     frameLayout, ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -220,7 +232,9 @@ class ZoomHelper {
                 frameLayout.addView(zoomableView, viewFrameLayoutParams)
 
                 if (placeHolderEnabled) {
-                    view.postDelayed(Runnable {
+                    hidePlaceholderRunnable?.let { view.removeCallbacks(it) }
+                    val runnable = Runnable {
+                        hidePlaceholderRunnable = null
                         if (zoomableView == null || (zoomableView
                                 ?: return@Runnable).parent == null || placeHolderView == null
                         ) {
@@ -228,7 +242,9 @@ class ZoomHelper {
                             return@Runnable
                         }
                         (placeHolderView ?: return@Runnable).visibility = View.INVISIBLE
-                    }, placeHolderDelay)
+                    }
+                    hidePlaceholderRunnable = runnable
+                    view.postDelayed(runnable, placeHolderDelay)
                 }
 
                 val p1 = MotionEvent.PointerCoords()
@@ -325,7 +341,9 @@ class ZoomHelper {
         val topMarginEnd = (originalXY ?: return)[1]
         val alphaEnd = 0f
 
+        dismissAnimator?.cancel()
         val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
+        dismissAnimator = valueAnimator
         valueAnimator.duration = dismissDuration
         valueAnimator.addUpdateListener {
             val animatedFraction = it.animatedFraction
@@ -361,18 +379,8 @@ class ZoomHelper {
             }
 
             private fun end() {
-                if (zoomableView != null && (zoomableView ?: return).parent != null) {
-                    updateZoomableView(
-                        1f,
-                        scaleYStart,
-                        scaleXStart,
-                        leftMarginStart,
-                        topMarginStart,
-                        scaleXEnd,
-                        scaleYEnd,
-                        leftMarginEnd,
-                        topMarginEnd
-                    )
+                if (dismissAnimator === valueAnimator) {
+                    dismissAnimator = null
                 }
                 dismissDialogAndViews()
                 valueAnimator.removeAllListeners()
@@ -414,7 +422,9 @@ class ZoomHelper {
             zoomableView?.visibility = View.VISIBLE
             if (placeHolderEnabled) {
                 placeHolderView?.visibility = View.VISIBLE
-                placeHolderView?.postDelayed(Runnable {
+                dismissPlaceholderRunnable?.let { placeHolderView?.removeCallbacks(it) }
+                val runnable = Runnable {
+                    dismissPlaceholderRunnable = null
                     if (zoomableView == null || (zoomableView ?: return@Runnable).parent == null) {
                         dismissDialog()
                         return@Runnable
@@ -429,7 +439,9 @@ class ZoomHelper {
                         zoomableViewParent?.removeView(placeHolderView)
                     }
                     dismissDialog()
-                }, placeHolderDismissDelay)
+                }
+                dismissPlaceholderRunnable = runnable
+                placeHolderView?.postDelayed(runnable, placeHolderDismissDelay)
             } else {
                 val parent = (zoomableView ?: return).parent as ViewGroup
                 parent.removeView(zoomableView)
@@ -452,13 +464,38 @@ class ZoomHelper {
     }
 
     private fun dismissDialog() {
-        if (dialog != null) {
-            dialog?.dismiss()
-            dialog = null
+        hidePlaceholderRunnable?.let {
+            zoomableView?.removeCallbacks(it)
+            hidePlaceholderRunnable = null
+        }
+        dismissPlaceholderRunnable?.let {
+            placeHolderView?.removeCallbacks(it)
+            dismissPlaceholderRunnable = null
+        }
+        dismissAnimator?.let { animator ->
+            dismissAnimator = null
+            animator.removeAllUpdateListeners()
+            animator.removeAllListeners()
+            animator.cancel()
+        }
+
+        val currentDialog = dialog
+        dialog = null
+        if (currentDialog != null && currentDialog.isShowing) {
+            try {
+                currentDialog.dismiss()
+            } catch (_: IllegalArgumentException) {
+            }
         }
 
         shadowView = null
         placeHolderView = null
+        zoomableViewParent = null
+        viewLayoutParams = null
+        viewFrameLayoutParams = null
+        originalXY = null
+        twoPointerCenter = null
+        hostActivityRef = null
 
         if (zoomableView != null) {
             zoomableView?.invalidate()
@@ -467,6 +504,21 @@ class ZoomHelper {
 
         isAnimating = false
         isZooming = false
+    }
+
+    private fun findActivity(context: Context): Activity? {
+        var current: Context? = context
+        while (current is ContextWrapper) {
+            if (current is Activity) return current
+            current = current.baseContext
+        }
+        return current as? Activity
+    }
+
+    fun dismissForActivity(activity: Activity) {
+        if (hostActivityRef?.get() === activity) {
+            dismissDialog()
+        }
     }
 
     private fun stateChanged() {

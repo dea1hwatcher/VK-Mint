@@ -15,12 +15,12 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.activity.slidr.Slidr
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrConfig
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlin.math.max
 
 class DefaultErrorActivity : AppCompatActivity() {

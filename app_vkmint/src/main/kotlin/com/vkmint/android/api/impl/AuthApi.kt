@@ -26,9 +26,9 @@ import com.vkmint.android.api.model.response.LoginResponse
 import com.vkmint.android.api.model.response.SetAuthCodeStatusResponse
 import com.vkmint.android.api.model.response.VKUrlResponse
 import com.vkmint.android.api.rest.HttpException
-import com.vkmint.android.isMsgPack
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.isMsgPack
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.service.ApiErrorCodes
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.getDeviceId

@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <dev.ragnarok.filegallery.view.AspectRatioImageView
+        <com.vkmint.common.view.AspectRatioImageView
             android:id="@+id/item_file_icon"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -29,7 +29,7 @@
             app:dominantMeasurement="width"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.MediumRoundedPictures" />
 
-        <dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/item_audio_visual"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -40,7 +40,7 @@
             android:layout_gravity="center"
             android:padding="30dp" />
 
-        <dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/current"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

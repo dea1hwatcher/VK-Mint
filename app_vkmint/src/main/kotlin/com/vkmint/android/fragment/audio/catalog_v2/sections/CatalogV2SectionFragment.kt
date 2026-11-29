@@ -27,16 +27,16 @@ import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AudioPlaylist
 import com.vkmint.android.model.LoadMoreState
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.AppPerms.DoRequestPermissions
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
 import com.vkmint.android.view.LoadMoreFooterHelper
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 import com.vkmint.android.view.navigation.AbsNavigationView
 
 class CatalogV2SectionFragment :
@@ -144,7 +144,7 @@ class CatalogV2SectionFragment :
         if (supportSearch) {
             mySearchView = root.findViewById(R.id.searchview)
             mySearchView?.setRightButtonVisibility(false)
-            mySearchView?.setLeftIcon(R.drawable.magnify)
+            mySearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
             mySearchView?.setOnBackButtonClickListener(object :
                 MySearchView.OnBackButtonClickListener {
                 override fun onBackButtonClick() {

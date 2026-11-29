@@ -10,14 +10,14 @@ import com.vkmint.android.db.column.VideosColumns
 import com.vkmint.android.db.interfaces.IVideoStorage
 import com.vkmint.android.db.model.entity.PrivacyEntity
 import com.vkmint.android.db.model.entity.VideoDboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.VideoCriteria
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
@@ -51,14 +51,13 @@ internal class VideoStorage(base: AppStorages) : AbsStorage(base), IVideoStorage
             val cursor =
                 contentResolver.query(uri, null, where, args, VideosColumns.ADDING_DATE + " DESC")
             val videos = ArrayList<VideoDboEntity>(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    videos.add(mapVideo(cursor))
+                    videos.add(mapVideo(c))
                 }
-                cursor.close()
             }
             emit(videos)
         }

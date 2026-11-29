@@ -8,7 +8,7 @@ import com.vkmint.android.api.model.feedback.VKApiBaseFeedback
 import com.vkmint.android.api.model.response.NotificationsResponse
 import com.vkmint.android.api.services.INotificationsService
 import com.vkmint.android.model.FeedbackVKOfficial
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.Utils.safeCountOf
 import kotlinx.coroutines.flow.Flow

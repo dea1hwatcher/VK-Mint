@@ -10,10 +10,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
 import com.vkmint.android.model.ShortcutStored
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 
 class ShortcutsListAdapter(private var data: List<ShortcutStored>) :
     RecyclerView.Adapter<ShortcutsListAdapter.Holder>() {

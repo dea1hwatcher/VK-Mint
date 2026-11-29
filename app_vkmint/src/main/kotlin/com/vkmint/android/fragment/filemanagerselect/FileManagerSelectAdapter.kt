@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso3.Picasso
 import com.vkmint.android.Constants
 import com.vkmint.android.R
-import com.vkmint.android.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import com.vkmint.android.model.FileItem
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.util.AppTextUtils.pluralNumerical

@@ -12,8 +12,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.vkmint.android.R
-import com.vkmint.android.orZero
-import com.vkmint.android.toColor
+import com.vkmint.common.orZero
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
 

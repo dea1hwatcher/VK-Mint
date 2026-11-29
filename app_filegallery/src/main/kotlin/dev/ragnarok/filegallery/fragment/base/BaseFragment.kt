@@ -1,7 +1,7 @@
 package dev.ragnarok.filegallery.fragment.base
 
 import androidx.fragment.app.Fragment
-import dev.ragnarok.filegallery.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import kotlinx.coroutines.Job
 
 open class BaseFragment : Fragment() {

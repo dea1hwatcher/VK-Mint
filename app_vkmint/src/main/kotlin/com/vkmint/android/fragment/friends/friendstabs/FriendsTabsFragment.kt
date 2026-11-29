@@ -30,11 +30,11 @@ import com.vkmint.android.fragment.friends.mutualfriends.MutualFriendsFragment
 import com.vkmint.android.fragment.friends.onlinefriends.OnlineFriendsFragment
 import com.vkmint.android.fragment.friends.recommendationsfriends.RecommendationsFriendsFragment
 import com.vkmint.android.fragment.friends.requests.RequestsFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.FriendsCounters
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.Place
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings

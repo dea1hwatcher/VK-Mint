@@ -16,22 +16,22 @@ import com.vkmint.android.R
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.InternalVideoSize
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.menu.options.VideoLocalServerOption
 import com.vkmint.android.place.PlaceFactory.getVkInternalPlayerPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadVideo
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.MySearchView.OnAdditionalButtonClickListener
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnAdditionalButtonClickListener
 
 class VideosLocalServerFragment :
     BaseMvpFragment<VideosLocalServerPresenter, IVideosLocalServerView>(),
@@ -56,8 +56,8 @@ class VideosLocalServerFragment :
         val searchView: MySearchView = root.findViewById(R.id.searchview)
         searchView.setOnQueryTextListener(this)
         searchView.setRightButtonVisibility(true)
-        searchView.setRightIcon(R.drawable.ic_recent)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setRightIcon(com.vkmint.common.R.drawable.ic_recent)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnAdditionalButtonClickListener(object : OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
                 presenter?.toggleReverse()
@@ -148,7 +148,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.save_item_video,
                 getString(R.string.download),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -156,7 +156,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.play_item_video,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -164,7 +164,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.update_time_item_video,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -172,7 +172,7 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.delete_item_video,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )
@@ -180,13 +180,13 @@ class VideosLocalServerFragment :
             OptionRequest(
                 VideoLocalServerOption.edit_item_video,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
         menus.header(
             Utils.firstNonEmptyString(video.description, " ") + " - " + video.title,
-            R.drawable.video,
+            com.vkmint.common.R.drawable.video,
             null
         )
         menus.columns(2)

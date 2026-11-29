@@ -37,13 +37,13 @@ import com.vkmint.android.model.ShortcutStored
 import com.vkmint.android.model.criteria.WallCriteria
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.theme.ThemesController
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingle
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.abs
@@ -83,7 +83,7 @@ class FaveSyncWorker(context: Context, workerParams: WorkerParameters) :
         val builder = NotificationCompat.Builder(applicationContext, channel.id)
         builder.setContentTitle(applicationContext.getString(R.string.work_manager))
             .setContentText(applicationContext.getString(R.string.foreground_downloader))
-            .setSmallIcon(R.drawable.web)
+            .setSmallIcon(com.vkmint.common.R.drawable.web)
             .setColor("#dd0000".toColor())
             .setOngoing(true)
         setForegroundAsync(
@@ -397,7 +397,7 @@ class FaveSyncWorker(context: Context, workerParams: WorkerParameters) :
                     applicationContext,
                     AppNotificationChannels.DOWNLOAD_CHANNEL_ID
                 )
-                    .setSmallIcon(R.drawable.save)
+                    .setSmallIcon(com.vkmint.common.R.drawable.save)
                     .setCategory(NotificationCompat.CATEGORY_EVENT)
                     .setGroup("DOWNLOADING_OPERATION").setGroupSummary(true).build()
             )
@@ -430,7 +430,7 @@ class FaveSyncWorker(context: Context, workerParams: WorkerParameters) :
             applicationContext,
             applicationContext.getString(R.string.sync),
             applicationContext.getString(R.string.bookmarks),
-            R.drawable.save,
+            com.vkmint.common.R.drawable.save,
             false
         )
 
@@ -564,7 +564,7 @@ class FaveSyncWorker(context: Context, workerParams: WorkerParameters) :
             applicationContext,
             applicationContext.getString(R.string.sync),
             applicationContext.getString(R.string.success),
-            R.drawable.save,
+            com.vkmint.common.R.drawable.save,
             true
         )
         mBuilder.color = ThemesController.toastColor(false)

@@ -51,7 +51,7 @@
                 android:contentDescription="@string/open_avatar"
                 android:padding="1.5dp" />
 
-            <com.vkmint.android.view.natives.animation.ThorVGLottieView
+            <com.vkmint.common.view.natives.animation.ThorVGLottieView
                 android:id="@+id/donated_anim"
                 android:layout_width="72dp"
                 android:layout_height="72dp"

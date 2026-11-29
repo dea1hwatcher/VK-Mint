@@ -30,24 +30,24 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.customview.widget.ViewDragHelper
 import dev.ragnarok.fenrir.module.FFmpegOkhttp
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.activity.slidr.Slidr
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrConfig
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrListener
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrPosition
-import dev.ragnarok.filegallery.getParcelableCompat
-import dev.ragnarok.filegallery.getParcelableExtraCompat
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import dev.ragnarok.filegallery.media.video.ExoVideoPlayer
 import dev.ragnarok.filegallery.media.video.IVideoPlayer
 import dev.ragnarok.filegallery.media.video.IVideoPlayer.IVideoSizeChangeListener
 import dev.ragnarok.filegallery.model.Video
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings.get
 import dev.ragnarok.filegallery.settings.theme.ThemesController.currentStyle
-import dev.ragnarok.filegallery.toColor
-import dev.ragnarok.filegallery.util.Logger
+import com.vkmint.common.toColor
+import com.vkmint.common.util.Logger
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import dev.ragnarok.filegallery.view.ExpandableSurfaceView
 import dev.ragnarok.filegallery.view.VideoControllerView
 
@@ -145,7 +145,7 @@ class VideoPlayerActivity : AppCompatActivity(),
 
         setSupportActionBar(toolbar)
         if (toolbar != null) {
-            toolbar.setNavigationIcon(R.drawable.arrow_left)
+            toolbar.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
             toolbar.setNavigationOnClickListener { finish() }
         }
         if (savedInstanceState == null) {

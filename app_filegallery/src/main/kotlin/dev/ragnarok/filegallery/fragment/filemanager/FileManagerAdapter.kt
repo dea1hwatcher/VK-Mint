@@ -15,7 +15,7 @@ import com.squareup.picasso3.Picasso
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.currentAudio
 import dev.ragnarok.filegallery.media.music.PlayerStatus
@@ -25,10 +25,10 @@ import dev.ragnarok.filegallery.model.FileType
 import dev.ragnarok.filegallery.picasso.PicassoInstance
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.AppTextUtils.pluralNumerical
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class FileManagerAdapter(context: Context, private var data: List<FileItem>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -125,7 +125,7 @@ class FileManagerAdapter(context: Context, private var data: List<FileItem>) :
     ) {
         if (audio.fileNameHash != currAudio?.id && audio.filePathHash != currAudio?.ownerId) {
             if (holder.visual.drawable is Animatable || holder.visual.drawable == null) {
-                holder.visual.setImageResource(R.drawable.song)
+                holder.visual.setImageResource(com.vkmint.common.R.drawable.song)
                 holder.icon.clearColorFilter()
             }
             return

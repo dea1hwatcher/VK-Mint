@@ -4,7 +4,7 @@ import com.vkmint.android.api.model.Assets
 import com.vkmint.android.api.model.Dictionary
 import com.vkmint.android.api.model.Items
 import com.vkmint.android.api.model.response.BaseResponse
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer

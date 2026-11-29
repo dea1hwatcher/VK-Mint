@@ -7,9 +7,9 @@ import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
 import com.vkmint.android.fragment.search.criteria.GroupSearchCriteria
 import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
 import com.vkmint.android.fragment.search.options.SpinnerOption
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Community
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

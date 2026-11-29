@@ -14,7 +14,7 @@ import com.vkmint.android.exception.NotFoundException
 import com.vkmint.android.model.FriendsCounters
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils.listEmptyIfNull
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toFlow

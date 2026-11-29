@@ -15,12 +15,12 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.activity.slidr.Slidr
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlin.math.max
 
 class DefaultErrorActivity : AppCompatActivity() {

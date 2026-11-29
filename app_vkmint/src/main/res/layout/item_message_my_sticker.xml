@@ -61,7 +61,7 @@
             android:gravity="end"
             android:orientation="vertical">
 
-            <com.vkmint.android.view.natives.animation.ThorVGLottieView
+            <com.vkmint.common.view.natives.animation.ThorVGLottieView
                 android:id="@+id/sticker"
                 android:layout_width="128dp"
                 android:layout_height="128dp" />

@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <dev.ragnarok.filegallery.view.AspectRatioImageView
+            <com.vkmint.common.view.AspectRatioImageView
                 android:id="@+id/video_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

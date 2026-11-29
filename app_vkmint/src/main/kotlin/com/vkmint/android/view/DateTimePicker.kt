@@ -3,7 +3,7 @@ package com.vkmint.android.view
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.UnixTime
 import java.util.Calendar
 import java.util.Date

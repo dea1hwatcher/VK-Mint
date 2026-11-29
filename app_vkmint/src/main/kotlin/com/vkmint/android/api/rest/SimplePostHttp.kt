@@ -4,11 +4,11 @@ import com.vkmint.android.api.HttpLoggerAndParser
 import com.vkmint.android.api.model.Params
 import com.vkmint.android.api.model.response.VKResponse
 import com.vkmint.android.api.model.response.VKUrlResponse
-import com.vkmint.android.ifNonNull
-import com.vkmint.android.isJson
-import com.vkmint.android.isMsgPack
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.ifNonNull
+import com.vkmint.common.isJson
+import com.vkmint.common.isMsgPack
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.KSerializer

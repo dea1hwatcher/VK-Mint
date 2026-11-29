@@ -10,7 +10,7 @@ import com.vkmint.android.domain.interfaces.ILikesInteractor
 import com.vkmint.android.fragment.search.abssearch.AbsSearchFragment
 import com.vkmint.android.fragment.search.criteria.NewsFeedCriteria
 import com.vkmint.android.fragment.wall.WallAdapter
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Post
 import com.vkmint.android.util.Utils.is600dp
 import com.vkmint.android.util.Utils.isLandscape

@@ -16,7 +16,7 @@ import com.vkmint.android.model.ContactInfo
 import com.vkmint.android.model.Manager
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

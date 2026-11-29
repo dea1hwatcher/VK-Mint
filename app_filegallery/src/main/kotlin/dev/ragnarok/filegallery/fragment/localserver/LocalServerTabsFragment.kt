@@ -18,7 +18,7 @@ import dev.ragnarok.filegallery.fragment.localserver.audioslocalserver.AudiosLoc
 import dev.ragnarok.filegallery.fragment.localserver.filemanagerremote.FileManagerRemoteFragment
 import dev.ragnarok.filegallery.fragment.localserver.photoslocalserver.PhotosLocalServerFragment
 import dev.ragnarok.filegallery.fragment.localserver.videoslocalserver.VideosLocalServerFragment
-import dev.ragnarok.filegallery.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import dev.ragnarok.filegallery.listener.OnSectionResumeCallback
 import dev.ragnarok.filegallery.model.SectionItem
 import dev.ragnarok.filegallery.settings.Settings

@@ -38,13 +38,13 @@ import com.squareup.picasso3.Rotatable
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import dev.ragnarok.filegallery.activity.BaseMvpActivity
 import dev.ragnarok.filegallery.activity.VideoPlayerActivity
-import dev.ragnarok.filegallery.activity.slidr.Slidr
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrConfig
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrListener
-import dev.ragnarok.filegallery.activity.slidr.model.SlidrPosition
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import dev.ragnarok.filegallery.fragment.base.horizontal.ImageListAdapter
 import dev.ragnarok.filegallery.fragment.player.AudioPlayerFragment
 import dev.ragnarok.filegallery.model.Photo
@@ -58,13 +58,13 @@ import dev.ragnarok.filegallery.settings.Settings
 import dev.ragnarok.filegallery.util.DownloadWorkUtils
 import dev.ragnarok.filegallery.util.FileUtil
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomToast.Companion.createCustomToast
-import dev.ragnarok.filegallery.view.TouchImageView
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
-import dev.ragnarok.filegallery.view.pager.WeakPicassoLoadCallback
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.TouchImageView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.pager.WeakPicassoLoadCallback
 import kotlin.math.abs
 
 class PhotoPagerActivity : BaseMvpActivity<PhotoPagerPresenter, IPhotoPagerView>(), IPhotoPagerView,

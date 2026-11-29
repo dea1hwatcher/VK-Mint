@@ -24,7 +24,7 @@
             app:subtitleTextAppearance="@style/TextAppearance.Material3.BodySmall"
             app:titleTextAppearance="@style/TextAppearance.Toolbar.Title" />
 
-        <com.vkmint.android.view.MySearchView
+        <com.vkmint.common.view.MySearchView
             android:id="@+id/searchview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -67,7 +67,7 @@
         android:layout_marginBottom="64dp"
         android:contentDescription="@string/cd_scroll_up"
         android:src="@drawable/audio_player"
-        app:layout_behavior="com.vkmint.android.view.FABBehavior"
+        app:layout_behavior="com.vkmint.common.view.FABBehavior"
         app:maxImageSize="30dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

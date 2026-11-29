@@ -9,13 +9,13 @@ import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
 import com.vkmint.android.fragment.search.criteria.MessageSearchCriteria
 import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
 import com.vkmint.android.fragment.search.options.SimpleDateOption
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.media.voice.IVoicePlayer
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.Peer
 import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.Lookup
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain

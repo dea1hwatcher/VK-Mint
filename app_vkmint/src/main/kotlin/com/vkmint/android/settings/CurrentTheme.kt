@@ -15,7 +15,7 @@ import com.vkmint.android.picasso.transforms.EllipseTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.picasso.transforms.stroke.EllipseStrokeTransformation
 import com.vkmint.android.picasso.transforms.stroke.RoundStrokeTransformation
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils.setColorFilter
 import com.vkmint.android.view.media.PathAnimator
 import java.io.File

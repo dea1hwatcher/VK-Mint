@@ -28,10 +28,10 @@ import com.vkmint.android.db.model.AttachmentsTypes
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.photos.vkphotos.IVKPhotosView
 import com.vkmint.android.fragment.poll.createpoll.CreatePollFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.BackPressCallback
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AttachmentEntry
 import com.vkmint.android.model.LocalPhoto

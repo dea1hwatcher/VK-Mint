@@ -39,7 +39,7 @@
                     android:src="@drawable/file"
                     app:tint="?white_color_contrast_fix" />
 
-                <com.vkmint.android.view.TouchImageView
+                <com.vkmint.common.view.TouchImageView
                     android:id="@+id/fragment_document_preview"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />

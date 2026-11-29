@@ -25,11 +25,11 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils
-import com.vkmint.android.fadeIn
+import com.vkmint.common.fadeIn
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.base.RecyclerMenuAdapter
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.hide
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.hide
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.Owner
@@ -39,7 +39,7 @@ import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserDetails
 import com.vkmint.android.model.menu.AdvancedItem
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings

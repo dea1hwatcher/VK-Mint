@@ -1,5 +1,7 @@
 package com.vkmint.android.view
 
+import com.vkmint.common.view.CustomSeekBar
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
@@ -15,15 +17,15 @@ import com.squareup.picasso3.Transformation
 import com.vkmint.android.R
 import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.PolyTransformation
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
@@ -125,7 +127,7 @@ class MiniPlayerView : FrameLayout, CustomSeekBar.CustomSeekBarListener {
     private val audioCoverSimple: Int
         get() = if (Settings.get()
                 .main().isAudio_round_icon
-        ) R.drawable.audio_button else R.drawable.audio_button_material
+        ) com.vkmint.common.R.drawable.audio_button else com.vkmint.common.R.drawable.audio_button_material
 
     private fun updatePlaybackControls() {
         if (MusicPlaybackController.isPlaying) {

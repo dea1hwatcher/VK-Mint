@@ -2,7 +2,7 @@ package dev.ragnarok.filegallery.api.rest
 
 import dev.ragnarok.filegallery.api.model.Items
 import dev.ragnarok.filegallery.api.model.response.BaseResponse
-import dev.ragnarok.filegallery.kJson
+import com.vkmint.common.kJson
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer

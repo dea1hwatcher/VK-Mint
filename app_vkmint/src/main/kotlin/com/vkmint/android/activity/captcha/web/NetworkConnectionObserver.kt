@@ -3,7 +3,6 @@ package com.vkmint.android.activity.captcha.web
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import android.os.Build
 
 internal class NetworkConnectionObserver(
     private val context: Context
@@ -15,15 +14,9 @@ internal class NetworkConnectionObserver(
         ) as? ConnectivityManager?
             ?: return false
 
-        @Suppress("deprecation")
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            connectivityManager.activeNetwork?.let {
-                connectivityManager.getNetworkCapabilities(it)?.isNetworkCapabilitiesValid()
-            } ?: false
-        } else {
-            connectivityManager.activeNetworkInfo != null
-                    && connectivityManager.activeNetworkInfo!!.isConnected
-        }
+        return connectivityManager.activeNetwork?.let {
+            connectivityManager.getNetworkCapabilities(it)?.isNetworkCapabilitiesValid()
+        } ?: false
     }
 
     private fun NetworkCapabilities.isNetworkCapabilitiesValid(): Boolean = when {

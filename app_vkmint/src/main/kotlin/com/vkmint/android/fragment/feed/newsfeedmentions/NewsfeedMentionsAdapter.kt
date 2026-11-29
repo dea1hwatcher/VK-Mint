@@ -1,5 +1,7 @@
 package com.vkmint.android.fragment.feed.newsfeedmentions
 
+import com.vkmint.android.view.natives.animation.fromVKVideo
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -22,7 +24,7 @@ import com.vkmint.android.fragment.base.AttachmentsHolder.Companion.forPost
 import com.vkmint.android.fragment.base.AttachmentsViewBinder
 import com.vkmint.android.fragment.base.AttachmentsViewBinder.OnAttachmentsActionCallback
 import com.vkmint.android.fragment.feed.newsfeedmentions.NewsfeedMentionsAdapter.AbsHolder
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.NewsfeedComment
@@ -33,21 +35,21 @@ import com.vkmint.android.model.Post
 import com.vkmint.android.model.TopicWithOwner
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.VideoWithOwner
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
-import com.vkmint.android.requireNonNull
-import com.vkmint.android.safeAllIsNullOrEmpty
+import com.vkmint.common.requireNonNull
+import com.vkmint.common.safeAllIsNullOrEmpty
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.view.AspectRatioImageView
+import com.vkmint.common.view.AspectRatioImageView
 import com.vkmint.android.view.LinkHelperTextView
 import com.vkmint.android.view.VideoServiceIcons.getIconByType
-import com.vkmint.android.view.natives.animation.AnimatedShapeableImageView
-import com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AnimatedShapeableImageView
+import com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
 
 class NewsfeedMentionsAdapter(
     context: Context, private var data: List<NewsfeedComment>,
@@ -204,7 +206,7 @@ class NewsfeedMentionsAdapter(
                         if (videoImage.nonNullNoEmpty()) {
                             PicassoInstance.with()
                                 .load(videoImage)
-                                .placeholder(R.drawable.background_gray)
+                                .placeholder(com.vkmint.common.R.drawable.background_gray)
                                 .tag(Constants.PICASSO_TAG)
                                 .into(holder.image)
                         } else {

@@ -9,18 +9,18 @@ import com.vkmint.android.api.model.VKApiCommunity
 import com.vkmint.android.api.model.VKApiUser
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2RecommendedPlaylist
 import com.vkmint.android.domain.mappers.Dto2Model
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.AudioPlaylist
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.ParcelableOwnerWrapper
-import com.vkmint.android.orZero
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.toColor
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.orZero
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.toColor
+import com.vkmint.common.writeTypedObjectCompat
 import kotlin.math.abs
 
 class CatalogV2RecommendationPlaylist : AbsModel {

@@ -18,7 +18,7 @@ import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
 import com.vkmint.android.model.Owner
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
 

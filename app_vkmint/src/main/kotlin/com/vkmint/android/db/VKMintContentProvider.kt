@@ -44,8 +44,8 @@ import com.vkmint.android.db.column.UsersColumns
 import com.vkmint.android.db.column.UsersDetailsColumns
 import com.vkmint.android.db.column.VideoAlbumsColumns
 import com.vkmint.android.db.column.VideosColumns
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.Logger
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.Logger
 
 class VKMintContentProvider : ContentProvider() {
     companion object {
@@ -1255,7 +1255,8 @@ class VKMintContentProvider : ContentProvider() {
         try {
             for (operation in operations) {
                 // Chain the result for back references
-                result[i++] = operation.apply(this, result, i)
+                val idx = i++
+                result[idx] = operation.apply(this, result, idx)
             }
             db.setTransactionSuccessful()
         } catch (e: OperationApplicationException) {

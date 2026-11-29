@@ -41,10 +41,10 @@ import com.vkmint.android.model.TopicWithOwner
 import com.vkmint.android.model.User
 import com.vkmint.android.model.VideoWithOwner
 import com.vkmint.android.model.criteria.FeedCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.nonNullNoEmptyOrNullable
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmptyOrNullable
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.listEmptyIfNull

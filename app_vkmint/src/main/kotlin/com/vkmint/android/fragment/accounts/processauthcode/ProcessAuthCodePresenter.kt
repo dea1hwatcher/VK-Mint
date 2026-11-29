@@ -78,7 +78,7 @@ class ProcessAuthCodePresenter(
                     autolink = false
                 )
                     .setSubtitle(Text(res.browser_name))
-                    .setIcon(Icon.fromResources(R.drawable.web))
+                    .setIcon(Icon.fromResources(com.vkmint.common.R.drawable.web))
                     .setSection(mainSection)
             )
             items.add(

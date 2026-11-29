@@ -6,14 +6,14 @@ import com.vkmint.android.api.model.catalog_v2_audio.IIdComparable
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2Block
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2BlockResponse
 import com.vkmint.android.domain.mappers.Dto2Model
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AbsModelType
 import com.vkmint.android.model.ParcelableModelWrapper
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.util.Utils
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 import kotlin.math.abs
 
 class CatalogV2Block : AbsModel {

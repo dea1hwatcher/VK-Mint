@@ -2,8 +2,8 @@ package com.vkmint.android.model
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.getBoolean
-import com.vkmint.android.putBoolean
+import com.vkmint.common.getBoolean
+import com.vkmint.common.putBoolean
 
 class City : Parcelable {
     val id: Int

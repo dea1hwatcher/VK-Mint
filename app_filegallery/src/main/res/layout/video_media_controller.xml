@@ -40,7 +40,7 @@
             android:textSize="@dimen/font_size_subtitle"
             android:textStyle="bold" />
 
-        <dev.ragnarok.filegallery.view.CustomSeekBar
+        <com.vkmint.common.view.CustomSeekBar
             android:id="@+id/mediacontroller_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

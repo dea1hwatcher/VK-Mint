@@ -15,7 +15,7 @@ import com.vkmint.android.fragment.base.multidata.DifferentDataAdapter
 import com.vkmint.android.model.PhotoSize
 import com.vkmint.android.model.wrappers.SelectablePhotoWrapper
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.Content_Local
 import com.vkmint.android.picasso.PicassoInstance.Companion.buildUriForPicasso
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
@@ -23,10 +23,10 @@ import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.Upload
 import com.vkmint.android.util.AppTextUtils
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.view.CircleRoadProgress
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.CircleRoadProgress
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class BigVKPhotosAdapter(
     context: Context,
@@ -98,7 +98,7 @@ class BigVKPhotosAdapter(
         with()
             .load(upload.fileId?.let { buildUriForPicasso(Content_Local.PHOTO, it) })
             .tag(mPicassoTag)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(holder.image)
         holder.progressRoot.setOnClickListener {
             mUploadActionListener?.onUploadRemoveClicked(upload)
@@ -152,7 +152,7 @@ class BigVKPhotosAdapter(
             with()
                 .load(targetUrl)
                 .tag(mPicassoTag)
-                .placeholder(R.drawable.background_gray)
+                .placeholder(com.vkmint.common.R.drawable.background_gray)
                 .into(holder.photoImageView)
         } else {
             with().cancelRequest(holder.photoImageView)

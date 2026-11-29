@@ -6,7 +6,7 @@ import com.squareup.picasso3.Picasso
 import com.squareup.picasso3.Request
 import com.squareup.picasso3.RequestHandler
 import com.vkmint.android.db.Stores
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 
 class PicassoLocalRequestHandler : RequestHandler() {
     override fun canHandleRequest(data: Request): Boolean {

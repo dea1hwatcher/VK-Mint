@@ -1,5 +1,7 @@
 package com.vkmint.android
 
+import com.vkmint.common.nonNullNoEmpty
+
 import android.content.res.Resources
 import android.os.Build
 import com.vkmint.android.settings.ISettings

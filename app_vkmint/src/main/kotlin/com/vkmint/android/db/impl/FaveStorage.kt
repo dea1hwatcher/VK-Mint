@@ -32,10 +32,10 @@ import com.vkmint.android.db.model.entity.PhotoDboEntity
 import com.vkmint.android.db.model.entity.PostDboEntity
 import com.vkmint.android.db.model.entity.UserEntity
 import com.vkmint.android.db.model.entity.VideoDboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.criteria.FaveArticlesCriteria
 import com.vkmint.android.model.criteria.FavePhotosCriteria
 import com.vkmint.android.model.criteria.FavePostsCriteria
@@ -56,14 +56,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             val uri = getFavePostsContentUriFor(criteria.accountId)
             val cursor = context.contentResolver.query(uri, null, null, null, null)
             val dbos: MutableList<PostDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapFavePosts(cursor))
+                    dbos.add(mapFavePosts(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -113,14 +112,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             val uri = getFaveLinksContentUriFor(accountId)
             val cursor = contentResolver.query(uri, null, null, null, null)
             val data: MutableList<FaveLinkEntity> = ArrayList()
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    data.add(mapFaveLink(cursor))
+                    data.add(mapFaveLink(c))
                 }
-                cursor.close()
             }
             emit(data)
         }
@@ -197,14 +195,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             val uri = getFaveUsersContentUriFor(accountId)
             val cursor = contentResolver.query(uri, null, null, null, null)
             val dbos: MutableList<FavePageEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapFaveUserDbo(cursor, accountId))
+                    dbos.add(mapFaveUserDbo(c, accountId))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -215,14 +212,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             val uri = getFaveGroupsContentUriFor(accountId)
             val cursor = contentResolver.query(uri, null, null, null, null)
             val dbos: MutableList<FavePageEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapFaveGroupDbo(cursor, accountId))
+                    dbos.add(mapFaveGroupDbo(c, accountId))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -291,14 +287,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val dbos: MutableList<PhotoDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    mapFavePhoto(cursor)?.let { dbos.add(it) }
+                    mapFavePhoto(c)?.let { dbos.add(it) }
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -319,14 +314,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val dbos: MutableList<VideoDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapVideo(cursor))
+                    dbos.add(mapVideo(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -352,14 +346,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val dbos: MutableList<ArticleDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapArticle(cursor))
+                    dbos.add(mapArticle(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }
@@ -380,14 +373,13 @@ internal class FaveStorage(mRepositoryContext: AppStorages) : AbsStorage(mReposi
             }
             val cursor = contentResolver.query(uri, null, where, args, null)
             val dbos: MutableList<MarketDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapProduct(cursor))
+                    dbos.add(mapProduct(c))
                 }
-                cursor.close()
             }
             emit(dbos)
         }

@@ -32,35 +32,35 @@ import com.squareup.picasso3.BitmapTarget
 import com.squareup.picasso3.Picasso
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.materialpopupmenu.popupMenu
+import com.vkmint.common.materialpopupmenu.popupMenu
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.PlayerStatus
 import dev.ragnarok.filegallery.model.Audio
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.picasso.PicassoInstance
 import dev.ragnarok.filegallery.picasso.transforms.BlurTransformation
 import dev.ragnarok.filegallery.settings.CurrentTheme
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.toColor
+import com.vkmint.common.toColor
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.TrackIsDownloaded
 import dev.ragnarok.filegallery.util.DownloadWorkUtils.doDownloadAudio
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
-import dev.ragnarok.filegallery.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.util.toast.CustomToast.Companion.createCustomToast
-import dev.ragnarok.filegallery.view.CustomSeekBar
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.CustomSeekBar
 import dev.ragnarok.filegallery.view.media.AudioPlayerBackgroundDrawable
 import dev.ragnarok.filegallery.view.media.AudioPlayerCoverDrawable
 import dev.ragnarok.filegallery.view.media.PlayPauseButton
 import dev.ragnarok.filegallery.view.media.RepeatButton
 import dev.ragnarok.filegallery.view.media.RepeatingImageButton
 import dev.ragnarok.filegallery.view.media.ShuffleButton
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieShapeableView
+import com.vkmint.common.view.natives.animation.ThorVGLottieShapeableView
 import kotlinx.coroutines.Job
 import kotlin.math.min
 
@@ -99,6 +99,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
     private var mStartSeekPos: Long = 0
     private var mLastSeekEventTime: Long = 0
     private var coverAdapter: CoverAdapter? = null
+    private var coverPageCallback: ViewPager2.OnPageChangeCallback? = null
     private lateinit var mPlayerProgressStrings: Array<String>
     private var currentPage = -1
     private var playDispose = CancelableJob()
@@ -218,7 +219,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                 section {
                     if (isEqualizerAvailable) {
                         item(R.string.equalizer) {
-                            icon = R.drawable.preferences
+                            icon = com.vkmint.common.R.drawable.preferences
                             iconColor = CurrentTheme.getColorSecondary(requireActivity())
                             onSelect {
                                 startEffectsPanel()
@@ -226,7 +227,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                         }
                     }
                     item(R.string.copy_track_info) {
-                        icon = R.drawable.content_copy
+                        icon = com.vkmint.common.R.drawable.content_copy
                         iconColor = CurrentTheme.getColorSecondary(requireActivity())
                         onSelect {
                             val clipboard =
@@ -263,7 +264,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                 Settings.get().main().player_cover_transform
             )
         )
-        ivCoverPager?.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+        coverPageCallback = object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 if (currentPage != position) {
@@ -274,7 +275,8 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                     ivCoverPager?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                 }
             }
-        })
+        }
+        coverPageCallback?.let { ivCoverPager?.registerOnPageChangeCallback(it) }
 
         //to animate running text
         tvTitle?.isSelected = true
@@ -324,7 +326,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
         )) {
             0 -> {
                 createCustomToast(requireActivity(), view)?.showToast(R.string.saved_audio)
-                ivSave?.setImageResource(R.drawable.succ)
+                ivSave?.setImageResource(com.vkmint.common.R.drawable.succ)
             }
 
             1 -> {
@@ -364,6 +366,33 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
         // Refresh the current time
         val next = refreshCurrentTime()
         queueNextRefresh(next)
+    }
+
+    override fun onDestroyView() {
+        playDispose.cancel()
+        mRefreshJob.cancel()
+        coverPageCallback?.let { ivCoverPager?.unregisterOnPageChangeCallback(it) }
+        coverPageCallback = null
+        ivCoverPager?.adapter = null
+        coverAdapter = null
+        PicassoInstance.with().cancelRequest(target)
+        PicassoInstance.with().cancelTag(PLAYER_TAG)
+        (ivBackground?.background as? Animatable)?.stop()
+        ivBackground?.background = null
+        mPlayPauseButton = null
+        mRepeatButton = null
+        mShuffleButton = null
+        mCurrentTime = null
+        mTotalTime = null
+        mProgress = null
+        ivVolumePlus = null
+        ivVolumeMinus = null
+        ivSave = null
+        tvTitle = null
+        tvSubtitle = null
+        ivCoverPager = null
+        ivBackground = null
+        super.onDestroyView()
     }
 
     /**
@@ -447,16 +476,16 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
         if (current != null) {
             when {
                 TrackIsDownloaded(current) -> {
-                    ivSave?.setImageResource(R.drawable.succ)
+                    ivSave?.setImageResource(com.vkmint.common.R.drawable.succ)
                 }
 
                 current.url.isNullOrEmpty() -> {
-                    ivSave?.setImageResource(R.drawable.audio_died)
+                    ivSave?.setImageResource(com.vkmint.common.R.drawable.audio_died)
                 }
 
-                else -> ivSave?.setImageResource(R.drawable.save)
+                else -> ivSave?.setImageResource(com.vkmint.common.R.drawable.save)
             }
-        } else ivSave?.setImageResource(R.drawable.save)
+        } else ivSave?.setImageResource(com.vkmint.common.R.drawable.save)
 
         // Set the total time
         resolveTotalTime()
@@ -715,7 +744,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                         )
                         ivCover.startAnimation()
                     } else {
-                        ivCover.setImageResource(R.drawable.itunes)
+                        ivCover.setImageResource(com.vkmint.common.R.drawable.itunes)
                         ivCover.drawable?.setTint(
                             CurrentTheme.getColorOnSurface(
                                 requireActivity()
@@ -748,7 +777,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
                     )
                     ivCover.startAnimation()
                 } else {
-                    ivCover.setImageResource(R.drawable.itunes)
+                    ivCover.setImageResource(com.vkmint.common.R.drawable.itunes)
                     ivCover.drawable.setTint(CurrentTheme.getColorOnSurface(requireActivity()))
                 }
             }

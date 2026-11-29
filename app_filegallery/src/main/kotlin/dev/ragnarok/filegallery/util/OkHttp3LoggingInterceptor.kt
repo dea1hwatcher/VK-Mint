@@ -1,8 +1,10 @@
 package dev.ragnarok.filegallery.util
 
+import com.vkmint.common.util.Logger
+
 import dev.ragnarok.fenrir.module.zstd.ZstdJni.zstdDecompress
-import dev.ragnarok.filegallery.kJson
-import dev.ragnarok.filegallery.kJsonNotPretty
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonNotPretty
 import kotlinx.serialization.msgpack.MsgPack
 import okhttp3.Headers
 import okhttp3.Interceptor

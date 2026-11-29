@@ -21,14 +21,14 @@ import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.activity.selectprofiles.SelectProfilesActivity.Companion.createIntent
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.friends.friendstabs.FriendsTabsFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.model.AppChatUser
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.SelectProfileCriteria
 import com.vkmint.android.place.PlaceFactory.getFriendsFollowersPlace
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class ChatMembersFragment : BaseMvpFragment<ChatMembersPresenter, IChatMembersView>(),
     IChatMembersView, ChatMembersListAdapter.ActionListener {
@@ -76,7 +76,7 @@ class ChatMembersFragment : BaseMvpFragment<ChatMembersPresenter, IChatMembersVi
         }
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireQuery(

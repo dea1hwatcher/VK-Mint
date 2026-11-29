@@ -10,13 +10,13 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.CurrentTheme.getColorPrimary
 import com.vkmint.android.settings.CurrentTheme.getColorSecondary
 import com.vkmint.android.settings.CurrentTheme.getColorWhiteContrastFix
 import com.vkmint.android.settings.Settings.get
 import com.vkmint.android.settings.theme.ThemeValue
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class ThemeAdapter(private var data: List<ThemeValue>, context: Context) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -89,7 +89,7 @@ class ThemeAdapter(private var data: List<ThemeValue>, context: Context) :
             }
         } else {
             if (isSelected) {
-                holder.selected.setImageResource(R.drawable.theme_select)
+                holder.selected.setImageResource(com.vkmint.common.R.drawable.theme_select)
             }
         }
         holder.clicked.setOnClickListener {
@@ -125,7 +125,7 @@ class ThemeAdapter(private var data: List<ThemeValue>, context: Context) :
             }
         } else {
             if (isSelected) {
-                holder.selected.setImageResource(R.drawable.theme_select)
+                holder.selected.setImageResource(com.vkmint.common.R.drawable.theme_select)
             }
         }
         holder.clicked.setOnClickListener {

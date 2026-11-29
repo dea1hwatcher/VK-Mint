@@ -4,9 +4,9 @@ import com.vkmint.android.api.model.VKApiCommunity
 import com.vkmint.android.api.model.VKApiOwner
 import com.vkmint.android.api.model.VKApiUser
 import com.vkmint.android.api.model.response.LikesListResponse
-import com.vkmint.android.kJson
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.kJson
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

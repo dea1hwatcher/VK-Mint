@@ -14,7 +14,7 @@ import com.vkmint.android.media.music.MusicPlaybackController.observeServiceBind
 import com.vkmint.android.media.music.MusicPlaybackService.Companion.startForPlayList
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.AudioPlaylist
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.DownloadWorkUtils.CheckDirectory
@@ -26,8 +26,8 @@ import com.vkmint.android.util.HelperSimple.hasHelp
 import com.vkmint.android.util.Mp3InfoHelper.getLength
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.safeCheck
-import com.vkmint.android.util.coroutines.CancelableJob
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO

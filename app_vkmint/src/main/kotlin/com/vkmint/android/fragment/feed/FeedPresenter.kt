@@ -15,13 +15,13 @@ import com.vkmint.android.fragment.base.PlaceSupportPresenter
 import com.vkmint.android.model.FeedSource
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.model.News
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.needReloadNews
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain

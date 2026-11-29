@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.vkmint.android.view.AspectRatioImageView
+            <com.vkmint.common.view.AspectRatioImageView
                 android:id="@+id/item_market_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

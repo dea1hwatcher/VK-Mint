@@ -4,9 +4,9 @@ import android.os.Parcel
 import android.os.Parcelable
 import androidx.annotation.Keep
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.util.Utils.firstNonNull
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 import kotlinx.serialization.Serializable
 
 @Keep

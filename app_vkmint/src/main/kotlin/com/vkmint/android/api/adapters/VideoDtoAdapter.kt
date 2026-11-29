@@ -3,9 +3,9 @@ package com.vkmint.android.api.adapters
 import com.vkmint.android.api.model.CommentsDto
 import com.vkmint.android.api.model.VKApiPrivacy
 import com.vkmint.android.api.model.VKApiVideo
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray

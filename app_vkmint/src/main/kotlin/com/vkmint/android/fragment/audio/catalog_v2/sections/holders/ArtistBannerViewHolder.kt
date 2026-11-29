@@ -6,7 +6,7 @@ import com.vkmint.android.R
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2ArtistItem
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2Block
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.BlurTransformation
 

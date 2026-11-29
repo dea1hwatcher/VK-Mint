@@ -2,8 +2,8 @@ package com.vkmint.android.api.adapters
 
 import com.vkmint.android.api.model.longpoll.AbsLongpollEvent
 import com.vkmint.android.api.model.longpoll.VKApiLongpollUpdates
-import com.vkmint.android.kJson
-import com.vkmint.android.util.Logger
+import com.vkmint.common.kJson
+import com.vkmint.common.util.Logger
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

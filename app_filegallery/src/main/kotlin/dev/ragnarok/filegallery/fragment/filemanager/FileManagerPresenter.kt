@@ -8,11 +8,12 @@ import android.os.Parcelable
 import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.recyclerview.widget.LinearLayoutManagerSavedState
+import com.vkmint.common.util.useCompat
 import dev.ragnarok.fenrir.module.parcel.ParcelFlags
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
 import dev.ragnarok.filegallery.Includes
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import dev.ragnarok.filegallery.fragment.base.RxSupportPresenter
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController.observeServiceBinding
 import dev.ragnarok.filegallery.model.Audio
@@ -21,8 +22,8 @@ import dev.ragnarok.filegallery.model.FileType
 import dev.ragnarok.filegallery.model.Photo
 import dev.ragnarok.filegallery.model.Video
 import dev.ragnarok.filegallery.model.tags.TagOwner
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.settings.Settings
 import dev.ragnarok.filegallery.upload.IUploadManager
 import dev.ragnarok.filegallery.upload.Upload
@@ -31,7 +32,7 @@ import dev.ragnarok.filegallery.upload.UploadDestination.Companion.forRemotePlay
 import dev.ragnarok.filegallery.upload.UploadIntent
 import dev.ragnarok.filegallery.upload.UploadResult
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import kotlinx.coroutines.flow.Flow
@@ -798,7 +799,6 @@ class FileManagerPresenter(
 
     private fun doLocalBitrate(url: String): Flow<Pair<Int, Long>> {
         return flow {
-            val retriever = MediaMetadataRetriever()
             var finalUrl = url
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
                 val uri = url.toUri()
@@ -806,9 +806,10 @@ class FileManagerPresenter(
                     finalUrl = uri.path.toString()
                 }
             }
-            retriever.setDataSource(finalUrl)
-            val bitrate =
+            val bitrate = MediaMetadataRetriever().useCompat { retriever ->
+                retriever.setDataSource(finalUrl)
                 retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)
+            }
             if (bitrate != null) {
                 emit(
                     Pair(

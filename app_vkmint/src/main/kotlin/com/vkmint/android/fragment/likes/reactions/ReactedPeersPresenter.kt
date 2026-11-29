@@ -6,8 +6,8 @@ import com.vkmint.android.domain.interfaces.IMessagesRepository
 import com.vkmint.android.fragment.absownerslist.ISimpleOwnersView
 import com.vkmint.android.fragment.absownerslist.SimpleOwnersPresenter
 import com.vkmint.android.model.ReactedMessagesPeers
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class ReactedPeersPresenter(

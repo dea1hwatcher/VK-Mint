@@ -20,7 +20,7 @@
             android:layout_width="@dimen/video_attachment_thumb_width"
             android:layout_height="@dimen/video_attachment_height">
 
-            <com.vkmint.android.view.natives.animation.AspectRatioAnimatedShapeableImageView
+            <com.vkmint.common.view.natives.animation.AspectRatioAnimatedShapeableImageView
                 android:id="@+id/item_video_album_image"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

@@ -112,10 +112,10 @@ import com.vkmint.android.model.Video
 import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
-import com.vkmint.android.toColor
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
+import com.vkmint.common.toColor
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.safeCountOf
 

@@ -8,12 +8,12 @@ import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UsersPart
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.trimmedIsNullOrEmpty
+import com.vkmint.common.trimmedIsNullOrEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.indexOf
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.coroutines.flow.flatMapConcat

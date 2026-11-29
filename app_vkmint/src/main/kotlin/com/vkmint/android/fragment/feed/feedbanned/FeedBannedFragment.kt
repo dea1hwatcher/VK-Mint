@@ -5,8 +5,8 @@ import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.fragment.absownerslist.AbsOwnersListFragment
 import com.vkmint.android.fragment.absownerslist.ISimpleOwnersView
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Owner
 
 class FeedBannedFragment : AbsOwnersListFragment<FeedBannedPresenter, ISimpleOwnersView>() {
@@ -21,7 +21,7 @@ class FeedBannedFragment : AbsOwnersListFragment<FeedBannedPresenter, ISimpleOwn
             OptionRequest(
                 1,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 true
             )
         )

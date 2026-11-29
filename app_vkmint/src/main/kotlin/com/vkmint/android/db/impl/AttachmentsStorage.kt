@@ -15,9 +15,9 @@ import com.vkmint.android.db.column.MessagesColumns
 import com.vkmint.android.db.column.PostsColumns
 import com.vkmint.android.db.interfaces.IAttachmentsStorage
 import com.vkmint.android.db.model.entity.DboEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.getBlob
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.util.coroutines.CoroutinesUtils.isActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat
@@ -42,12 +42,9 @@ internal class AttachmentsStorage(base: AppStorages) : AbsStorage(base), IAttach
                 null
             )
             var ret: List<DboEntity>? = null
-            if (isActive()) {
-                if (cursor != null) {
-                    if (cursor.moveToNext()) {
-                        ret = mapAttachmentsFromBlob(cursor, attachmentFor)
-                    }
-                    cursor.close()
+            cursor?.use { c ->
+                if (isActive() && c.moveToNext()) {
+                    ret = mapAttachmentsFromBlob(c, attachmentFor)
                 }
             }
             emit(ret)
@@ -92,12 +89,9 @@ internal class AttachmentsStorage(base: AppStorages) : AbsStorage(base), IAttach
                 null
             )
             var result: List<DboEntity>? = null
-            if (isActive()) {
-                if (cursor != null) {
-                    if (cursor.moveToNext()) {
-                        result = mapAttachmentsFromBlob(cursor, attachmentFor)
-                    }
-                    cursor.close()
+            cursor?.use { c ->
+                if (isActive() && c.moveToNext()) {
+                    result = mapAttachmentsFromBlob(c, attachmentFor)
                 }
             }
             if (result.nonNullNoEmpty()) {
@@ -204,12 +198,9 @@ internal class AttachmentsStorage(base: AppStorages) : AbsStorage(base), IAttach
                 null
             )
             var count = 0
-            if (isActive()) {
-                if (cursor != null) {
-                    if (cursor.moveToNext()) {
-                        count = mapAttachmentsFromBlob(cursor, attachmentFor)?.size.orZero()
-                    }
-                    cursor.close()
+            cursor?.use { c ->
+                if (isActive() && c.moveToNext()) {
+                    count = mapAttachmentsFromBlob(c, attachmentFor)?.size.orZero()
                 }
             }
             emit(count)
@@ -257,15 +248,12 @@ internal class AttachmentsStorage(base: AppStorages) : AbsStorage(base), IAttach
                     args,
                     null
                 )
-                if (isActive()) {
-                    if (cursor != null) {
-                        if (cursor.moveToNext()) {
-                            val attachmentsEntity = mapAttachmentsFromBlob(cursor, attachmentFor)
-                            if (attachmentsEntity.nonNullNoEmpty()) {
-                                tmpAttachmentsEntities.addAll(0, attachmentsEntity)
-                            }
+                cursor?.use { c ->
+                    if (isActive() && c.moveToNext()) {
+                        val attachmentsEntity = mapAttachmentsFromBlob(c, attachmentFor)
+                        if (attachmentsEntity.nonNullNoEmpty()) {
+                            tmpAttachmentsEntities.addAll(0, attachmentsEntity)
                         }
-                        cursor.close()
                     }
                 }
             }

@@ -1,5 +1,7 @@
 package com.vkmint.android
 
+import com.vkmint.common.kJsonPretty
+
 import android.annotation.SuppressLint
 import androidx.annotation.WorkerThread
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -21,7 +23,7 @@ import com.vkmint.android.push.message.WallPostFCMMessage
 import com.vkmint.android.push.message.WallPublishFCMMessage
 import com.vkmint.android.settings.ISettings
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.PersistentLogger
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import kotlinx.serialization.builtins.MapSerializer

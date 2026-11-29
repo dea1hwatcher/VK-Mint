@@ -3,8 +3,8 @@ package com.vkmint.android.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.MainActivityTransforms
 import com.vkmint.android.util.ViewUtils

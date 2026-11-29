@@ -31,15 +31,15 @@ import com.vkmint.android.model.IOwnersBundle
 import com.vkmint.android.model.Photo
 import com.vkmint.android.model.PhotoAlbum
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.push.OwnerInfo
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms
 import com.vkmint.android.util.AppTextUtils
-import com.vkmint.android.util.AssertUtils
+import com.vkmint.common.util.AssertUtils
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadPhoto
 import com.vkmint.android.util.DownloadWorkUtils.fixStart
 import com.vkmint.android.util.DownloadWorkUtils.makeLegalFilename
@@ -495,7 +495,7 @@ open class PhotoPagerPresenter internal constructor(
                 override fun onBitmapLoaded(bitmap: Bitmap, from: LoadedFrom) {
                     val data = CameraScanActivity.decodeFromBitmap(bitmap)
                     MaterialAlertDialogBuilder(context)
-                        .setIcon(R.drawable.qr_code)
+                        .setIcon(com.vkmint.common.R.drawable.qr_code)
                         .setMessage(data)
                         .setTitle(getString(R.string.scan_qr))
                         .setPositiveButton(R.string.open) { _, _ ->

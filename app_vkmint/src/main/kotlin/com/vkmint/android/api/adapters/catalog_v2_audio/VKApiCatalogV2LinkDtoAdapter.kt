@@ -2,7 +2,7 @@ package com.vkmint.android.api.adapters.catalog_v2_audio
 
 import com.vkmint.android.api.adapters.AbsDtoAdapter
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2Link
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

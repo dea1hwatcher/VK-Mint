@@ -33,20 +33,20 @@ import com.vkmint.android.fragment.attachments.commentedit.CommentEditFragment
 import com.vkmint.android.fragment.base.PlaceSupportMvpFragment
 import com.vkmint.android.fragment.comments.CommentsAdapter.OnCommentActionListener
 import com.vkmint.android.fragment.comments.ICommentsView.ICommentContextView
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Comment
 import com.vkmint.android.model.Commented
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Sticker
 import com.vkmint.android.model.User
 import com.vkmint.android.model.menu.options.CommentsOption
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.Place
@@ -56,7 +56,7 @@ import com.vkmint.android.place.PlaceFactory.getEditCommentPlace
 import com.vkmint.android.place.PlaceFactory.getPostPreviewPlace
 import com.vkmint.android.place.PlaceFactory.getVideoPreviewPlace
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.Utils.singletonArrayList
 import com.vkmint.android.util.spots.SpotsDialog
 import com.vkmint.android.view.CommentsInputViewController
@@ -505,7 +505,7 @@ class CommentsFragment : PlaceSupportMvpFragment<CommentsPresenter, ICommentsVie
                 OptionRequest(
                     CommentsOption.copy_item_comment,
                     getString(R.string.copy_value),
-                    R.drawable.content_copy,
+                    com.vkmint.common.R.drawable.content_copy,
                     true
                 )
             )
@@ -531,7 +531,7 @@ class CommentsFragment : PlaceSupportMvpFragment<CommentsPresenter, ICommentsVie
                 OptionRequest(
                     CommentsOption.delete_item_comment,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )

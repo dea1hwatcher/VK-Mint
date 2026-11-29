@@ -34,10 +34,10 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.BaseMvpActivity
 import com.vkmint.android.activity.SendAttachmentsActivity
-import com.vkmint.android.activity.slidr.Slidr
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
-import com.vkmint.android.activity.slidr.model.SlidrPosition
+import com.vkmint.common.activity.slidr.Slidr
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import com.vkmint.android.domain.interfaces.ILikesInteractor
 import com.vkmint.android.fragment.audio.player.AudioPlayerFragment
 import com.vkmint.android.listener.ActivityFuturesListener
@@ -50,20 +50,20 @@ import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceProvider
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.HelperSimple
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.CircleCounterButton
 import com.vkmint.android.view.ExpandableSurfaceView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.lang.ref.WeakReference
 
 class ShortVideoPagerActivity : BaseMvpActivity<ShortVideoPagerPresenter, IShortVideoPagerView>(),

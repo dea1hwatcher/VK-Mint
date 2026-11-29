@@ -2,8 +2,8 @@ package com.vkmint.android.model
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.vkmint.android.readObjectInteger
-import com.vkmint.android.writeObjectInteger
+import com.vkmint.common.readObjectInteger
+import com.vkmint.common.writeObjectInteger
 
 class DraftChatPresenterMessage : Parcelable {
     var cmId: Int? = null

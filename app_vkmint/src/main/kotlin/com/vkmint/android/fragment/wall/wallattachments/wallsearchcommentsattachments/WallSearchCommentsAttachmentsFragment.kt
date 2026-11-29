@@ -23,10 +23,10 @@ import com.vkmint.android.fragment.comments.CommentsAdapter.OnCommentActionListe
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
 import com.vkmint.android.model.Comment
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.getPostPreviewPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 
 class WallSearchCommentsAttachmentsFragment :
     PlaceSupportMvpFragment<WallSearchCommentsAttachmentsPresenter, IWallSearchCommentsAttachmentsView>(),
@@ -142,7 +142,7 @@ class WallSearchCommentsAttachmentsFragment :
 
     override fun onSetLoadingStatus(isLoad: Int) {
         when (isLoad) {
-            1 -> mLoadMore?.setImageResource(R.drawable.audio_died)
+            1 -> mLoadMore?.setImageResource(com.vkmint.common.R.drawable.audio_died)
             2 -> mLoadMore?.setImageResource(R.drawable.view)
             else -> mLoadMore?.setImageResource(R.drawable.ic_arrow_down)
         }

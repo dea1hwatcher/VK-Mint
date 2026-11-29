@@ -1,5 +1,7 @@
 package com.vkmint.android.activity
 
+import com.vkmint.common.activity.NoMainActivity
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -7,8 +9,8 @@ import android.os.Bundle
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.fragment.attachments.postcreate.PostCreateFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.model.EditingPostType
 import com.vkmint.android.model.WallEditorAttrs
 import com.vkmint.android.util.Utils

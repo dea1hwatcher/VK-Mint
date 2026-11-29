@@ -35,7 +35,7 @@ class LocalPhotosAdapter(private val data: List<LocalPhoto>) :
             .load(buildUriForPicasso(Content_Local.PHOTO, photo.imageId))
             .tag(TAG)
             .memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-            .placeholder(R.drawable.background_gray)
+            .placeholder(com.vkmint.common.R.drawable.background_gray)
             .into(holder.photoImageView)
         resolveSelectionVisibility(photo, holder)
         resolveIndexText(photo, holder)

@@ -3,12 +3,12 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.api.model.VKApiPost
-import com.vkmint.android.getBoolean
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.putBoolean
-import com.vkmint.android.readTypedObjectCompat
+import com.vkmint.common.getBoolean
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.putBoolean
+import com.vkmint.common.readTypedObjectCompat
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class Post : AbsModel, Cloneable {
     var dbid = 0

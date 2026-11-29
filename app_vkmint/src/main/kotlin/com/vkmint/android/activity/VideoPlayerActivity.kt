@@ -38,12 +38,12 @@ import com.vkmint.android.Extra
 import com.vkmint.android.Includes.proxySettings
 import com.vkmint.android.R
 import com.vkmint.android.activity.SwipebleActivity.Companion.applyIntent
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrListener
-import com.vkmint.android.activity.slidr.model.SlidrPosition
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrListener
+import com.vkmint.common.activity.slidr.model.SlidrPosition
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.media.video.ExoVideoPlayer
@@ -53,8 +53,8 @@ import com.vkmint.android.model.InternalVideoSize
 import com.vkmint.android.model.Video
 import com.vkmint.android.model.VideoSize
 import dev.ragnarok.fenrir.module.FFmpegOkhttp
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.CropTransformation
 import com.vkmint.android.place.PlaceFactory
@@ -62,12 +62,12 @@ import com.vkmint.android.push.OwnerInfo
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.settings.theme.ThemesController.currentStyle
-import com.vkmint.android.toColor
-import com.vkmint.android.util.Logger
+import com.vkmint.common.toColor
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import com.vkmint.android.view.ExpandableSurfaceView
 import com.vkmint.android.view.VideoControllerView
 import kotlin.math.floor
@@ -230,7 +230,7 @@ class VideoPlayerActivity : AppCompatActivity(),
 
         setSupportActionBar(toolbar)
         if (toolbar != null) {
-            toolbar.setNavigationIcon(R.drawable.arrow_left)
+            toolbar.setNavigationIcon(com.vkmint.common.R.drawable.arrow_left)
             toolbar.setNavigationOnClickListener { finish() }
         }
         if (savedInstanceState == null) {

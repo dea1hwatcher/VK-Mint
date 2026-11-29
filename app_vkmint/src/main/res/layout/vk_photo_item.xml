@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content">
 
-        <com.vkmint.android.view.AspectRatioImageView
+        <com.vkmint.common.view.AspectRatioImageView
             android:id="@+id/imageView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -25,7 +25,7 @@
             app:aspectRatioW="1"
             app:dominantMeasurement="width" />
 
-        <com.vkmint.android.view.natives.animation.ThorVGLottieView
+        <com.vkmint.common.view.natives.animation.ThorVGLottieView
             android:id="@+id/current"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

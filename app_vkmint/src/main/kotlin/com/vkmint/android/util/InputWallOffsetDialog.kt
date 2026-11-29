@@ -9,9 +9,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.vkmint.android.R
 import com.vkmint.android.domain.Repository
-import com.vkmint.android.listener.TextWatcherAdapter
-import com.vkmint.android.orZero
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.listener.TextWatcherAdapter
+import com.vkmint.common.orZero
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayedFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 

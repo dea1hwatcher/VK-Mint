@@ -17,9 +17,9 @@ import androidx.core.graphics.createBitmap
 import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.R
 import com.vkmint.android.db.model.entity.FeedOwnersEntity
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.toColor
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppTextUtils.pluralNumerical
 
 class FeedOwnerListAdapter(private var data: List<FeedOwnersEntity>) :

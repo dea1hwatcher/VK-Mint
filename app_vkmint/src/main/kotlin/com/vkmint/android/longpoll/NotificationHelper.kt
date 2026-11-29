@@ -22,7 +22,7 @@ import com.vkmint.android.R
 import com.vkmint.android.activity.ChatActivityBubbles.Companion.forStart
 import com.vkmint.android.activity.MainActivity
 import com.vkmint.android.domain.Repository.messages
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory.withSpans
 import com.vkmint.android.longpoll.AppNotificationChannels.chatMessageChannelId
 import com.vkmint.android.longpoll.AppNotificationChannels.getChatMessageChannel
@@ -35,8 +35,8 @@ import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Peer
 import com.vkmint.android.model.PeerType
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.getChatPlace
 import com.vkmint.android.place.PlaceFactory.getExternalLinkPlace
 import com.vkmint.android.push.ChatEntryFetcher
@@ -54,9 +54,11 @@ import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.declOfNum
 import com.vkmint.android.util.Utils.makeImmutablePendingIntent
 import com.vkmint.android.util.Utils.makeMutablePendingIntent
-import com.vkmint.android.util.coroutines.CoroutinesUtils.fromScopeToMain
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.single
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.io.File
@@ -111,67 +113,43 @@ object NotificationHelper {
     @SuppressLint("CheckResult")
     fun notifyNewMessage(context: Context, accountId: Long, message: Message) {
         if (Settings.get().main().isDisable_notifications) return
-        ChatEntryFetcher.getRx(context, accountId, accountId)
-            .fromScopeToMain(NotificationScheduler.INSTANCE, { account ->
-                ChatEntryFetcher.getRx(context, accountId, message.peerId)
-                    .fromScopeToMain(
-                        NotificationScheduler.INSTANCE,
-                        { info ->
-                            if (Settings.get().main().isLoad_history_notif) {
-                                messages.getPeerMessages(
-                                    accountId = accountId,
-                                    peerId = message.peerId,
-                                    count = 10,
-                                    offset = 1,
-                                    startCmId = null,
-                                    excludeStartMessage = false,
-                                    cacheData = false,
-                                    rev = false
-                                )
-                                    .fromScopeToMain(
-                                        NotificationScheduler.INSTANCE,
-                                        {
-                                            doShowNotification(
-                                                accountId,
-                                                context,
-                                                account,
-                                                info,
-                                                message,
-                                                it
-                                            )
-                                        }) {
-                                        doShowNotification(
-                                            accountId,
-                                            context,
-                                            account,
-                                            info,
-                                            message,
-                                            null
-                                        )
-                                    }
-                            } else {
-                                doShowNotification(accountId, context, account, info, message, null)
-                            }
-                        }) {
-                        doShowNotification(
-                            accountId,
-                            context,
-                            account,
-                            onErrorChat(context),
-                            message,
-                            null
-                        )
-                    }
-            }) {
-                doShowNotification(
-                    accountId,
-                    context,
-                    onErrorChat(context),
-                    onErrorChat(context),
-                    message,
-                    null
-                )
+        NotificationScheduler.INSTANCE.launch {
+            val account = try {
+                ChatEntryFetcher.getRx(context, accountId, accountId).single()
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                onErrorChat(context)
             }
+            val info = try {
+                ChatEntryFetcher.getRx(context, accountId, message.peerId).single()
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                onErrorChat(context)
+            }
+            val history = if (Settings.get().main().isLoad_history_notif) {
+                try {
+                    messages.getPeerMessages(
+                        accountId = accountId,
+                        peerId = message.peerId,
+                        count = 10,
+                        offset = 1,
+                        startCmId = null,
+                        excludeStartMessage = false,
+                        cacheData = false,
+                        rev = false
+                    ).single()
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Throwable) {
+                    null
+                }
+            } else {
+                null
+            }
+            doShowNotification(accountId, context, account, info, message, history)
+        }
     }
 
     private fun onErrorChat(context: Context): DialogInfo {
@@ -181,7 +159,7 @@ object NotificationHelper {
         return ret
     }
 
-    private fun doShowNotification(
+    private suspend fun doShowNotification(
         accountId: Long, context: Context, account: DialogInfo,
         info: DialogInfo, message: Message, history: List<Message>?
     ) {
@@ -257,7 +235,7 @@ object NotificationHelper {
         return withSpans(text, owners = true, topics = false, listener = null)
     }
 
-    private fun makeMedia(
+    private suspend fun makeMedia(
         context: Context,
         msgs: NotificationCompat.MessagingStyle,
         message: Message,
@@ -314,7 +292,7 @@ object NotificationHelper {
     }
 
     @SuppressLint("CheckResult")
-    private fun showNotification(
+    private suspend fun showNotification(
         context: Context,
         accountId: Long,
         peer: Peer,
@@ -543,7 +521,7 @@ object NotificationHelper {
         //}
     }
 
-    private fun doDownloadDataNotification(
+    private suspend fun doDownloadDataNotification(
         mContext: Context,
         url: String?,
         prefix: String
@@ -559,9 +537,11 @@ object NotificationHelper {
             if (!file.exists()) {
                 if (url.isNullOrEmpty()) throw Exception(mContext.getString(R.string.null_image_link))
 
-                runBlocking(NotificationScheduler.INSTANCE.coroutineContext) {
+                withContext(Dispatchers.IO) {
                     try {
                         Utils.downloadTaskFlow(file, url, Constants.GIF_TIMEOUT).single()
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         if (Constants.IS_DEBUG) {
                             e.printStackTrace()

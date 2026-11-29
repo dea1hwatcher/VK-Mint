@@ -8,11 +8,11 @@ import com.vkmint.android.Extra
 import com.vkmint.android.Includes
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.Repository.messages
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.Message
 import com.vkmint.android.model.SaveMessageBuilder
 import com.vkmint.android.util.AppPerms
-import com.vkmint.android.util.IntentService
+import com.vkmint.common.util.IntentService
 import com.vkmint.android.util.coroutines.CoroutinesUtils.syncSingleSafe
 import java.io.File
 

@@ -37,7 +37,6 @@ class SnowfallView : View {
     private var snowflakesFadingEnabled: Boolean = DEFAULT_SNOWFLAKES_FADING_ENABLED
     private var snowflakesAlreadyFalling: Boolean = DEFAULT_SNOWFLAKES_ALREADY_FALLING
 
-    private lateinit var updateSnowflakesThread: UpdateSnowflakesThread
     private var snowflakes: Array<Snowflake>? = null
 
     constructor(context: Context) : super(context) {
@@ -124,13 +123,8 @@ class SnowfallView : View {
         }
     }
 
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        updateSnowflakesThread = UpdateSnowflakesThread()
-    }
-
     override fun onDetachedFromWindow() {
-        updateSnowflakesThread.quit()
+        removeCallbacks(null)
         super.onDetachedFromWindow()
     }
 
@@ -140,7 +134,7 @@ class SnowfallView : View {
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        snowflakes = createSnowflakes()
+        snowflakes = if (w > 0 && h > 0) createSnowflakes() else null
     }
 
     override fun onVisibilityChanged(changedView: View, visibility: Int) {
@@ -155,11 +149,24 @@ class SnowfallView : View {
         if (isInEditMode) {
             return
         }
-        val fallingSnowflakes = snowflakes?.filter { it.isStillFalling() }
-        if (fallingSnowflakes?.isNotEmpty() == true) {
-            fallingSnowflakes.forEach { it.draw(canvas) }
-            if (ValueAnimator.areAnimatorsEnabled()) {
-                updateSnowflakes()
+        val currentSnowflakes = snowflakes ?: run {
+            visibility = GONE
+            return
+        }
+        val animatorsEnabled = ValueAnimator.areAnimatorsEnabled()
+        var anyFalling = false
+        for (snowflake in currentSnowflakes) {
+            if (snowflake.isStillFalling()) {
+                snowflake.draw(canvas)
+                if (animatorsEnabled) {
+                    snowflake.update()
+                }
+                anyFalling = true
+            }
+        }
+        if (anyFalling) {
+            if (animatorsEnabled) {
+                postInvalidateOnAnimation()
             }
         } else {
             visibility = GONE
@@ -190,23 +197,5 @@ class SnowfallView : View {
             alreadyFalling = snowflakesAlreadyFalling
         )
         return Array(snowflakesNum) { Snowflake(snowflakeParams) }
-    }
-
-    private fun updateSnowflakes() {
-        val fallingSnowflakes = snowflakes?.filter { it.isStillFalling() }
-        if (fallingSnowflakes?.isNotEmpty() == true) {
-            updateSnowflakesThread.handler.post {
-                fallingSnowflakes.forEach { it.update() }
-                postInvalidateOnAnimation()
-            }
-        }
-    }
-
-    private class UpdateSnowflakesThread : HandlerThread("SnowflakesComputations") {
-        val handler by lazy { Handler(looper) }
-
-        init {
-            start()
-        }
     }
 }

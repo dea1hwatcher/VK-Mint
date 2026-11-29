@@ -1,8 +1,8 @@
 package com.vkmint.android.longpoll
 
 import com.vkmint.android.api.model.longpoll.AddMessageUpdate
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 
 class FullAndNonFullUpdates {
     var fullMessages: MutableList<AddMessageUpdate>? = null

@@ -67,8 +67,8 @@ import com.vkmint.android.domain.mappers.Model2Entity.buildDialog
 import com.vkmint.android.domain.mappers.Model2Entity.buildMessageEntity
 import com.vkmint.android.exception.NotFoundException
 import com.vkmint.android.exception.UploadNotResolvedException
-import com.vkmint.android.kJson
-import com.vkmint.android.kJsonNotPretty
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonNotPretty
 import com.vkmint.android.longpoll.NotificationHelper.tryCancelNotificationForPeer
 import com.vkmint.android.model.AbsModel
 import com.vkmint.android.model.AppChatUser
@@ -98,11 +98,11 @@ import com.vkmint.android.model.User
 import com.vkmint.android.model.criteria.DialogsCriteria
 import com.vkmint.android.model.criteria.MessagesCriteria
 import dev.ragnarok.fenrir.module.encoder.AudioRecorderNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.push.OwnerInfo
 import com.vkmint.android.push.OwnerInfo.Companion.getRx
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.upload.IUploadManager
 import com.vkmint.android.upload.Method
@@ -119,8 +119,9 @@ import com.vkmint.android.util.Utils.safeCountOf
 import com.vkmint.android.util.Utils.safelyClose
 import com.vkmint.android.util.VKOwnIds
 import com.vkmint.android.util.WeakMainLooperHandler
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.andThen
+import com.vkmint.android.util.coroutines.CoroutinesUtils.coroutineExceptionHandlerEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.createPublishSubject
 import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
 import com.vkmint.android.util.coroutines.CoroutinesUtils.emptyTaskFlow
@@ -132,8 +133,9 @@ import com.vkmint.android.util.coroutines.CoroutinesUtils.myEmit
 import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toFlowThrowable
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
@@ -171,7 +173,11 @@ class MessagesRepository(
     private val sendErrorsPublisher = createPublishSubject<Throwable>()
     private val compositeJob = CompositeJob()
     private val senderScheduler =
-        CoroutineScope(Executors.newSingleThreadExecutor().asCoroutineDispatcher())
+        CoroutineScope(
+            SupervisorJob() +
+                Executors.newSingleThreadExecutor().asCoroutineDispatcher() +
+                coroutineExceptionHandlerEmpty
+        )
     private val handler = InternalHandler(this)
     private var nowSending = false
 

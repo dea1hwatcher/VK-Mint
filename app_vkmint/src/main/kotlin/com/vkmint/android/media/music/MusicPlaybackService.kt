@@ -51,24 +51,25 @@ import com.vkmint.android.R
 import com.vkmint.android.UserAgentTool
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IAudioInteractor
-import com.vkmint.android.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
 import com.vkmint.android.longpoll.AppNotificationChannels
 import com.vkmint.android.model.Audio
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.DownloadWorkUtils.GetLocalTrackLink
 import com.vkmint.android.util.DownloadWorkUtils.TrackIsDownloaded
-import com.vkmint.android.util.Logger
+import com.vkmint.common.util.Logger
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.andThen
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import kotlin.random.Random
@@ -84,8 +85,9 @@ class MusicPlaybackService : MediaSessionService() {
     private lateinit var customCommands: List<CommandButton>
     private var shutdownDelayedDisposable = CancelableJob()
 
+    private val monoExecutor = Executors.newSingleThreadExecutor()
     private val MONO_SCHEDULER =
-        CoroutineScope(Executors.newSingleThreadExecutor().asCoroutineDispatcher())
+        CoroutineScope(monoExecutor.asCoroutineDispatcher())
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession =
         mediaSession
@@ -259,7 +261,7 @@ class MusicPlaybackService : MediaSessionService() {
                 .setNotificationId(
                     NotificationHelper.VKMINT_MUSIC_SERVICE
                 ).build().apply {
-                    setSmallIcon(R.drawable.song)
+                    setSmallIcon(com.vkmint.common.R.drawable.song)
                 }
         )
         addSession(mediaSession)
@@ -267,7 +269,7 @@ class MusicPlaybackService : MediaSessionService() {
         customCommands =
             listOf(
                 CommandButton.Builder(CommandButton.ICON_UNDEFINED)
-                    .setCustomIconResId(R.drawable.close)
+                    .setCustomIconResId(com.vkmint.common.R.drawable.close)
                     .setDisplayName(getString(R.string.close))
                     .setSessionCommand(SessionCommand(CUSTOM_COMMAND_CLOSE, Bundle.EMPTY))
                     .build(),
@@ -298,6 +300,8 @@ class MusicPlaybackService : MediaSessionService() {
     override fun onDestroy() {
         if (Constants.IS_DEBUG) Logger.d(TAG, "Destroying service")
         shutdownDelayedDisposable.cancel()
+        MONO_SCHEDULER.cancel()
+        monoExecutor.shutdownNow()
         super.onDestroy()
         mediaSession.release()
         musicPlayer.release()

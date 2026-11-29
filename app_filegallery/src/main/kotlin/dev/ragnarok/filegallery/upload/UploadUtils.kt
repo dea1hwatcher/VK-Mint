@@ -6,7 +6,7 @@ import android.net.Uri
 import android.provider.MediaStore
 import androidx.core.graphics.scale
 import androidx.core.net.toUri
-import dev.ragnarok.filegallery.getString
+import com.vkmint.common.getString
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -50,14 +50,11 @@ object UploadUtils {
                 fileName = uri.lastPathSegment
             } else if (scheme == "content") {
                 val proj = arrayOf(MediaStore.MediaColumns.DISPLAY_NAME)
-                val cursor = context.contentResolver.query(uri, proj, null, null, null)
-                if (cursor != null && cursor.count != 0) {
-                    val columnIndex =
-                        MediaStore.MediaColumns.DISPLAY_NAME
-                    cursor.moveToFirst()
-                    fileName = cursor.getString(columnIndex)
+                context.contentResolver.query(uri, proj, null, null, null)?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        fileName = cursor.getString(MediaStore.MediaColumns.DISPLAY_NAME)
+                    }
                 }
-                cursor?.close()
             }
         } catch (_: Exception) {
         }

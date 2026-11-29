@@ -22,7 +22,7 @@ import com.vkmint.android.model.User
 import com.vkmint.android.model.UsersPart
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.view.MySearchView
+import com.vkmint.common.view.MySearchView
 
 class AllFriendsFragment : BaseMvpFragment<AllFriendsPresenter, IAllFriendsView>(),
     FriendsRecycleAdapter.Listener, IAllFriendsView {
@@ -51,7 +51,7 @@ class AllFriendsFragment : BaseMvpFragment<AllFriendsPresenter, IAllFriendsView>
         })
         val mySearchView: MySearchView = root.findViewById(R.id.searchview)
         mySearchView.setRightButtonVisibility(false)
-        mySearchView.setLeftIcon(R.drawable.magnify)
+        mySearchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView.setOnQueryTextListener(object : MySearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 presenter?.fireSearchRequestChanged(

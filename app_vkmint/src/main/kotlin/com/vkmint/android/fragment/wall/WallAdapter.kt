@@ -22,8 +22,8 @@ import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.Post
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppTextUtils

@@ -200,5 +200,4 @@ dependencies {
             replacedBy("com.google.guava:guava", "listenablefuture is part of guava")
         }
     }
-    //coreLibraryDesugaring(libs.desugarjdklibs)
 }

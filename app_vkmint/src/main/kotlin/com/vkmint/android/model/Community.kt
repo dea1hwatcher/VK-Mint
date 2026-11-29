@@ -4,9 +4,9 @@ import android.os.Parcel
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.vkmint.common.CheckDonate
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.putBoolean
+import com.vkmint.common.putBoolean
 import com.vkmint.android.util.Utils.firstNonEmptyString
 import com.vkmint.android.util.Utils.isValueAssigned
 import kotlinx.serialization.SerialName

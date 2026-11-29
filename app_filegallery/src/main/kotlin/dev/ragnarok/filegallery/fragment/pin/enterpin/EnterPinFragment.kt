@@ -17,11 +17,11 @@ import dev.ragnarok.filegallery.Constants
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
-import dev.ragnarok.filegallery.getParcelableExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
 import dev.ragnarok.filegallery.model.FileItem
 import dev.ragnarok.filegallery.settings.Settings
-import dev.ragnarok.filegallery.view.KeyboardView
-import dev.ragnarok.filegallery.view.KeyboardView.OnKeyboardClickListener
+import com.vkmint.common.view.KeyboardView
+import com.vkmint.common.view.KeyboardView.OnKeyboardClickListener
 
 class EnterPinFragment : BaseMvpFragment<EnterPinPresenter, IEnterPinView>(), IEnterPinView,
     OnKeyboardClickListener {
@@ -114,7 +114,7 @@ class EnterPinFragment : BaseMvpFragment<EnterPinPresenter, IEnterPinView>(), IE
 
     override fun displayErrorAnimation() {
         if (mValuesRoot != null) {
-            val animation = AnimationUtils.loadAnimation(requireActivity(), R.anim.anim_invalid_pin)
+            val animation = AnimationUtils.loadAnimation(requireActivity(), com.vkmint.common.R.anim.anim_invalid_pin)
             mValuesRoot?.startAnimation(animation)
         }
     }

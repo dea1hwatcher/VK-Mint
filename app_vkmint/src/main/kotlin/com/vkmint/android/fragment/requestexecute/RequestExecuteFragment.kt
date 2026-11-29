@@ -16,7 +16,7 @@ import com.vkmint.android.activity.ActivityUtils.hideSoftKeyboard
 import com.vkmint.android.activity.ActivityUtils.supportToolbarFor
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.listener.OnSectionResumeCallback
-import com.vkmint.android.listener.TextWatcherAdapter
+import com.vkmint.common.listener.TextWatcherAdapter
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 
 class RequestExecuteFragment : BaseMvpFragment<RequestExecutePresenter, IRequestExecuteView>(),

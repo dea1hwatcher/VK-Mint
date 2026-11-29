@@ -17,7 +17,7 @@ import com.vkmint.android.UserAgentTool
 import com.vkmint.android.media.video.IVideoPlayer.IUpdatePlayListener
 import com.vkmint.android.model.InternalVideoSize
 import com.vkmint.android.model.ProxyConfig
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.util.Utils.getExoPlayerFactory
 import com.vkmint.android.util.Utils.makeMediaItem
 import java.lang.ref.WeakReference

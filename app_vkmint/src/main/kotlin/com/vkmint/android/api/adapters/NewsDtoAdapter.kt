@@ -6,9 +6,9 @@ import com.vkmint.android.api.model.VKApiNews
 import com.vkmint.android.api.model.VKApiPhoto
 import com.vkmint.android.api.model.VKApiPost
 import com.vkmint.android.api.model.VKApiVideo
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

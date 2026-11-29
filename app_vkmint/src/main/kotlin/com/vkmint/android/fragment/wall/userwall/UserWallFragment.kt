@@ -31,8 +31,8 @@ import com.vkmint.android.activity.PhotosActivity
 import com.vkmint.android.activity.SelectionUtils.addSelectionProfileSupport
 import com.vkmint.android.fragment.base.horizontal.HorizontalOptionsAdapter
 import com.vkmint.android.fragment.wall.AbsWallFragment
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.FriendsCounters
 import com.vkmint.android.model.LocalPhoto
 import com.vkmint.android.model.Owner
@@ -41,7 +41,7 @@ import com.vkmint.android.model.PostFilter
 import com.vkmint.android.model.User
 import com.vkmint.android.model.UserDetails
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.picasso.transforms.BlurTransformation
 import com.vkmint.android.picasso.transforms.MonochromeTransformation
@@ -54,7 +54,7 @@ import com.vkmint.android.place.PlaceFactory.getUserDetailsPlace
 import com.vkmint.android.settings.AvatarStyle
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.InputTextDialog
 import com.vkmint.android.util.UserInfoResolveUtil
 import com.vkmint.android.util.Utils
@@ -65,7 +65,7 @@ import com.vkmint.android.util.ViewUtils.getOnlineIcon
 import com.vkmint.android.view.LinkHelperTextView
 import com.vkmint.android.view.OnlineView
 import com.vkmint.android.view.ProfileCoverDrawable
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.io.File
 
 class UserWallFragment : AbsWallFragment<IUserWallView, UserWallPresenter>(), IUserWallView {
@@ -120,7 +120,7 @@ class UserWallFragment : AbsWallFragment<IUserWallView, UserWallPresenter>(), IU
         }
         mHeaderHolder?.tvLastSeen?.text =
             UserInfoResolveUtil.getUserActivityLine(requireActivity(), user, true)
-        if (!user.canWritePrivateMessage) mHeaderHolder?.btnMessage?.setIconResource(R.drawable.close) else mHeaderHolder?.btnMessage?.setIconResource(
+        if (!user.canWritePrivateMessage) mHeaderHolder?.btnMessage?.setIconResource(com.vkmint.common.R.drawable.close) else mHeaderHolder?.btnMessage?.setIconResource(
             R.drawable.email
         )
         val screenName = if (user.domain.nonNullNoEmpty()) "@" + user.domain else null
@@ -212,7 +212,7 @@ class UserWallFragment : AbsWallFragment<IUserWallView, UserWallPresenter>(), IU
                 mHeaderHolder?.blacklisted?.fromRes(com.vkmint.common.R.raw.skull)
                 mHeaderHolder?.blacklisted?.startAnimation()
             } else {
-                mHeaderHolder?.blacklisted?.setImageResource(R.drawable.audio_died)
+                mHeaderHolder?.blacklisted?.setImageResource(com.vkmint.common.R.drawable.audio_died)
                 mHeaderHolder?.blacklisted?.setColorFilter("#AAFF0000".toColor())
             }
         } else {

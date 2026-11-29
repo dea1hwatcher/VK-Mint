@@ -10,7 +10,7 @@ import com.vkmint.android.R
 import com.vkmint.android.fragment.base.RecyclerBindableAdapter
 import com.vkmint.android.model.Document
 import com.vkmint.android.model.PhotoSize
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.Utils

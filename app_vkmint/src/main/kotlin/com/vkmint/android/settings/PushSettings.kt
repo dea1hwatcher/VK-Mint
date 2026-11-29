@@ -3,8 +3,8 @@ package com.vkmint.android.settings
 import android.content.Context
 import androidx.core.content.edit
 import de.maxr1998.modernpreferences.PreferenceScreen.Companion.getPreferences
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.settings.ISettings.IPushSettings
 
 internal class PushSettings(context: Context) : IPushSettings {

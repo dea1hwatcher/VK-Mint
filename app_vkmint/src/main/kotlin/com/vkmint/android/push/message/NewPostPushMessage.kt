@@ -18,7 +18,7 @@ import com.vkmint.android.push.NotificationScheduler.INSTANCE
 import com.vkmint.android.push.OwnerInfo.Companion.getRx
 import com.vkmint.android.settings.theme.ThemesController.toastColor
 import com.vkmint.android.util.AppPerms
-import com.vkmint.android.util.Logger.wtf
+import com.vkmint.common.util.Logger.wtf
 import com.vkmint.android.util.Utils.makeImmutablePendingIntent
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromScopeToMain
 

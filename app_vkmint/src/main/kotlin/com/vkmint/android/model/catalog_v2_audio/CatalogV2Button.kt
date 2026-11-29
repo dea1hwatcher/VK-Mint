@@ -3,8 +3,8 @@ package com.vkmint.android.model.catalog_v2_audio
 import android.os.Parcel
 import android.os.Parcelable
 import com.vkmint.android.api.model.catalog_v2_audio.VKApiCatalogV2Button
-import com.vkmint.android.readTypedObjectCompat
-import com.vkmint.android.writeTypedObjectCompat
+import com.vkmint.common.readTypedObjectCompat
+import com.vkmint.common.writeTypedObjectCompat
 
 class CatalogV2Button : Parcelable {
     var action: CatalogV2Action? = null

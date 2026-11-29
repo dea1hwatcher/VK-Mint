@@ -10,7 +10,7 @@ import com.vkmint.android.db.column.NotificationsColumns
 import com.vkmint.android.db.interfaces.IFeedbackStorage
 import com.vkmint.android.db.model.entity.OwnerEntities
 import com.vkmint.android.db.model.entity.feedback.FeedbackEntity
-import com.vkmint.android.getBlob
+import com.vkmint.common.getBlob
 import com.vkmint.android.model.FeedbackVKOfficial
 import com.vkmint.android.model.criteria.NotificationsCriteria
 import com.vkmint.android.util.Utils.safeCountOf
@@ -89,15 +89,14 @@ internal class FeedbackStorage(context: AppStorages) : AbsStorage(context), IFee
                 )
             }
             val dtos: MutableList<FeedbackEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    val dto = mapDto(cursor)
+                    val dto = mapDto(c)
                     dtos.add(dto)
                 }
-                cursor.close()
             }
             emit(dtos)
         }
@@ -175,15 +174,14 @@ internal class FeedbackStorage(context: AppStorages) : AbsStorage(context), IFee
                 )
             }
             val dtos: MutableList<FeedbackVKOfficial> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    val dto = mapDtoOfficial(cursor)
+                    val dto = mapDtoOfficial(c)
                     dtos.add(dto)
                 }
-                cursor.close()
             }
             emit(dtos)
         }

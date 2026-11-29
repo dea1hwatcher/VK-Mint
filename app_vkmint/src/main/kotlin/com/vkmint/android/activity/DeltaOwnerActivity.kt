@@ -22,18 +22,18 @@ import com.google.android.material.tabs.TabLayoutMediator
 import com.vkmint.android.Extra
 import com.vkmint.android.Includes
 import com.vkmint.android.R
-import com.vkmint.android.activity.slidr.Slidr.attach
-import com.vkmint.android.activity.slidr.model.SlidrConfig
-import com.vkmint.android.activity.slidr.model.SlidrPosition
+import com.vkmint.common.activity.slidr.Slidr.attach
+import com.vkmint.common.activity.slidr.model.SlidrConfig
+import com.vkmint.common.activity.slidr.model.SlidrPosition
 import com.vkmint.android.fragment.absownerslist.OwnersAdapter
-import com.vkmint.android.getParcelableCompat
-import com.vkmint.android.kJson
-import com.vkmint.android.kJsonPretty
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonPretty
 import com.vkmint.android.listener.ActivityFuturesListener
 import com.vkmint.android.model.DeltaOwner
 import com.vkmint.android.model.Owner
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.picasso.transforms.RoundTransformation
 import com.vkmint.android.place.Place
@@ -46,9 +46,9 @@ import com.vkmint.android.settings.theme.ThemesController
 import com.vkmint.android.util.AppTextUtils.getDateFromUnixTime
 import com.vkmint.android.util.DownloadWorkUtils
 import com.vkmint.android.util.Utils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import kotlinx.serialization.json.decodeFromBufferedSource
 import okio.buffer
 import okio.source
@@ -291,7 +291,7 @@ class DeltaOwnerActivity : AppCompatActivity(), PlaceProvider, ActivityFuturesLi
     }
 
     private fun resolveToolbarNavigationIcon() {
-        mToolbar?.setNavigationIcon(R.drawable.close)
+        mToolbar?.setNavigationIcon(com.vkmint.common.R.drawable.close)
         mToolbar?.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
 

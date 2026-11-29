@@ -12,7 +12,7 @@
                 app:liftOnScroll="true"
         app:liftOnScrollColor="?colorSurfaceContainer">
 
-        <com.vkmint.android.view.MySearchView
+        <com.vkmint.common.view.MySearchView
             android:id="@+id/searchview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

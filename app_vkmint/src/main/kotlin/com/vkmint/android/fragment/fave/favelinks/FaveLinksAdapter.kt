@@ -15,11 +15,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.vkmint.android.Constants
 import com.vkmint.android.R
 import com.vkmint.android.model.FaveLink
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 
 class FaveLinksAdapter(private var data: List<FaveLink>) :
     RecyclerView.Adapter<FaveLinksAdapter.Holder>() {

@@ -52,7 +52,7 @@
             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
             android:textSize="14sp" />
 
-        <dev.ragnarok.filegallery.view.CustomSeekBar
+        <com.vkmint.common.view.CustomSeekBar
             android:id="@+id/seek_player_pos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

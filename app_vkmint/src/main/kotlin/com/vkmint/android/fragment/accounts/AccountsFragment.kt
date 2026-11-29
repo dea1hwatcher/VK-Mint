@@ -49,26 +49,26 @@ import com.vkmint.android.activity.ProxyManagerActivity
 import com.vkmint.android.api.Auth.scope
 import com.vkmint.android.dialog.directauth.DirectAuthIdVKDialog
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.kJson
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.kJson
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Account
 import com.vkmint.android.model.SaveAccount
 import dev.ragnarok.fenrir.module.FenrirNative
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory
 import com.vkmint.android.place.PlaceFactory.getPreferencesPlace
 import com.vkmint.android.settings.Settings
 import com.vkmint.android.util.AppPerms.hasReadStoragePermission
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.isHiddenAccount
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
 import kotlin.math.max
 
 class AccountsFragment : BaseMvpFragment<AccountsPresenter, IAccountsView>(), IAccountsView,
@@ -488,7 +488,7 @@ class AccountsFragment : BaseMvpFragment<AccountsPresenter, IAccountsView>(), IA
                 OptionRequest(
                     0,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )
@@ -496,7 +496,7 @@ class AccountsFragment : BaseMvpFragment<AccountsPresenter, IAccountsView>(), IA
                 OptionRequest(
                     1,
                     getString(R.string.add_to_home_screen),
-                    R.drawable.plus,
+                    com.vkmint.common.R.drawable.plus,
                     false
                 )
             )
@@ -515,7 +515,7 @@ class AccountsFragment : BaseMvpFragment<AccountsPresenter, IAccountsView>(), IA
                     OptionRequest(
                         5,
                         getString(R.string.exchange_token),
-                        R.drawable.save,
+                        com.vkmint.common.R.drawable.save,
                         true
                     )
                 )
@@ -536,7 +536,7 @@ class AccountsFragment : BaseMvpFragment<AccountsPresenter, IAccountsView>(), IA
                 OptionRequest(
                     0,
                     getString(R.string.delete),
-                    R.drawable.ic_outline_delete,
+                    com.vkmint.common.R.drawable.ic_outline_delete,
                     true
                 )
             )

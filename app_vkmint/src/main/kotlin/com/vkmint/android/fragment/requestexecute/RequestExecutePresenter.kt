@@ -11,8 +11,8 @@ import com.vkmint.android.R
 import com.vkmint.android.api.Apis.get
 import com.vkmint.android.api.interfaces.INetworker
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.isMsgPack
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.isMsgPack
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.DownloadWorkUtils.makeLegalFilename
 import com.vkmint.android.util.Utils

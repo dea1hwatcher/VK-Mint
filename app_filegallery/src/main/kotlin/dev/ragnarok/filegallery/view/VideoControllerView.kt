@@ -1,5 +1,7 @@
 package dev.ragnarok.filegallery.view
 
+import com.vkmint.common.view.CustomSeekBar
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
@@ -16,7 +18,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.util.Utils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
 import dev.ragnarok.filegallery.view.media.MaterialPlayPauseFab

@@ -28,7 +28,7 @@ import com.vkmint.android.db.model.AttachmentsTypes
 import com.vkmint.android.fragment.base.AttachmentsHolder.Companion.forCopyPost
 import com.vkmint.android.fragment.base.holder.IdentificableHolder
 import com.vkmint.android.fragment.base.holder.SharedHolders
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.link.LinkHelper
 import com.vkmint.android.link.internal.OwnerLinkSpanFactory
 import com.vkmint.android.model.Article
@@ -57,8 +57,8 @@ import com.vkmint.android.model.Video
 import com.vkmint.android.model.VoiceMessage
 import com.vkmint.android.model.WallReply
 import com.vkmint.android.model.WikiPage
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.picasso.PicassoInstance.Companion.with
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
@@ -67,11 +67,11 @@ import com.vkmint.android.util.AppTextUtils
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadVoice
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.displayAvatar
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.CustomToast
 import com.vkmint.android.view.LinkHelperTextView
 import com.vkmint.android.view.PhotosViewHelper
 import com.vkmint.android.view.WaveFormView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.lang.ref.WeakReference
 import kotlin.math.abs
 
@@ -227,7 +227,7 @@ class AttachmentsViewBinder(
         anim: Boolean,
         speed: Boolean
     ) {
-        @DrawableRes val icon = if (play && !paused) R.drawable.pause else R.drawable.play
+        @DrawableRes val icon = if (play && !paused) R.drawable.pause else com.vkmint.common.R.drawable.play
         holder.mButtonPlay.setImageResource(icon)
         holder.mWaveFormView.setDuration(duration)
         holder.mWaveFormView.setCurrentActiveProgress(if (play) progress else 1.0f, anim)
@@ -746,7 +746,7 @@ class AttachmentsViewBinder(
                 } else {
                     ivType.visibility = View.VISIBLE
                     ivPhotoT.visibility = View.GONE
-                    ivType.setImageResource(R.drawable.file)
+                    ivType.setImageResource(com.vkmint.common.R.drawable.file)
                 }
 
                 AttachmentsTypes.GRAFFITI -> {
@@ -765,7 +765,7 @@ class AttachmentsViewBinder(
                     ivType.visibility = View.VISIBLE
                     ivPhotoT.visibility = View.VISIBLE
                     displayAvatar(ivPhotoT, null, imageUrl, Constants.PICASSO_TAG)
-                    ivType.setImageResource(R.drawable.audio_player)
+                    ivType.setImageResource(com.vkmint.common.R.drawable.audio_player)
                 } else {
                     ivPhotoT.visibility = View.GONE
                 }

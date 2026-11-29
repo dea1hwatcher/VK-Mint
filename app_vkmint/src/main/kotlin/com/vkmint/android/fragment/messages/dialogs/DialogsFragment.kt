@@ -38,13 +38,13 @@ import com.vkmint.android.fragment.messages.dialogs.IDialogsView.IContextView
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.criteria.DialogsSearchCriteria
 import com.vkmint.android.fragment.search.criteria.MessageSearchCriteria
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableExtraCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableExtraCompat
 import com.vkmint.android.listener.EndlessRecyclerOnScrollListener
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Dialog
 import com.vkmint.android.model.Owner
 import com.vkmint.android.model.Peer
@@ -62,10 +62,10 @@ import com.vkmint.android.util.HelperSimple
 import com.vkmint.android.util.HelperSimple.NOTIFICATION_PERMISSION
 import com.vkmint.android.util.HelperSimple.needHelp
 import com.vkmint.android.util.InputTextDialog
-import com.vkmint.android.util.MessagesReplyItemCallback
+import com.vkmint.common.util.MessagesReplyItemCallback
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.ViewUtils.setupSwipeRefreshLayoutWithCurrentTheme
-import com.vkmint.android.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomSnackbars
 import com.vkmint.android.view.UpEditFab
 import com.vkmint.android.view.navigation.AbsNavigationView
 
@@ -273,7 +273,7 @@ class DialogsFragment : BaseMvpFragment<DialogsPresenter, IDialogsView>(), IDial
         val setPin = getString(R.string.pin)
         val setUnPin = getString(R.string.unpin)
         if (contextView.pCanDelete) {
-            menus.add(OptionRequest(1, delete, R.drawable.ic_outline_delete, true))
+            menus.add(OptionRequest(1, delete, com.vkmint.common.R.drawable.ic_outline_delete, true))
         }
         menus.add(
             OptionRequest(
@@ -304,7 +304,7 @@ class DialogsFragment : BaseMvpFragment<DialogsPresenter, IDialogsView>(), IDial
             }
         }
         if (contextView.pCanAddToShortcuts && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-            menus.add(OptionRequest(5, addToShortcuts, R.drawable.about_writed, false))
+            menus.add(OptionRequest(5, addToShortcuts, com.vkmint.common.R.drawable.about_writed, false))
         }
         if (!contextView.pIsHidden) {
             menus.add(OptionRequest(6, setHide, R.drawable.offline, true))

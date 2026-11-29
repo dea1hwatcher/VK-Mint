@@ -16,8 +16,8 @@ import dev.ragnarok.filegallery.fragment.base.core.IMvpView
 import dev.ragnarok.filegallery.util.ErrorLocalizer.localizeThrowable
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.ViewUtils
-import dev.ragnarok.filegallery.util.toast.AbsCustomToast
-import dev.ragnarok.filegallery.util.toast.CustomToast
+import com.vkmint.common.util.toast.AbsCustomToast
+import com.vkmint.common.util.toast.CustomToast
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 

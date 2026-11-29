@@ -6,7 +6,7 @@ import com.vkmint.android.domain.interfaces.IOwnersRepository
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
 import com.vkmint.android.model.BirthDay
 import com.vkmint.android.model.User
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import java.util.Calendar
 

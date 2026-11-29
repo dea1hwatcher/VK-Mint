@@ -9,10 +9,10 @@ import com.vkmint.android.R
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IAccountsInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.kJson
-import com.vkmint.android.kJsonPretty
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonPretty
 import com.vkmint.android.model.ContactConversation
-import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.common.trimmedNonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 import kotlinx.serialization.builtins.ListSerializer

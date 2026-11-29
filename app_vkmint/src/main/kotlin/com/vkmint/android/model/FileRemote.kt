@@ -3,9 +3,9 @@ package com.vkmint.android.model
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.annotation.Keep
-import com.vkmint.android.getBoolean
+import com.vkmint.common.getBoolean
 import dev.ragnarok.fenrir.module.parcel.ParcelNative
-import com.vkmint.android.putBoolean
+import com.vkmint.common.putBoolean
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

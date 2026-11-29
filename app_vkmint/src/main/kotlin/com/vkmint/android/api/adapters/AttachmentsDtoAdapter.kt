@@ -27,8 +27,8 @@ import com.vkmint.android.api.model.VKApiVideo
 import com.vkmint.android.api.model.VKApiWallReply
 import com.vkmint.android.api.model.VKApiWikiPage
 import com.vkmint.android.api.model.interfaces.VKApiAttachment
-import com.vkmint.android.kJson
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.kJson
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject

@@ -16,8 +16,8 @@ import com.vkmint.android.activity.selectprofiles.SelectProfilesActivity.Compani
 import com.vkmint.android.fragment.base.BaseMvpFragment
 import com.vkmint.android.fragment.search.SearchContentType
 import com.vkmint.android.fragment.search.criteria.PeopleSearchCriteria
-import com.vkmint.android.getParcelableArrayListExtraCompat
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableArrayListExtraCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.Manager
 import com.vkmint.android.model.Owner

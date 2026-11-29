@@ -1,7 +1,7 @@
 package com.vkmint.android.fragment.base
 
 import androidx.fragment.app.Fragment
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import kotlinx.coroutines.Job
 
 open class BaseFragment : Fragment() {

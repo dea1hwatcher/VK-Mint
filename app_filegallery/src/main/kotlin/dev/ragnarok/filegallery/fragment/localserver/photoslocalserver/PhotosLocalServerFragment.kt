@@ -18,8 +18,8 @@ import dev.ragnarok.filegallery.listener.PicassoPauseOnScrollListener
 import dev.ragnarok.filegallery.model.Photo
 import dev.ragnarok.filegallery.place.PlaceFactory.getPhotoLocalServerPlace
 import dev.ragnarok.filegallery.util.ViewUtils
-import dev.ragnarok.filegallery.view.MySearchView
-import dev.ragnarok.filegallery.view.MySearchView.OnAdditionalButtonClickListener
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.MySearchView.OnAdditionalButtonClickListener
 
 class PhotosLocalServerFragment :
     BaseMvpFragment<PhotosLocalServerPresenter, IPhotosLocalServerView>(),
@@ -60,8 +60,8 @@ class PhotosLocalServerFragment :
         val searchView: MySearchView = root.findViewById(R.id.searchview)
         searchView.setOnQueryTextListener(this)
         searchView.setRightButtonVisibility(true)
-        searchView.setRightIcon(R.drawable.ic_recent)
-        searchView.setLeftIcon(R.drawable.magnify)
+        searchView.setRightIcon(com.vkmint.common.R.drawable.ic_recent)
+        searchView.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         searchView.setOnAdditionalButtonClickListener(object : OnAdditionalButtonClickListener {
             override fun onAdditionalButtonClick() {
                 presenter?.toggleReverse()

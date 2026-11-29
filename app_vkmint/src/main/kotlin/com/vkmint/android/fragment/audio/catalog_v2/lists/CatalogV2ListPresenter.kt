@@ -7,7 +7,7 @@ import com.vkmint.android.activity.SendAttachmentsActivity.Companion.startForSen
 import com.vkmint.android.domain.InteractorFactory
 import com.vkmint.android.domain.interfaces.IAudioInteractor
 import com.vkmint.android.fragment.base.AccountDependencyPresenter
-import com.vkmint.android.ifNonNullNoEmpty
+import com.vkmint.common.ifNonNullNoEmpty
 import com.vkmint.android.model.AudioArtist
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2List
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory
@@ -17,10 +17,10 @@ import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Compa
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_LOCAL_SERVER_AUDIO
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_PLAYLIST
 import com.vkmint.android.model.catalog_v2_audio.CatalogV2SortListCategory.Companion.TYPE_RECOMMENDATIONS
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.util.coroutines.CompositeJob
+import com.vkmint.common.util.coroutines.CompositeJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
 
 class CatalogV2ListPresenter(

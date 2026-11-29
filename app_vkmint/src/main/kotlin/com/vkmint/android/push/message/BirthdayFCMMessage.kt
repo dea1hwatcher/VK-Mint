@@ -9,11 +9,11 @@ import com.google.firebase.messaging.RemoteMessage
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.MainActivity
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.longpoll.AppNotificationChannels.birthdaysChannelId
 import com.vkmint.android.longpoll.AppNotificationChannels.getBirthdaysChannel
 import com.vkmint.android.longpoll.NotificationHelper
-import com.vkmint.android.orZero
+import com.vkmint.common.orZero
 import com.vkmint.android.place.PlaceFactory.getOwnerWallPlace
 import com.vkmint.android.settings.theme.ThemesController.toastColor
 import com.vkmint.android.util.AppPerms

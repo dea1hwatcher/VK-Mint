@@ -70,37 +70,37 @@ import dev.ragnarok.filegallery.activity.FileManagerSelectActivity
 import dev.ragnarok.filegallery.api.adapters.AbsDtoAdapter.Companion.asJsonObjectSafe
 import dev.ragnarok.filegallery.api.adapters.AbsDtoAdapter.Companion.asPrimitiveSafe
 import dev.ragnarok.filegallery.api.adapters.AbsDtoAdapter.Companion.hasObject
-import dev.ragnarok.filegallery.kJson
-import dev.ragnarok.filegallery.kJsonPretty
-import dev.ragnarok.filegallery.listener.BackPressCallback
-import dev.ragnarok.filegallery.listener.CanBackPressedCallback
+import com.vkmint.common.kJson
+import com.vkmint.common.kJsonPretty
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import dev.ragnarok.filegallery.listener.OnSectionResumeCallback
-import dev.ragnarok.filegallery.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import dev.ragnarok.filegallery.model.LocalServerSettings
 import dev.ragnarok.filegallery.model.PlayerCoverBackgroundSettings
 import dev.ragnarok.filegallery.model.SectionItem
 import dev.ragnarok.filegallery.model.SlidrSettings
-import dev.ragnarok.filegallery.nonNullNoEmpty
-import dev.ragnarok.filegallery.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import dev.ragnarok.filegallery.picasso.PicassoInstance.Companion.clear_cache
 import dev.ragnarok.filegallery.place.PlaceFactory
 import dev.ragnarok.filegallery.settings.CurrentTheme.getColorPrimary
 import dev.ragnarok.filegallery.settings.CurrentTheme.getColorSecondary
 import dev.ragnarok.filegallery.settings.Settings
 import dev.ragnarok.filegallery.settings.backup.SettingsBackup
-import dev.ragnarok.filegallery.trimmedNonNullNoEmpty
-import dev.ragnarok.filegallery.util.CoverSafeResize
+import com.vkmint.common.trimmedNonNullNoEmpty
+import com.vkmint.common.util.CoverSafeResize
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.Utils.getAppVersionName
 import dev.ragnarok.filegallery.util.Utils.safelyClose
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.fromIOToMain
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.util.toast.CustomToast.Companion.createCustomToast
-import dev.ragnarok.filegallery.view.MySearchView
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.util.toast.CustomToast.Companion.createCustomToast
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
@@ -258,7 +258,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
         searchView = root.findViewById(R.id.searchview)
         searchView?.setRightButtonVisibility(false)
-        searchView?.setLeftIcon(R.drawable.magnify)
+        searchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         layoutManager = LinearLayoutManager(requireActivity())
         val isNull = createPreferenceAdapter()
         preferencesView = (root.findViewById<RecyclerView>(R.id.recycler_view)).apply {
@@ -266,7 +266,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             adapter = preferencesAdapter
             layoutAnimation = AnimationUtils.loadLayoutAnimation(
                 requireActivity(),
-                R.anim.preference_layout_fall_down
+                com.vkmint.common.R.anim.preference_layout_fall_down
             )
         }
         if (isNull) {
@@ -353,13 +353,13 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
     private fun createRootScreen() = screen(requireActivity()) {
         subScreen("general_preferences") {
             titleRes = R.string.general_settings
-            iconRes = R.drawable.preferences_settings
+            iconRes = com.vkmint.common.R.drawable.preferences_settings
             singleChoice(
                 "language_ui",
                 selItems(R.array.array_language_names, R.array.array_language_items),
                 parentFragmentManager
             ) {
-                iconRes = R.drawable.lang_settings
+                iconRes = com.vkmint.common.R.drawable.lang_settings
                 initialSelection = "0"
                 titleRes = R.string.language_ui
                 onSelectionChange {
@@ -367,7 +367,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
                 }
             }
             pref(KEY_APP_THEME) {
-                iconRes = R.drawable.select_colored
+                iconRes = com.vkmint.common.R.drawable.select_colored
                 titleRes = R.string.choose_theme_title
                 onClick {
                     PlaceFactory.getSettingsThemePlace().tryOpenWith(requireActivity())
@@ -382,7 +382,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             ) {
                 initialSelection = "-1"
                 titleRes = R.string.night_mode_title
-                iconRes = R.drawable.night_mode_pref
+                iconRes = com.vkmint.common.R.drawable.night_mode_pref
                 onSelectionChange {
                     AppCompatDelegate.setDefaultNightMode(it.toInt())
                 }
@@ -509,7 +509,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
         pref("security") {
             titleRes = R.string.security
-            iconRes = R.drawable.security_settings
+            iconRes = com.vkmint.common.R.drawable.security_settings
             onClick {
                 onSecurityClick()
                 true
@@ -518,7 +518,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
         subScreen("music_settings") {
             titleRes = R.string.music_settings
-            iconRes = R.drawable.player_settings
+            iconRes = com.vkmint.common.R.drawable.player_settings
             collapseIcon = true
             switch("audio_round_icon") {
                 defaultValue = true
@@ -593,12 +593,12 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
 
         subScreen("download_directory") {
-            iconRes = R.drawable.save_settings
+            iconRes = com.vkmint.common.R.drawable.save_settings
             titleRes = R.string.download_directory
 
             customText("music_dir", parentFragmentManager) {
                 titleRes = R.string.music_dir
-                iconRes = R.drawable.dir_song
+                iconRes = com.vkmint.common.R.drawable.dir_song
                 onClick {
                     musicDir.launch(
                         FileManagerSelectActivity.makeFileManager(
@@ -613,7 +613,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             customText("photo_dir", parentFragmentManager) {
                 titleRes = R.string.photo_dir
-                iconRes = R.drawable.dir_photo
+                iconRes = com.vkmint.common.R.drawable.dir_photo
                 onClick {
                     photoDir.launch(
                         FileManagerSelectActivity.makeFileManager(
@@ -628,7 +628,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
 
             customText("video_dir", parentFragmentManager) {
                 titleRes = R.string.video_dir
-                iconRes = R.drawable.dir_video
+                iconRes = com.vkmint.common.R.drawable.dir_video
                 onClick {
                     videoDir.launch(
                         FileManagerSelectActivity.makeFileManager(
@@ -644,18 +644,18 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             switch("photo_to_user_dir") {
                 defaultValue = true
                 titleRes = R.string.photo_to_user_dir
-                iconRes = R.drawable.dir_groups
+                iconRes = com.vkmint.common.R.drawable.dir_groups
             }
 
         }
 
         subScreen("dev_settings") {
-            iconRes = R.drawable.developer_mode
+            iconRes = com.vkmint.common.R.drawable.developer_mode
             titleRes = R.string.dev_settings
             switch("developer_mode") {
                 defaultValue = forceDeveloperMode
                 titleRes = R.string.developer_mode
-                iconRes = R.drawable.developer_mode
+                iconRes = com.vkmint.common.R.drawable.developer_mode
             }
 
             switch("open_folder_new_window") {
@@ -933,7 +933,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
         }
 
         subScreen("import_export_settings") {
-            iconRes = R.drawable.preferences_settings
+            iconRes = com.vkmint.common.R.drawable.preferences_settings
             titleRes = R.string.import_export_settings
             pref("export_settings") {
                 titleRes = R.string.export_settings
@@ -963,7 +963,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             }
         }
         accentButtonPref("local_media_server") {
-            iconRes = R.drawable.web_settings
+            iconRes = com.vkmint.common.R.drawable.web_settings
             titleRes = R.string.local_media_server
             onClick {
                 LocalMediaServerDialog().show(parentFragmentManager, "LocalMediaServer")
@@ -995,7 +995,7 @@ class PreferencesFragment : AbsPreferencesFragment(), PreferencesAdapter.OnScree
             }
         }
         pref("version") {
-            iconRes = R.drawable.app_info_settings
+            iconRes = com.vkmint.common.R.drawable.app_info_settings
             titleRes = R.string.app_name
             summary = BuildConfig.VERSION_NAME
             onClick {

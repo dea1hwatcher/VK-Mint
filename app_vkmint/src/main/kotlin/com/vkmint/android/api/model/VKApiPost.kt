@@ -5,8 +5,8 @@ import com.vkmint.android.api.model.interfaces.Commentable
 import com.vkmint.android.api.model.interfaces.Copyable
 import com.vkmint.android.api.model.interfaces.Likeable
 import com.vkmint.android.api.model.interfaces.VKApiAttachment
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
 import kotlinx.serialization.Serializable
 
 /**

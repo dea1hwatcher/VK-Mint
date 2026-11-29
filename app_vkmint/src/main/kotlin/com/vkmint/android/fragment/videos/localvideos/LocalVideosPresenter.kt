@@ -5,7 +5,7 @@ import com.vkmint.android.R
 import com.vkmint.android.db.Stores
 import com.vkmint.android.fragment.base.RxSupportPresenter
 import com.vkmint.android.model.LocalVideo
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.Utils.countOfSelection
 import com.vkmint.android.util.Utils.getSelected

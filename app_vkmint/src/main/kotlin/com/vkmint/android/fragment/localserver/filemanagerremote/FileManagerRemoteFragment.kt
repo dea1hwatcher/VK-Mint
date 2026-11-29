@@ -28,18 +28,18 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.vkmint.android.Extra
 import com.vkmint.android.R
-import com.vkmint.android.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import com.vkmint.android.activity.ActivityFeatures
 import com.vkmint.android.activity.ActivityUtils
 import com.vkmint.android.fragment.base.BaseMvpFragment
-import com.vkmint.android.listener.BackPressCallback
+import com.vkmint.common.listener.BackPressCallback
 import com.vkmint.android.listener.PicassoPauseOnScrollListener
-import com.vkmint.android.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import com.vkmint.android.media.music.MusicPlaybackController
 import com.vkmint.android.media.music.MusicPlaybackService
 import com.vkmint.android.media.music.PlayerStatus
-import com.vkmint.android.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import com.vkmint.android.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import com.vkmint.android.model.Audio
 import com.vkmint.android.model.FileRemote
 import com.vkmint.android.model.FileType
@@ -53,17 +53,17 @@ import com.vkmint.android.place.PlaceFactory.getPlayerPlace
 import com.vkmint.android.service.ErrorLocalizer
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toColor
+import com.vkmint.common.toColor
 import com.vkmint.android.util.AppPerms.hasReadWriteStoragePermission
 import com.vkmint.android.util.AppPerms.requestPermissionsAbs
 import com.vkmint.android.util.DownloadWorkUtils.doDownloadAudio
 import com.vkmint.android.util.ViewUtils
-import com.vkmint.android.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import com.vkmint.android.util.coroutines.CoroutinesUtils.delayTaskFlow
 import com.vkmint.android.util.coroutines.CoroutinesUtils.toMain
-import com.vkmint.android.util.toast.CustomSnackbars
-import com.vkmint.android.view.MySearchView
-import com.vkmint.android.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 
 class FileManagerRemoteFragment :
     BaseMvpFragment<FileManagerRemotePresenter, IFileManagerRemoteView>(),
@@ -137,7 +137,7 @@ class FileManagerRemoteFragment :
 
         mySearchView = root.findViewById(R.id.searchview)
         mySearchView?.setRightButtonVisibility(false)
-        mySearchView?.setLeftIcon(R.drawable.magnify)
+        mySearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView?.setOnBackButtonClickListener(object : MySearchView.OnBackButtonClickListener {
             override fun onBackButtonClick() {
                 presenter?.doSearch(mySearchView?.text?.toString())
@@ -485,7 +485,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -494,7 +494,7 @@ class FileManagerRemoteFragment :
                 OptionRequest(
                     FileLocalServerOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -503,7 +503,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.save_item,
                 getString(R.string.download),
-                R.drawable.save,
+                com.vkmint.common.R.drawable.save,
                 true
             )
         )
@@ -511,7 +511,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.update_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -519,7 +519,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.edit_item,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
@@ -527,7 +527,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
@@ -535,13 +535,13 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.upload_item_audio,
                 getString(R.string.upload),
-                R.drawable.web,
+                com.vkmint.common.R.drawable.web,
                 true
             )
         )
         menus.header(
             audio.file_name,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             t.thumb_image_big
         )
         menus.columns(2)
@@ -601,7 +601,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.update_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -609,7 +609,7 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.edit_item,
                 getString(R.string.edit),
-                R.drawable.about_writed,
+                com.vkmint.common.R.drawable.about_writed,
                 true
             )
         )
@@ -617,13 +617,13 @@ class FileManagerRemoteFragment :
             OptionRequest(
                 FileLocalServerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
         menus.header(
             file.file_name,
-            R.drawable.file,
+            com.vkmint.common.R.drawable.file,
             file.preview_url
         )
         menus.columns(2)

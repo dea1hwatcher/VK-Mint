@@ -16,8 +16,8 @@ import com.vkmint.android.fragment.base.core.IToastView
 import com.vkmint.android.service.ErrorLocalizer.localizeThrowable
 import com.vkmint.android.util.Utils
 import com.vkmint.android.util.spots.SpotsDialog
-import com.vkmint.android.util.toast.AbsCustomToast
-import com.vkmint.android.util.toast.CustomToast
+import com.vkmint.common.util.toast.AbsCustomToast
+import com.vkmint.common.util.toast.CustomToast
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 

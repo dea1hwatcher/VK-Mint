@@ -3,7 +3,7 @@ package com.vkmint.android.longpoll
 import com.vkmint.android.api.model.longpoll.VKApiLongpollUpdates
 import com.vkmint.android.domain.Repository.messages
 import com.vkmint.android.domain.interfaces.IMessagesRepository
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.util.coroutines.CoroutinesUtils.andThen
 import com.vkmint.android.util.coroutines.CoroutinesUtils.emptyTaskFlow
 import kotlinx.coroutines.flow.Flow

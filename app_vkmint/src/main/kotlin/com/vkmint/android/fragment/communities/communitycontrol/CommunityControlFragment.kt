@@ -20,7 +20,7 @@ import com.vkmint.android.fragment.communities.communitycontrol.communityblackli
 import com.vkmint.android.fragment.communities.communitycontrol.communitylinks.CommunityLinksFragment
 import com.vkmint.android.fragment.communities.communitycontrol.communitymanagers.CommunityManagersFragment.Companion.newInstance
 import com.vkmint.android.fragment.communities.communitycontrol.communityoptions.CommunityOptionsFragment
-import com.vkmint.android.getParcelableCompat
+import com.vkmint.common.getParcelableCompat
 import com.vkmint.android.listener.OnSectionResumeCallback
 import com.vkmint.android.model.Community
 import com.vkmint.android.model.GroupSettings

@@ -28,12 +28,12 @@ import com.vkmint.android.api.auth.VkIdSession
 import com.vkmint.android.api.model.ecosystem.EcosystemGetVerificationMethods
 import com.vkmint.android.api.model.ecosystem.EcosystemProfile
 import com.vkmint.android.fragment.base.BaseMvpDialogFragment
-import com.vkmint.android.listener.TextWatcherAdapter
-import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.common.listener.TextWatcherAdapter
+import com.vkmint.common.nonNullNoEmpty
 import com.vkmint.android.picasso.PicassoInstance
 import com.vkmint.android.settings.CurrentTheme
 import com.vkmint.android.util.coroutines.CoroutinesUtils.inMainThread
-import com.vkmint.android.view.RoundCornerLinearView
+import com.vkmint.common.view.RoundCornerLinearView
 
 class DirectAuthIdVKDialog : BaseMvpDialogFragment<DirectAuthIdVKPresenter, IDirectAuthIdVKView>(),
     IDirectAuthIdVKView {

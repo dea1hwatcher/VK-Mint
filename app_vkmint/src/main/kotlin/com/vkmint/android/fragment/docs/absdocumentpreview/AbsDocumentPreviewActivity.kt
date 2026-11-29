@@ -25,12 +25,12 @@ abstract class AbsDocumentPreviewActivity<P : BaseDocumentPresenter<V>, V : IBas
 
     override fun shareDocument(accountId: Long, document: Document) {
         val items: MutableList<Item> = ArrayList()
-        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(R.drawable.web))
+        items.add(Item(Methods.SHARE_LINK, Text(R.string.share_link)).setIcon(com.vkmint.common.R.drawable.web))
         items.add(
             Item(
                 Methods.SEND_MESSAGE,
                 Text(R.string.repost_send_message)
-            ).setIcon(R.drawable.share)
+            ).setIcon(com.vkmint.common.R.drawable.share)
         )
         items.add(
             Item(

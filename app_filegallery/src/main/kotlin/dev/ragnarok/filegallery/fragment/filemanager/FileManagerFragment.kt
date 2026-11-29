@@ -36,32 +36,32 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import dev.ragnarok.filegallery.Extra
 import dev.ragnarok.filegallery.R
-import dev.ragnarok.filegallery.StubAnimatorListener
+import com.vkmint.common.StubAnimatorListener
 import dev.ragnarok.filegallery.activity.EnterPinActivity
-import dev.ragnarok.filegallery.filePathToUrl
+import com.vkmint.common.filePathToUrl
 import dev.ragnarok.filegallery.fragment.base.BaseMvpFragment
 import dev.ragnarok.filegallery.fragment.filemanager.FileManagerAdapter.ClickListener
 import dev.ragnarok.filegallery.fragment.tagowner.TagOwnerBottomSheet
 import dev.ragnarok.filegallery.fragment.tagowner.TagOwnerBottomSheet.Companion.REQUEST_TAG
-import dev.ragnarok.filegallery.getParcelableCompat
-import dev.ragnarok.filegallery.getParcelableExtraCompat
-import dev.ragnarok.filegallery.listener.BackPressCallback
-import dev.ragnarok.filegallery.listener.CanBackPressedCallback
+import com.vkmint.common.getParcelableCompat
+import com.vkmint.common.getParcelableExtraCompat
+import com.vkmint.common.listener.BackPressCallback
+import com.vkmint.common.listener.CanBackPressedCallback
 import dev.ragnarok.filegallery.listener.OnSectionResumeCallback
 import dev.ragnarok.filegallery.listener.PicassoPauseOnScrollListener
-import dev.ragnarok.filegallery.listener.UpdatableNavigation
+import com.vkmint.common.listener.UpdatableNavigation
 import dev.ragnarok.filegallery.media.music.MusicPlaybackController
 import dev.ragnarok.filegallery.media.music.MusicPlaybackService
 import dev.ragnarok.filegallery.media.music.PlayerStatus
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
-import dev.ragnarok.filegallery.modalbottomsheetdialogfragment.OptionRequest
+import com.vkmint.common.modalbottomsheetdialogfragment.ModalBottomSheetDialogFragment
+import com.vkmint.common.modalbottomsheetdialogfragment.OptionRequest
 import dev.ragnarok.filegallery.model.Audio
 import dev.ragnarok.filegallery.model.FileItem
 import dev.ragnarok.filegallery.model.FileType
 import dev.ragnarok.filegallery.model.SectionItem
 import dev.ragnarok.filegallery.model.Video
 import dev.ragnarok.filegallery.model.menu.options.FileManagerOption
-import dev.ragnarok.filegallery.nonNullNoEmpty
+import com.vkmint.common.nonNullNoEmpty
 import dev.ragnarok.filegallery.place.PlaceFactory
 import dev.ragnarok.filegallery.place.PlaceFactory.getPhotoLocalPlace
 import dev.ragnarok.filegallery.place.PlaceFactory.getPlayerPlace
@@ -71,12 +71,12 @@ import dev.ragnarok.filegallery.upload.Upload
 import dev.ragnarok.filegallery.util.FileUtil
 import dev.ragnarok.filegallery.util.Utils
 import dev.ragnarok.filegallery.util.ViewUtils
-import dev.ragnarok.filegallery.util.coroutines.CancelableJob
+import com.vkmint.common.util.coroutines.CancelableJob
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.delayTaskFlow
 import dev.ragnarok.filegallery.util.coroutines.CoroutinesUtils.toMain
-import dev.ragnarok.filegallery.util.toast.CustomSnackbars
-import dev.ragnarok.filegallery.view.MySearchView
-import dev.ragnarok.filegallery.view.natives.animation.ThorVGLottieView
+import com.vkmint.common.util.toast.CustomSnackbars
+import com.vkmint.common.view.MySearchView
+import com.vkmint.common.view.natives.animation.ThorVGLottieView
 import java.io.File
 import java.lang.reflect.Method
 
@@ -181,7 +181,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
         mySearchView = root.findViewById(R.id.searchview)
         mySearchView?.setRightButtonVisibility(true)
         mySearchView?.setRightIcon(R.drawable.ic_favorite_add)
-        mySearchView?.setLeftIcon(R.drawable.magnify)
+        mySearchView?.setLeftIcon(com.vkmint.common.R.drawable.magnify)
         mySearchView?.setOnBackButtonClickListener(object : MySearchView.OnBackButtonClickListener {
             override fun onBackButtonClick() {
                 presenter?.doSearch(mySearchView?.text?.toString(), true)
@@ -230,7 +230,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             val menus = ModalBottomSheetDialogFragment.Builder()
             menus.header(
                 getString(R.string.select_storage),
-                R.drawable.check, null
+                com.vkmint.common.R.drawable.check, null
             )
             menus.columns(1)
 
@@ -253,7 +253,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
                     OptionRequest(
                         s++,
                         path,
-                        R.drawable.dir_icon,
+                        com.vkmint.common.R.drawable.dir_icon,
                         true
                     )
                 )
@@ -655,7 +655,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.play_item_audio,
                 getString(R.string.play),
-                R.drawable.play,
+                com.vkmint.common.R.drawable.play,
                 true
             )
         )
@@ -664,7 +664,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
                 OptionRequest(
                     FileManagerOption.play_item_after_current_audio,
                     getString(R.string.play_audio_after_current),
-                    R.drawable.play_next,
+                    com.vkmint.common.R.drawable.play_next,
                     false
                 )
             )
@@ -673,7 +673,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.bitrate_item_audio,
                 getString(R.string.get_bitrate),
-                R.drawable.high_quality,
+                com.vkmint.common.R.drawable.high_quality,
                 false
             )
         )
@@ -697,7 +697,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.update_file_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -706,7 +706,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
                 OptionRequest(
                     FileManagerOption.play_via_local_server,
                     getString(R.string.play_remote),
-                    R.drawable.remote_cloud,
+                    com.vkmint.common.R.drawable.remote_cloud,
                     false
                 )
             )
@@ -725,13 +725,13 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
         menus.header(
             item.file_name,
-            R.drawable.song,
+            com.vkmint.common.R.drawable.song,
             t.thumb_image
         )
         menus.columns(2)
@@ -825,7 +825,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.update_file_time_item,
                 getString(R.string.update_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )
@@ -843,13 +843,13 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
         menus.header(
             item.file_name,
-            R.drawable.file,
+            com.vkmint.common.R.drawable.file,
             "thumb_file://" + item.file_path
         )
         menus.columns(2)
@@ -910,7 +910,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.delete_item,
                 getString(R.string.delete),
-                R.drawable.ic_outline_delete,
+                com.vkmint.common.R.drawable.ic_outline_delete,
                 false
             )
         )
@@ -918,7 +918,7 @@ class FileManagerFragment : BaseMvpFragment<FileManagerPresenter, IFileManagerVi
             OptionRequest(
                 FileManagerOption.fix_dir_time_item,
                 getString(R.string.fix_dir_time),
-                R.drawable.ic_recent,
+                com.vkmint.common.R.drawable.ic_recent,
                 false
             )
         )

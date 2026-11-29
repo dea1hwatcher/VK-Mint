@@ -4,14 +4,14 @@ import android.content.Context
 import com.vkmint.android.api.PercentagePublisher
 import com.vkmint.android.api.interfaces.INetworker
 import com.vkmint.android.api.model.server.UploadServer
-import com.vkmint.android.contentLength
+import com.vkmint.common.contentLength
 import com.vkmint.android.domain.FetchMode
 import com.vkmint.android.domain.Repository.owners
 import com.vkmint.android.domain.mappers.Dto2Model
 import com.vkmint.android.exception.NotFoundException
 import com.vkmint.android.model.Story
 import com.vkmint.android.settings.Settings
-import com.vkmint.android.toSource
+import com.vkmint.common.toSource
 import com.vkmint.android.upload.IUploadable
 import com.vkmint.android.upload.MessageMethod
 import com.vkmint.android.upload.Upload

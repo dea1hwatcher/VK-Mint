@@ -1,7 +1,7 @@
 package com.vkmint.android.push.message
 
 import com.google.firebase.messaging.RemoteMessage
-import com.vkmint.android.kJson
+import com.vkmint.common.kJson
 import com.vkmint.android.model.Peer
 import com.vkmint.android.realtime.Processors.realtimeMessages
 import com.vkmint.android.realtime.QueueContainsException

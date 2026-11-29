@@ -15,7 +15,7 @@
         android:scrollbars="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <com.vkmint.android.view.RoundCornerLinearView
+        <com.vkmint.common.view.RoundCornerLinearView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
@@ -162,7 +162,7 @@
                 android:layout_margin="8dp"
                 android:text="@string/button_save" />
 
-        </com.vkmint.android.view.RoundCornerLinearView>
+        </com.vkmint.common.view.RoundCornerLinearView>
 
     </androidx.core.widget.NestedScrollView>
 

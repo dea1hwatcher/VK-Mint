@@ -22,17 +22,17 @@ import com.vkmint.android.db.model.entity.DialogDboEntity
 import com.vkmint.android.db.model.entity.KeyboardEntity
 import com.vkmint.android.db.model.entity.MessageDboEntity
 import com.vkmint.android.db.model.entity.PeerDialogEntity
-import com.vkmint.android.getBlob
-import com.vkmint.android.getBoolean
-import com.vkmint.android.getInt
-import com.vkmint.android.getLong
-import com.vkmint.android.getString
-import com.vkmint.android.ifNonNull
+import com.vkmint.common.getBlob
+import com.vkmint.common.getBoolean
+import com.vkmint.common.getInt
+import com.vkmint.common.getLong
+import com.vkmint.common.getString
+import com.vkmint.common.ifNonNull
 import com.vkmint.android.model.Chat
 import com.vkmint.android.model.criteria.DialogsCriteria
-import com.vkmint.android.nonNullNoEmpty
-import com.vkmint.android.orZero
-import com.vkmint.android.requireNonNull
+import com.vkmint.common.nonNullNoEmpty
+import com.vkmint.common.orZero
+import com.vkmint.common.requireNonNull
 import com.vkmint.android.util.Exestime.log
 import com.vkmint.android.util.Utils.join
 import com.vkmint.android.util.Utils.safeCountOf
@@ -71,14 +71,13 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                 ConversationsColumns.MAJOR_ID + " DESC, " + ConversationsColumns.MINOR_ID + " DESC"
             )
             val dbos: MutableList<DialogDboEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     if (!isActive()) {
                         break
                     }
-                    dbos.add(mapEntity(criteria.accountId, cursor))
+                    dbos.add(mapEntity(criteria.accountId, c))
                 }
-                cursor.close()
             }
             log("getDialogs", start)
             emit(dbos)
@@ -220,20 +219,19 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
             val where = BaseColumns._ID + " IN (" + join(",", ids) + ")"
             val cursor = contentResolver.query(uri, projection, where, null, null)
             val entities: MutableList<PeerStateEntity> = ArrayList(safeCountOf(cursor))
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
+            cursor?.use { c ->
+                while (c.moveToNext()) {
                     val entity =
-                        PeerStateEntity(cursor.getLong(BaseColumns._ID))
-                            .setInReadCmId(cursor.getInt(PeersColumns.IN_READ_CM_ID))
-                            .setOutReadCmId(cursor.getInt(PeersColumns.OUT_READ_CM_ID))
+                        PeerStateEntity(c.getLong(BaseColumns._ID))
+                            .setInReadCmId(c.getInt(PeersColumns.IN_READ_CM_ID))
+                            .setOutReadCmId(c.getInt(PeersColumns.OUT_READ_CM_ID))
                             .setLastCmId(
-                                cursor.getInt(PeersColumns.LAST_CM_ID)
+                                c.getInt(PeersColumns.LAST_CM_ID)
                             )
-                            .setUnreadCount(cursor.getInt(PeersColumns.UNREAD))
-                            .setMinorId(cursor.getInt(PeersColumns.MINOR_ID))
+                            .setUnreadCount(c.getInt(PeersColumns.UNREAD))
+                            .setMinorId(c.getInt(PeersColumns.MINOR_ID))
                     entities.add(entity)
                 }
-                cursor.close()
             }
             emit(entities)
         }
@@ -263,18 +261,18 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                 PeersColumns.FULL_ID + " = ?", arrayOf(peerId.toString()), null
             )
             var entity: PeerDialogEntity? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    val pinJson = cursor.getBlob(PeersColumns.PINNED)
-                    val keyboardJson = cursor.getBlob(PeersColumns.KEYBOARD)
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    val pinJson = c.getBlob(PeersColumns.PINNED)
+                    val keyboardJson = c.getBlob(PeersColumns.KEYBOARD)
                     entity = PeerDialogEntity(peerId)
-                        .setUnreadCount(cursor.getInt(PeersColumns.UNREAD))
-                        .setTitle(cursor.getString(PeersColumns.TITLE))
-                        .setPhoto200(cursor.getString(PeersColumns.PHOTO_200))
-                        .setPhoto100(cursor.getString(PeersColumns.PHOTO_100))
-                        .setPhoto50(cursor.getString(PeersColumns.PHOTO_50))
-                        .setInReadCmId(cursor.getInt(PeersColumns.IN_READ_CM_ID))
-                        .setOutReadCmId(cursor.getInt(PeersColumns.OUT_READ_CM_ID))
+                        .setUnreadCount(c.getInt(PeersColumns.UNREAD))
+                        .setTitle(c.getString(PeersColumns.TITLE))
+                        .setPhoto200(c.getString(PeersColumns.PHOTO_200))
+                        .setPhoto100(c.getString(PeersColumns.PHOTO_100))
+                        .setPhoto50(c.getString(PeersColumns.PHOTO_50))
+                        .setInReadCmId(c.getInt(PeersColumns.IN_READ_CM_ID))
+                        .setOutReadCmId(c.getInt(PeersColumns.OUT_READ_CM_ID))
                         .setPinned(
                             if (pinJson == null) null else MsgPack.decodeFromByteArrayEx(
                                 MessageDboEntity.serializer(),
@@ -287,13 +285,12 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                                 keyboardJson
                             )
                         )
-                        .setLastCmId(cursor.getInt(PeersColumns.LAST_CM_ID))
-                        .setAcl(cursor.getInt(PeersColumns.ACL))
-                        .setMajorId(cursor.getInt(PeersColumns.MAJOR_ID))
-                        .setMinorId(cursor.getInt(PeersColumns.MINOR_ID))
-                        .setGroupChannel(cursor.getBoolean(PeersColumns.IS_GROUP_CHANNEL))
+                        .setLastCmId(c.getInt(PeersColumns.LAST_CM_ID))
+                        .setAcl(c.getInt(PeersColumns.ACL))
+                        .setMajorId(c.getInt(PeersColumns.MAJOR_ID))
+                        .setMinorId(c.getInt(PeersColumns.MINOR_ID))
+                        .setGroupChannel(c.getBoolean(PeersColumns.IS_GROUP_CHANNEL))
                 }
-                cursor.close()
             }
             emit(entity)
         }
@@ -319,16 +316,14 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                 val peerIds: MutableSet<Long> = HashSet(ids)
                 val projection = arrayOf(BaseColumns._ID)
                 val uri = getDialogsContentUriFor(accountId)
-                val cursor = contentResolver.query(
+                contentResolver.query(
                     uri, projection,
                     ConversationsColumns.FULL_ID + " IN (" + join(",", peerIds) + ")", null, null
-                )
-                if (cursor != null) {
+                )?.use { cursor ->
                     while (cursor.moveToNext()) {
                         val peerId = cursor.getLong(BaseColumns._ID)
                         peerIds.remove(peerId)
                     }
-                    cursor.close()
                 }
                 emit(peerIds)
             }
@@ -445,11 +440,10 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                 ConversationsColumns.FULL_ID + " = ?", arrayOf(peerId.toString()), null
             )
             var cmIds: List<Int> = emptyList()
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    cmIds = decodeCmIds(cursor.getString(ConversationsColumns.UNREAD_REACTIONS))
+            cursor?.use { c ->
+                if (c.moveToNext()) {
+                    cmIds = decodeCmIds(c.getString(ConversationsColumns.UNREAD_REACTIONS))
                 }
-                cursor.close()
             }
             emit(cmIds)
         }
@@ -469,15 +463,14 @@ internal class DialogsStorage(base: AppStorages) : AbsStorage(base), IDialogsSto
                 ConversationsColumns.FULL_ID + " = ?", arrayOf(peerId.toString()), null
             )
             var chat: Chat? = null
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
+            cursor?.use { c ->
+                if (c.moveToNext()) {
                     chat = Chat(peerId)
-                    chat.setTitle(cursor.getString(ConversationsColumns.TITLE))
-                        .setPhoto200(cursor.getString(ConversationsColumns.PHOTO_200))
-                        .setPhoto100(cursor.getString(ConversationsColumns.PHOTO_100))
-                        .setPhoto50(cursor.getString(ConversationsColumns.PHOTO_50))
+                    chat.setTitle(c.getString(ConversationsColumns.TITLE))
+                        .setPhoto200(c.getString(ConversationsColumns.PHOTO_200))
+                        .setPhoto100(c.getString(ConversationsColumns.PHOTO_100))
+                        .setPhoto50(c.getString(ConversationsColumns.PHOTO_50))
                 }
-                cursor.close()
             }
             emit(chat)
         }
