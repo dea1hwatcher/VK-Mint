@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
@@ -42,13 +42,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y wget unzip patch diffutils nasm make
 
-      - name: Set up Android SDK & install NDK 30 / CMake 4.1.2 / SDK 37.2
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses & install required packages
+      - name: Install Android NDK 30 / CMake 4.1.2 / SDK 37.2
         shell: bash
         run: |
-          SDKMGR="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          SDKMGR="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort -r | head -n 1)"
+          echo "Using sdkmanager: $SDKMGR"
           yes | "$SDKMGR" --licenses > /dev/null || true
           "$SDKMGR" "ndk;30.0.16248370" "cmake;4.1.2" "build-tools;37.0.0" "platforms;android-37.2"
           mkdir -p "$HOME/Android"
@@ -101,18 +99,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
 
-      - name: Set up Android SDK & install SDK 37.2
-        uses: android-actions/setup-android@v3
-
       - name: Accept Android SDK licenses & install build-tools / platform 37.2
         shell: bash
         run: |
-          SDKMGR="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          SDKMGR="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort -r | head -n 1)"
           yes | "$SDKMGR" --licenses > /dev/null || true
           "$SDKMGR" "build-tools;37.0.0" "platforms;android-37.2"
 
