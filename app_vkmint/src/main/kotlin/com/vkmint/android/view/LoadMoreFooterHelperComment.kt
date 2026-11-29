@@ -3,7 +3,7 @@ package com.vkmint.android.view
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.StringRes
-import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.google.android.material.loadingindicator.LoadingIndicator
 import com.vkmint.android.R
 import com.vkmint.android.model.LoadMoreState
 
@@ -55,7 +55,7 @@ class LoadMoreFooterHelperComment {
 
     class Holder(root: View) {
         val container: View = root.findViewById(R.id.footer_load_more_root)
-        val progress: CircularProgressIndicator = root.findViewById(R.id.footer_load_more_progress)
+        val progress: LoadingIndicator = root.findViewById(R.id.footer_load_more_progress)
         val bLoadMore: View = root.findViewById(R.id.footer_load_more_run)
         val tvEndOfList: TextView = root.findViewById(R.id.footer_load_more_end_of_list)
     }

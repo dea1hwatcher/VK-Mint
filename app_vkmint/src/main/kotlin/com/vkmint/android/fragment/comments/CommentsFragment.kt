@@ -24,7 +24,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.google.android.material.loadingindicator.LoadingIndicator
 import com.vkmint.android.Extra
 import com.vkmint.android.R
 import com.vkmint.android.activity.ActivityFeatures
@@ -79,7 +79,7 @@ class CommentsFragment : PlaceSupportMvpFragment<CommentsPresenter, ICommentsVie
     private var upHelper: LoadMoreFooterHelperComment? = null
     private var downhelper: LoadMoreFooterHelperComment? = null
     private var mAdapter: CommentsAdapter? = null
-    private var mCenterProgressBar: CircularProgressIndicator? = null
+    private var mCenterProgressBar: LoadingIndicator? = null
     private var mEmptyView: View? = null
     private var mAuthorAvatar: ImageView? = null
     private var mDeepLookingProgressDialog: AlertDialog? = null

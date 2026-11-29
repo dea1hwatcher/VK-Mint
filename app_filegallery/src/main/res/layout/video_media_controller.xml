@@ -18,6 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:fontFeatureSettings="tnum"
             android:paddingStart="4dp"
             android:paddingTop="4dp"
             android:paddingEnd="4dip"
@@ -31,6 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_gravity="center_horizontal"
+            android:fontFeatureSettings="tnum"
             android:paddingStart="4dip"
             android:paddingTop="4dp"
             android:paddingEnd="4dp"
@@ -71,7 +73,7 @@
                 android:layout_height="48dp"
                 android:layout_margin="2dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_previous"
                 android:src="@drawable/page_first"
                 android:visibility="gone" />
 
@@ -82,7 +84,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="2dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_rewind"
                 android:scaleType="centerInside"
                 android:src="@drawable/page_first" />
 
@@ -92,6 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
+                android:contentDescription="@string/cd_play_pause"
                 android:elevation="2dp"
                 android:focusable="true" />
 
@@ -102,7 +105,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="2dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_fast_forward"
                 android:scaleType="centerInside"
                 android:src="@drawable/page_last" />
 
@@ -112,7 +115,7 @@
                 android:layout_height="48dp"
                 android:layout_margin="2dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_next"
                 android:src="@drawable/page_last"
                 android:visibility="gone" />
 
@@ -133,13 +136,15 @@
                 android:layout_marginEnd="16dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
+                android:contentDescription="@string/cd_pip"
                 android:focusable="true"
                 android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
                 android:text="@string/popup"
                 android:textColor="#ffffff"
-                android:textSize="10sp"
-                app:drawableTopCompat="@drawable/ic_picture_in_picture"
-                tools:ignore="SmallSp" />
+                android:textSize="12sp"
+                app:drawableTopCompat="@drawable/ic_picture_in_picture" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/rotate"
@@ -149,13 +154,15 @@
                 android:layout_marginEnd="4dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
+                android:contentDescription="@string/cd_rotate_video"
                 android:focusable="true"
                 android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
                 android:text="@string/rotate_video"
                 android:textColor="#ffffff"
-                android:textSize="10sp"
-                app:drawableTopCompat="@drawable/ic_switch"
-                tools:ignore="SmallSp" />
+                android:textSize="12sp"
+                app:drawableTopCompat="@drawable/ic_switch" />
 
         </LinearLayout>
 

@@ -6,9 +6,9 @@
     android:layout_margin="4dp"
     android:background="@drawable/reaction_bubble"
     android:orientation="horizontal"
-    android:paddingLeft="8dp"
+    android:paddingStart="8dp"
     android:paddingTop="2dp"
-    android:paddingRight="8dp"
+    android:paddingEnd="8dp"
     android:paddingBottom="2dp">
 
     <com.vkmint.android.view.natives.animation.ThorVGLottieView

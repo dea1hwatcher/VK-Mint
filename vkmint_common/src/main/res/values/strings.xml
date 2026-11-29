@@ -96,4 +96,16 @@
     <string name="cd_remove">Remove</string>
     <string name="cd_disable_postpone">Cancel scheduled post</string>
     <string name="cd_photo_settings">Photo settings</string>
+    <string name="cd_next">Next</string>
+    <string name="cd_save_audio">Save audio</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_volume_up">Increase volume</string>
+    <string name="cd_volume_down">Decrease volume</string>
+    <string name="cd_fingerprint">Unlock with fingerprint</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_pip">Picture-in-picture</string>
+    <string name="cd_rotate_video">Rotate video</string>
+    <string name="cd_info">Information</string>
+    <string name="cd_open_player">Open audio player</string>
+    <string name="cd_refresh">Refresh</string>
 </resources>

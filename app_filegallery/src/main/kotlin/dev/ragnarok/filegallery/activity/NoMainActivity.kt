@@ -7,16 +7,47 @@ import androidx.annotation.IdRes
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import dev.ragnarok.filegallery.R
 import dev.ragnarok.filegallery.listener.BackPressCallback
+import dev.ragnarok.filegallery.listener.CanBackPressedCallback
+import dev.ragnarok.filegallery.listener.UpdatableNavigation
 import dev.ragnarok.filegallery.settings.theme.ThemesController.currentStyle
 import dev.ragnarok.filegallery.util.Utils
 
-abstract class NoMainActivity : AppCompatActivity() {
+abstract class NoMainActivity : AppCompatActivity(), UpdatableNavigation {
     private var mToolbar: Toolbar? = null
     private val mBackStackListener =
-        FragmentManager.OnBackStackChangedListener { resolveToolbarNavigationIcon() }
+        FragmentManager.OnBackStackChangedListener {
+            resolveToolbarNavigationIcon()
+            updateBackPressedCallbackState()
+        }
+    private val mFragmentLifecycleCallbacks =
+        object : FragmentManager.FragmentLifecycleCallbacks() {
+            override fun onFragmentResumed(fm: FragmentManager, f: Fragment) {
+                updateBackPressedCallbackState()
+            }
+        }
+
+    private val mBackPressedCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            val fm = supportFragmentManager
+            val front = fm.findFragmentById(noMainContainerViewId)
+            if (front is BackPressCallback) {
+                if (!(front as BackPressCallback).onBackPressed()) {
+                    updateBackPressedCallbackState()
+                    return
+                }
+            }
+            if (fm.backStackEntryCount <= 1) {
+                isEnabled = false
+                onBackPressedDispatcher.onBackPressed()
+            } else {
+                supportFragmentManager.popBackStack()
+            }
+        }
+    }
 
     @get:LayoutRes
     protected open val noMainContentView: Int
@@ -32,23 +63,25 @@ abstract class NoMainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(noMainContentView)
         supportFragmentManager.addOnBackStackChangedListener(mBackStackListener)
+        supportFragmentManager.registerFragmentLifecycleCallbacks(mFragmentLifecycleCallbacks, false)
+        onBackPressedDispatcher.addCallback(this, mBackPressedCallback)
+        updateBackPressedCallbackState()
+    }
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                val fm = supportFragmentManager
-                val front = fm.findFragmentById(noMainContainerViewId)
-                if (front is BackPressCallback) {
-                    if (!(front as BackPressCallback).onBackPressed()) {
-                        return
-                    }
-                }
-                if (fm.backStackEntryCount <= 1) {
-                    supportFinishAfterTransition()
-                } else {
-                    supportFragmentManager.popBackStack()
-                }
-            }
-        })
+    override fun onUpdateNavigation() {
+        resolveToolbarNavigationIcon()
+        updateBackPressedCallbackState()
+    }
+
+    protected fun updateBackPressedCallbackState() {
+        val fm = supportFragmentManager
+        val front = fm.findFragmentById(noMainContainerViewId)
+        val fragmentCanIntercept = when (front) {
+            is CanBackPressedCallback -> front.canBackPressed()
+            is BackPressCallback -> true
+            else -> false
+        }
+        mBackPressedCallback.isEnabled = fm.backStackEntryCount > 1 || fragmentCanIntercept
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -72,6 +105,7 @@ abstract class NoMainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        supportFragmentManager.unregisterFragmentLifecycleCallbacks(mFragmentLifecycleCallbacks)
         supportFragmentManager.removeOnBackStackChangedListener(mBackStackListener)
         super.onDestroy()
     }

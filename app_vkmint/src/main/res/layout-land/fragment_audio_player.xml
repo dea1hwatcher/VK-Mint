@@ -148,7 +148,7 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="12dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_add"
                 android:gravity="start"
                 android:padding="14dp"
                 android:src="@drawable/plus"
@@ -173,8 +173,8 @@
                     android:scrollHorizontally="true"
                     android:singleLine="true"
                     android:textAllCaps="false"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-                    android:textSize="12sp"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                    android:textColor="?colorOnSurfaceVariant"
                     tools:text="Album" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -188,7 +188,7 @@
                     android:padding="4dp"
                     android:scrollHorizontally="true"
                     android:singleLine="true"
-                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                     tools:text="Jara" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -202,8 +202,8 @@
                     android:paddingBottom="4dp"
                     android:scrollHorizontally="true"
                     android:singleLine="true"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                    android:textSize="12sp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="?colorOnSurfaceVariant"
                     tools:text="Warduna" />
 
                 <com.vkmint.android.view.media.RepeatingImageButton
@@ -211,10 +211,11 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="?selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_save_audio"
+                    android:padding="12dp"
                     android:src="@drawable/save"
                     android:stateListAnimator="@animator/clicked"
-                    android:tint="?colorOnSurface"
-        android:padding="12dp" />
+                    android:tint="?colorOnSurface" />
 
             </LinearLayout>
 
@@ -225,7 +226,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_marginEnd="12dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
+                android:contentDescription="@string/cd_share"
                 android:gravity="end"
                 android:padding="14dp"
                 android:src="@drawable/ic_outline_share"
@@ -258,6 +259,7 @@
             android:layout_width="@dimen/audio_player_controls_main_button_width"
             android:layout_height="@dimen/audio_player_controls_main_button_height"
             android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_previous"
             android:scaleType="centerInside"
             android:src="@drawable/page_first"
             android:tint="?colorOnSurface" />
@@ -268,6 +270,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_play_pause"
             app:elevation="3dp" />
 
         <com.vkmint.android.view.media.RepeatingImageButton
@@ -275,6 +278,7 @@
             android:layout_width="@dimen/audio_player_controls_main_button_width"
             android:layout_height="@dimen/audio_player_controls_main_button_height"
             android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_next"
             android:scaleType="centerInside"
             android:src="@drawable/page_last"
             android:tint="?colorOnSurface" />

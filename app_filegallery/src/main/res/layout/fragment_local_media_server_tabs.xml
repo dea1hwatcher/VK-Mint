@@ -10,8 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?android:colorBackground"
-        android:stateListAnimator="@null"
-        app:liftOnScrollColor="?android:colorBackground">
+        app:liftOnScroll="true"
+        app:liftOnScrollColor="?colorSurfaceContainer">
 
         <include layout="@layout/toolbar_no_card" />
 

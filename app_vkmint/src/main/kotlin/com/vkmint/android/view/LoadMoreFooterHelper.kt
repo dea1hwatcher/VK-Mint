@@ -3,7 +3,7 @@ package com.vkmint.android.view
 import android.view.View
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.google.android.material.loadingindicator.LoadingIndicator
 import com.vkmint.android.R
 import com.vkmint.android.model.LoadMoreState
 import com.vkmint.android.settings.CurrentTheme
@@ -99,7 +99,7 @@ class LoadMoreFooterHelper {
 
     class Holder(root: View) {
         val container: View = root.findViewById(R.id.footer_load_more_root)
-        val progress: CircularProgressIndicator = root.findViewById(R.id.footer_load_more_progress)
+        val progress: LoadingIndicator = root.findViewById(R.id.footer_load_more_progress)
         val bLoadMoreButton: MaterialButton = root.findViewById(R.id.footer_load_more_run)
         val bLoadMoreFab: FloatingActionButton = root.findViewById(R.id.footer_load_more_run_fab)
         val tvEndOfList: ThorVGLottieView = root.findViewById(R.id.footer_load_more_end_of_list)

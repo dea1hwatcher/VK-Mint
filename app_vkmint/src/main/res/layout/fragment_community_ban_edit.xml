@@ -9,7 +9,9 @@
         android:id="@+id/actionbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?colorPrimary">
+        android:background="?colorPrimary"
+        app:liftOnScroll="true"
+        app:liftOnScrollColor="?colorPrimary">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"

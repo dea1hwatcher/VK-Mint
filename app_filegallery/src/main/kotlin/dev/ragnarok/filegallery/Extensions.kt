@@ -345,6 +345,11 @@ inline fun <reified T, reified E : MutableList<T>> E?.requireNonNullMutable(bloc
 }
 
 inline fun View.fadeOut(duration: Long, crossinline onEnd: () -> Unit = {}) {
+    if (!com.vkmint.common.util.M3EMotionHelper.areAnimatorsEnabled()) {
+        alpha = 0f
+        onEnd()
+        return
+    }
     ObjectAnimator.ofPropertyValuesHolder(
         this,
         PropertyValuesHolder.ofFloat(View.ALPHA, 1f, 0f)
@@ -372,6 +377,11 @@ fun View.hide() {
 }
 
 inline fun View.fadeIn(duration: Long, crossinline onEnd: () -> Unit = {}) {
+    if (!com.vkmint.common.util.M3EMotionHelper.areAnimatorsEnabled()) {
+        alpha = 1f
+        onEnd()
+        return
+    }
     ObjectAnimator.ofPropertyValuesHolder(
         this,
         PropertyValuesHolder.ofFloat(View.ALPHA, 0f, 1f)

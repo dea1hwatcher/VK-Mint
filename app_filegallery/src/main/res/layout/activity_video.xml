@@ -35,11 +35,12 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/toolbar_play_speed_icon"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:contentDescription="@null"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_playback_speed"
+                android:padding="10dp"
                 android:src="@drawable/voice_speed"
-                android:stateListAnimator="@animator/clicked"
                 android:tint="#ffffff" />
 
             <com.google.android.material.textview.MaterialTextView

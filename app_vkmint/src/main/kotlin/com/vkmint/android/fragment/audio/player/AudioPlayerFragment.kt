@@ -312,6 +312,7 @@ class AudioPlayerFragment : BottomSheetDialogFragment(), CustomSeekBar.CustomSee
         mPlayerProgressStrings = resources.getStringArray(R.array.player_progress_state)
         mProgress = root.findViewById(R.id.seek_player_pos)
         mPlayPauseButton = root.findViewById(R.id.action_button_play)
+        mPlayPauseButton?.let { com.vkmint.common.util.M3EMotionHelper.attachExpressivePressSpring(it, 0.92f) }
         mShuffleButton = root.findViewById(R.id.action_button_shuffle)
         mRepeatButton = root.findViewById(R.id.action_button_repeat)
         val mAdditional = root.findViewById<ImageView>(R.id.goto_button)

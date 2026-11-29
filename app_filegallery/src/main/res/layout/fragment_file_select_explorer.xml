@@ -10,8 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?android:colorBackground"
-        android:stateListAnimator="@null"
-        app:liftOnScrollColor="?android:colorBackground">
+        app:liftOnScroll="true"
+        app:liftOnScrollColor="?colorSurfaceContainer">
 
         <LinearLayout
             android:id="@+id/fake_toolbar"
@@ -81,7 +81,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
-        android:contentDescription="@null"
+        android:contentDescription="@string/cd_done_selection"
         android:src="@drawable/ic_done"
         app:maxImageSize="30dp" />
 

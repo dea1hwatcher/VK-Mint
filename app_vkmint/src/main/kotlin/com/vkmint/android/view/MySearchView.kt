@@ -17,6 +17,7 @@ import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.vkmint.android.R
+import com.vkmint.common.util.M3EMotionHelper
 import com.vkmint.android.db.Stores
 import com.vkmint.android.getParcelableCompat
 import com.vkmint.android.listener.TextWatcherAdapter
@@ -129,6 +130,10 @@ class MySearchView : FrameLayout {
         mButtonBack = findViewById(R.id.button_back)
         mButtonClear = findViewById(R.id.clear)
         mButtonAdditional = findViewById(R.id.additional)
+        mSearchRoot?.let { M3EMotionHelper.attachExpressivePressSpring(it, 0.985f) }
+        mButtonBack?.let { M3EMotionHelper.attachExpressivePressSpring(it, 0.92f) }
+        mButtonClear?.let { M3EMotionHelper.attachExpressivePressSpring(it, 0.92f) }
+        mButtonAdditional?.let { M3EMotionHelper.attachExpressivePressSpring(it, 0.92f) }
         mInput?.addTextChangedListener(object : TextWatcherAdapter() {
             override fun afterTextChanged(s: Editable?) {
                 mOnQueryChangeListener?.onQueryTextChange(s?.toString())

@@ -11,7 +11,6 @@ import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -22,6 +21,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.BaseTransientBottomBar
@@ -223,7 +223,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
             }
         })
         ItemTouchHelper(simpleItemTouchCallback).attachToRecyclerView(recyclerView)
-        val saveMode: ImageView = root.findViewById(R.id.save_mode_button)
+        val saveMode: MaterialButton = root.findViewById(R.id.save_mode_button)
         saveMode.visibility = when {
             isSelectMode -> View.GONE
             Settings.get()
@@ -234,16 +234,16 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
         saveMode.setOnClickListener {
             isSaveMode = !isSaveMode
             goTo.setImageResource(if (isSaveMode) R.drawable.check else R.drawable.audio_player)
-            saveMode.setImageResource(if (isSaveMode) R.drawable.ic_dismiss else R.drawable.save)
+            saveMode.setIconResource(if (isSaveMode) R.drawable.ic_dismiss else R.drawable.save)
             mAudiosAdapter?.toggleSelectMode(isSaveMode)
             presenter?.fireUpdateSelectMode()
         }
         if (isSelectMode) {
             goTo.setImageResource(R.drawable.check)
-            saveMode.setImageResource(R.drawable.ic_dismiss)
+            saveMode.setIconResource(R.drawable.ic_dismiss)
         } else {
             goTo.setImageResource(R.drawable.audio_player)
-            saveMode.setImageResource(R.drawable.save)
+            saveMode.setIconResource(R.drawable.save)
         }
         goTo.setOnLongClickListener {
             if (!isSelectMode && !isSaveMode) {
@@ -268,7 +268,7 @@ class AudiosFragment : BaseMvpFragment<AudiosPresenter, IAudiosView>(), IAudiosV
                     presenter?.fireMultipleDownload(requireActivity())
                     isSaveMode = false
                     goTo.setImageResource(R.drawable.audio_player)
-                    saveMode.setImageResource(R.drawable.save)
+                    saveMode.setIconResource(R.drawable.save)
                     mAudiosAdapter?.toggleSelectMode(isSaveMode)
                 } else {
                     val curr = currentAudio

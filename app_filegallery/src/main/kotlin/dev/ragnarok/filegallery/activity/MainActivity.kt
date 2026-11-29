@@ -28,9 +28,9 @@ import androidx.core.view.iterator
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentContainerView
 import androidx.fragment.app.FragmentManager
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationBarView
+import com.google.android.material.navigationrail.NavigationRailView
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import dev.ragnarok.fenrir.module.FenrirNative
 import dev.ragnarok.filegallery.Extra
@@ -83,7 +83,7 @@ import kotlin.math.max
 
 class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider,
     NavigationBarView.OnItemSelectedListener, UpdatableNavigation, ServiceConnection {
-    private var mBottomNavigation: BottomNavigationView? = null
+    private var mBottomNavigation: NavigationBarView? = null
     private var mBottomNavigationContainer: ViewGroup? = null
     private var isSelected = false
 
@@ -178,13 +178,18 @@ class MainActivity : AppCompatActivity(), OnSectionResumeCallback, PlaceProvider
                             WindowInsetsCompat.Type.ime()
                         ).bottom, insets.bottom
                     ) else insets.bottom
+                val isRail = mBottomNavigation is NavigationRailView
                 v.setPadding(
-                    insets.left, 0,
-                    insets.right,
+                    insets.left,
+                    if (isRail) insets.top else 0,
+                    if (isRail) 0 else insets.right,
                     imeFixedBottom
                 )
+                findViewById<ViewGroup>(R.id.miniplayer_rail_container)?.setPadding(
+                    0, 0, insets.right, imeFixedBottom
+                )
                 mViewFragment?.setPadding(
-                    insets.left,
+                    if (isRail) 0 else insets.left,
                     0,
                     insets.right,
                     0

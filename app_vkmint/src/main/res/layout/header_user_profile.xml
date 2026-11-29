@@ -211,10 +211,12 @@
                     style="?button_secondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="32dp"
+                    android:layout_marginStart="16dp"
+                    android:contentDescription="@string/cd_info"
                     android:insetTop="3dp"
                     android:insetBottom="3dp"
-                    android:minWidth="24dp"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
                     app:icon="@drawable/about_writed" />
 
             </LinearLayout>

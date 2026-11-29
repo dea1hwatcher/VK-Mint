@@ -2,15 +2,20 @@ package com.vkmint.common.util
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
+import android.content.Context
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.AttrRes
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
+import com.google.android.material.R as MaterialR
+import com.google.android.material.motion.MotionUtils
 
 /**
- * Material 3 Expressive motion physics helpers backed by damped SpringAnimation
- * with automatic fallback when system animators are disabled (Reduced Motion).
+ * Material 3 Expressive motion physics helpers backed by theme-resolved
+ * MotionUtils springs with damped fallback and Reduced Motion support.
  */
 object M3EMotionHelper {
     const val SPATIAL_STIFFNESS: Float = 700f
@@ -30,18 +35,68 @@ object M3EMotionHelper {
             .setStiffness(EFFECTS_STIFFNESS)
             .setDampingRatio(EFFECTS_DAMPING_RATIO)
 
+    fun resolveSpatialSpring(
+        context: Context,
+        finalPosition: Float,
+        fast: Boolean = false
+    ): SpringForce {
+        val attr = if (fast) {
+            MaterialR.attr.motionSpringFastSpatial
+        } else {
+            MaterialR.attr.motionSpringDefaultSpatial
+        }
+        return resolveThemeSpring(context, attr, finalPosition, SPATIAL_STIFFNESS, SPATIAL_DAMPING_RATIO)
+    }
+
+    fun resolveEffectsSpring(
+        context: Context,
+        finalPosition: Float,
+        fast: Boolean = false
+    ): SpringForce {
+        val attr = if (fast) {
+            MaterialR.attr.motionSpringFastEffects
+        } else {
+            MaterialR.attr.motionSpringDefaultEffects
+        }
+        return resolveThemeSpring(context, attr, finalPosition, EFFECTS_STIFFNESS, EFFECTS_DAMPING_RATIO)
+    }
+
+    private fun resolveThemeSpring(
+        context: Context,
+        @AttrRes attrResId: Int,
+        finalPosition: Float,
+        fallbackStiffness: Float,
+        fallbackDamping: Float
+    ): SpringForce {
+        val tv = TypedValue()
+        val resolved = if (context.theme.resolveAttribute(attrResId, tv, true)) {
+            runCatching { MotionUtils.resolveThemeSpringForce(context, attrResId, 0) }.getOrNull()
+        } else {
+            null
+        }
+        return (resolved ?: SpringForce()
+            .setStiffness(fallbackStiffness)
+            .setDampingRatio(fallbackDamping))
+            .setFinalPosition(finalPosition)
+    }
+
     fun springTo(
         view: View,
         property: DynamicAnimation.ViewProperty,
         finalValue: Float,
-        spatial: Boolean = true
+        spatial: Boolean = true,
+        fast: Boolean = true
     ): SpringAnimation? {
         if (!areAnimatorsEnabled()) {
             property.setValue(view, finalValue)
             return null
         }
         return SpringAnimation(view, property).apply {
-            spring = if (spatial) createSpatialSpring(finalValue) else createEffectsSpring(finalValue)
+            spring = if (spatial) {
+                resolveSpatialSpring(view.context, finalValue, fast)
+            } else {
+                resolveEffectsSpring(view.context, finalValue, fast)
+            }
             start()
         }
     }
@@ -51,12 +106,12 @@ object M3EMotionHelper {
         view.setOnTouchListener { v, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    springTo(v, DynamicAnimation.SCALE_X, pressedScale, spatial = true)
-                    springTo(v, DynamicAnimation.SCALE_Y, pressedScale, spatial = true)
+                    springTo(v, DynamicAnimation.SCALE_X, pressedScale, spatial = true, fast = true)
+                    springTo(v, DynamicAnimation.SCALE_Y, pressedScale, spatial = true, fast = true)
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    springTo(v, DynamicAnimation.SCALE_X, 1f, spatial = true)
-                    springTo(v, DynamicAnimation.SCALE_Y, 1f, spatial = true)
+                    springTo(v, DynamicAnimation.SCALE_X, 1f, spatial = true, fast = true)
+                    springTo(v, DynamicAnimation.SCALE_Y, 1f, spatial = true, fast = true)
                 }
             }
             false

@@ -82,15 +82,14 @@
         android:layout_marginStart="6dp"
         android:background="@drawable/map_badge_background"
         android:fontFamily="sans-serif-condensed-medium"
-        android:paddingLeft="4dp"
-        android:paddingRight="4dp"
-        android:textAllCaps="true"
-        android:textSize="10sp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:textAllCaps="false"
+        android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@android:id/title"
         app:layout_constraintEnd_toStartOf="@id/map_widget_frame"
         app:layout_constraintStart_toEndOf="@android:id/title"
         app:layout_constraintTop_toTopOf="@android:id/title"
-        tools:ignore="SmallSp"
         tools:text="pro" />
 
     <LinearLayout

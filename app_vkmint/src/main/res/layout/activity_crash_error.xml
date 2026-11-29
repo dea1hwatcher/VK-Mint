@@ -4,14 +4,16 @@
     android:id="@+id/item_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?colorPrimary">
+    android:background="?colorSurfaceContainer">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        app:cardBackgroundColor="#ffffff"
-        app:cardCornerRadius="10dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardBackgroundColor="?colorSurface"
+        app:cardCornerRadius="24dp"
         app:cardElevation="0dp">
 
         <LinearLayout
@@ -19,9 +21,9 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="@dimen/crash_activity_horizontal_margin"
+            android:paddingStart="@dimen/crash_activity_horizontal_margin"
             android:paddingTop="@dimen/crash_activity_vertical_margin"
-            android:paddingRight="@dimen/crash_activity_horizontal_margin"
+            android:paddingEnd="@dimen/crash_activity_horizontal_margin"
             android:paddingBottom="@dimen/crash_activity_vertical_margin">
 
             <androidx.appcompat.widget.AppCompatImageView
@@ -39,31 +41,32 @@
                 android:layout_marginTop="@dimen/crash_activity_vertical_margin"
                 android:gravity="center"
                 android:text="@string/crash_error_activity_error_occurred_explanation"
-                android:textColor="#333333"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
+                android:textColor="?colorOnSurface" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/crash_error_activity_restart_button"
-                android:layout_width="180dp"
+            <com.google.android.material.button.MaterialButtonGroup
+                style="@style/Widget.Material3Expressive.MaterialButtonGroup"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/crash_activity_vertical_margin"
-                android:stateListAnimator="@animator/clicked"
-                android:text="@string/crash_error_activity_restart_app"
-                android:textColor="#ffffff"
-                android:textStyle="bold"
-                app:icon="@drawable/crash_ic_close" />
+                android:orientation="vertical"
+                android:spacing="8dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/crash_error_activity_more_info_button"
-                android:layout_width="180dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/crash_activity_vertical_margin"
-                android:stateListAnimator="@animator/clicked"
-                android:text="@string/crash_error_activity_error_details"
-                android:textColor="#ffffff"
-                android:textStyle="bold"
-                app:icon="@drawable/crash_ic_error" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/crash_error_activity_restart_button"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/crash_error_activity_restart_app"
+                    app:icon="@drawable/crash_ic_close" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/crash_error_activity_more_info_button"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/crash_error_activity_error_details"
+                    app:icon="@drawable/crash_ic_error" />
+            </com.google.android.material.button.MaterialButtonGroup>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

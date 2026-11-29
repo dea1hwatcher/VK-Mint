@@ -68,4 +68,16 @@
     <string name="cd_remove">Удалить</string>
     <string name="cd_disable_postpone">Отменить отложенную запись</string>
     <string name="cd_photo_settings">Настройки фото</string>
+    <string name="cd_next">Далее</string>
+    <string name="cd_save_audio">Сохранить аудио</string>
+    <string name="cd_share">Поделиться</string>
+    <string name="cd_volume_up">Увеличить громкость</string>
+    <string name="cd_volume_down">Уменьшить громкость</string>
+    <string name="cd_fingerprint">Вход по отпечатку пальца</string>
+    <string name="cd_backspace">Удалить символ</string>
+    <string name="cd_pip">Картинка в картинке</string>
+    <string name="cd_rotate_video">Повернуть видео</string>
+    <string name="cd_info">Информация</string>
+    <string name="cd_open_player">Открыть аудиоплеер</string>
+    <string name="cd_refresh">Обновить</string>
 </resources>

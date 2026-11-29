@@ -7,7 +7,7 @@
     <bool name="is_tablet">false</bool>
     <dimen name="content_large_margin">16dp</dimen>
     <dimen name="pincode_row_height">64dp</dimen>
-    <dimen name="pincode_button_subtitle_text_size">8dp</dimen>
+    <dimen name="pincode_button_subtitle_text_size">12sp</dimen>
 
     <integer name="files_column_count">2</integer>
     <integer name="photos_column_count">3</integer>

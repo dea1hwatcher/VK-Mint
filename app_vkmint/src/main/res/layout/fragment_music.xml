@@ -39,18 +39,18 @@
             app:layout_behavior="com.vkmint.android.view.FABBehavior"
             app:maxImageSize="30dp" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/save_mode_button"
+            style="?attr/materialIconButtonFilledTonalStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_gravity="bottom|center_horizontal"
             android:layout_margin="@dimen/fab_margin"
-            android:background="@drawable/bg_tonal_pill_button"
             android:contentDescription="@string/cd_save_mode"
             android:elevation="3dp"
-            android:padding="12dp"
-            android:src="@drawable/save"
-            app:layout_behavior="com.google.android.material.behavior.HideBottomViewOnScrollBehavior"
-            app:tint="?colorOnSecondaryContainer" />
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:icon="@drawable/save"
+            app:layout_behavior="com.google.android.material.behavior.HideBottomViewOnScrollBehavior" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </LinearLayout>

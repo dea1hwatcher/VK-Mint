@@ -66,6 +66,12 @@
         <item name="messages_background_color">#151515</item>
         <item name="message_bubble_color">#313131</item>
         <item name="bottomSheetDialogTheme">@style/CustomBottomSheetDialog</item>
+        <item name="colorTertiary">#D3AEEA</item>
+        <item name="colorOnTertiary">#280F38</item>
+        <item name="colorTertiaryContainer">#4A2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
+        <item name="colorOutline">#8E9099</item>
+        <item name="colorOutlineVariant">#44474F</item>
     </style>
 
     <style name="App.DayNight.Ice" parent="App.DayNight">
@@ -87,6 +93,10 @@
         <item name="colorSecondaryContainer">#222427</item>
         <item name="colorSecondaryFixed">#DEEAF4</item>
         <item name="colorSecondaryFixedDim">#AEB9C2</item>
+        <item name="colorTertiary">#D5AEEA</item>
+        <item name="colorOnTertiary">#2A0F38</item>
+        <item name="colorTertiaryContainer">#4C2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
     </style>
 
     <style name="App.DayNight.IceGreen" parent="App.DayNight">
@@ -108,6 +118,10 @@
         <item name="colorSecondaryContainer">#1E231E</item>
         <item name="colorSecondaryFixed">#B6C0B7</item>
         <item name="colorSecondaryFixedDim">#8A938A</item>
+        <item name="colorTertiary">#D5AEEA</item>
+        <item name="colorOnTertiary">#2A0F38</item>
+        <item name="colorTertiaryContainer">#4C2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
     </style>
 
     <style name="App.DayNight.BlueRed" parent="App.DayNight">
@@ -129,6 +143,10 @@
         <item name="colorSecondaryContainer">#2A2122</item>
         <item name="colorSecondaryFixed">#F8E2E2</item>
         <item name="colorSecondaryFixedDim">#DDC6C6</item>
+        <item name="colorTertiary">#D5AEEA</item>
+        <item name="colorOnTertiary">#2A0F38</item>
+        <item name="colorTertiaryContainer">#4C2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
     </style>
 
     <style name="App.DayNight.VioletIce" parent="App.DayNight">
@@ -150,6 +168,10 @@
         <item name="colorSecondaryContainer">#1D2421</item>
         <item name="colorSecondaryFixed">#E0F1EC</item>
         <item name="colorSecondaryFixedDim">#BACAC5</item>
+        <item name="colorTertiary">#E9AEEA</item>
+        <item name="colorOnTertiary">#380F38</item>
+        <item name="colorTertiaryContainer">#622263</item>
+        <item name="colorOnTertiaryContainer">#F3DDF3</item>
     </style>
 
     <style name="App.DayNight.OldIce" parent="App.DayNight">
@@ -171,6 +193,10 @@
         <item name="colorSecondaryContainer">#222427</item>
         <item name="colorSecondaryFixed">#E4E9F0</item>
         <item name="colorSecondaryFixedDim">#C8CDD4</item>
+        <item name="colorTertiary">#D5AEEA</item>
+        <item name="colorOnTertiary">#2A0F38</item>
+        <item name="colorTertiaryContainer">#4C2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
     </style>
 
     <style name="App.DayNight.Cold" parent="App.DayNight">
@@ -192,6 +218,10 @@
         <item name="colorSecondaryContainer">#3D4758</item>
         <item name="colorSecondaryFixed">#E1E2E4</item>
         <item name="colorSecondaryFixedDim">#AFB0B2</item>
+        <item name="colorTertiary">#D3AEEA</item>
+        <item name="colorOnTertiary">#280F38</item>
+        <item name="colorTertiaryContainer">#4A2263</item>
+        <item name="colorOnTertiaryContainer">#EBDDF3</item>
     </style>
 
     <style name="App.DayNight.ColdGreen" parent="App.DayNight">
@@ -213,6 +243,10 @@
         <item name="colorSecondaryContainer">#444930</item>
         <item name="colorSecondaryFixed">#E1E6C3</item>
         <item name="colorSecondaryFixedDim">#A8AAA2</item>
+        <item name="colorTertiary">#B8E0C1</item>
+        <item name="colorOnTertiary">#15321C</item>
+        <item name="colorTertiaryContainer">#2C5936</item>
+        <item name="colorOnTertiaryContainer">#E8F8EC</item>
     </style>
 
     <style name="App.DayNight.CoffeePistachio" parent="App.DayNight">
@@ -234,6 +268,10 @@
         <item name="colorSecondaryContainer">#2c2c29</item>
         <item name="colorSecondaryFixed">#D0D0CF</item>
         <item name="colorSecondaryFixedDim">#A1A19F</item>
+        <item name="colorTertiary">#CEE2B6</item>
+        <item name="colorOnTertiary">#253314</item>
+        <item name="colorTertiaryContainer">#445B2A</item>
+        <item name="colorOnTertiaryContainer">#F9FFF0</item>
     </style>
 
     <style name="App.DayNight.ColdGold" parent="App.DayNight">
@@ -255,6 +293,10 @@
         <item name="colorSecondaryContainer">#302F2C</item>
         <item name="colorSecondaryFixed">#EDECE7</item>
         <item name="colorSecondaryFixedDim">#A6A3A0</item>
+        <item name="colorTertiary">#E8AEEA</item>
+        <item name="colorOnTertiary">#370F38</item>
+        <item name="colorTertiaryContainer">#612263</item>
+        <item name="colorOnTertiaryContainer">#F3DDF3</item>
     </style>
 
     <style name="App.DayNight.Fire" parent="App.DayNight">
@@ -276,6 +318,10 @@
         <item name="colorSecondaryContainer">#292420</item>
         <item name="colorSecondaryFixed">#F4EBDE</item>
         <item name="colorSecondaryFixedDim">#D8CFC2</item>
+        <item name="colorTertiary">#C5EAAE</item>
+        <item name="colorOnTertiary">#1F380F</item>
+        <item name="colorTertiaryContainer">#3B6322</item>
+        <item name="colorOnTertiaryContainer">#FFFFFD</item>
     </style>
 
     <style name="App.DayNight.Red" parent="App.DayNight">
@@ -297,6 +343,10 @@
         <item name="colorSecondaryContainer">#261F1F</item>
         <item name="colorSecondaryFixed">#F5E4E3</item>
         <item name="colorSecondaryFixedDim">#D0C0BE</item>
+        <item name="colorTertiary">#E8EAAE</item>
+        <item name="colorOnTertiary">#38380F</item>
+        <item name="colorTertiaryContainer">#626322</item>
+        <item name="colorOnTertiaryContainer">#FFFFFF</item>
     </style>
 
     <style name="App.DayNight.Contrast" parent="App.DayNight">
@@ -320,6 +370,10 @@
         <item name="colorSecondaryContainer">#2C2C2C</item>
         <item name="colorSecondaryFixed">#EAEAEA</item>
         <item name="colorSecondaryFixedDim">#CECECE</item>
+        <item name="colorTertiary">#C1CFD7</item>
+        <item name="colorOnTertiary">#1C262C</item>
+        <item name="colorTertiaryContainer">#36464F</item>
+        <item name="colorOnTertiaryContainer">#E4E9EC</item>
     </style>
 
     <style name="App.DayNight.RedViolet" parent="App.DayNight">
@@ -341,6 +395,10 @@
         <item name="colorSecondaryContainer">#242029</item>
         <item name="colorSecondaryFixed">#EBDCF6</item>
         <item name="colorSecondaryFixedDim">#CFC0DA</item>
+        <item name="colorTertiary">#E4EAAE</item>
+        <item name="colorOnTertiary">#35380F</item>
+        <item name="colorTertiaryContainer">#5D6322</item>
+        <item name="colorOnTertiaryContainer">#FFFFFF</item>
     </style>
 
     <style name="App.DayNight.Violet" parent="App.DayNight">
@@ -362,6 +420,10 @@
         <item name="colorSecondaryContainer">#24202A</item>
         <item name="colorSecondaryFixed">#EADCF6</item>
         <item name="colorSecondaryFixedDim">#CEC0DB</item>
+        <item name="colorTertiary">#EAAEC5</item>
+        <item name="colorOnTertiary">#380F1F</item>
+        <item name="colorTertiaryContainer">#63223B</item>
+        <item name="colorOnTertiaryContainer">#F3DDE5</item>
     </style>
 
     <style name="App.DayNight.YellowViolet" parent="App.DayNight">
@@ -383,6 +445,10 @@
         <item name="colorSecondaryContainer">#24202A</item>
         <item name="colorSecondaryFixed">#EADCF6</item>
         <item name="colorSecondaryFixedDim">#CEC0DB</item>
+        <item name="colorTertiary">#C5EAAE</item>
+        <item name="colorOnTertiary">#1F380F</item>
+        <item name="colorTertiaryContainer">#3B6322</item>
+        <item name="colorOnTertiaryContainer">#FFFFFD</item>
     </style>
 
     <style name="App.DayNight.NeonYellowIce" parent="App.DayNight">
@@ -404,6 +470,10 @@
         <item name="colorSecondaryContainer">#1F2728</item>
         <item name="colorSecondaryFixed">#DBEFF3</item>
         <item name="colorSecondaryFixedDim">#BFD3D7</item>
+        <item name="colorTertiary">#AEEABB</item>
+        <item name="colorOnTertiary">#0F3818</item>
+        <item name="colorTertiaryContainer">#226330</item>
+        <item name="colorOnTertiaryContainer">#F5FFFA</item>
     </style>
 
     <style name="App.DayNight.FuxiaNeonYellow" parent="App.DayNight">
@@ -425,6 +495,10 @@
         <item name="colorSecondaryContainer">#27281F</item>
         <item name="colorSecondaryFixed">#EEF3DB</item>
         <item name="colorSecondaryFixedDim">#D2D7BF</item>
+        <item name="colorTertiary">#EAC5AE</item>
+        <item name="colorOnTertiary">#381F0F</item>
+        <item name="colorTertiaryContainer">#633B22</item>
+        <item name="colorOnTertiaryContainer">#F3E5DD</item>
     </style>
 
     <style name="App.DayNight.FuxiaNeonViolet" parent="App.DayNight">
@@ -446,6 +520,10 @@
         <item name="colorSecondaryContainer">#251F29</item>
         <item name="colorSecondaryFixed">#ECDCF4</item>
         <item name="colorSecondaryFixedDim">#D0BFD7</item>
+        <item name="colorTertiary">#EAE0AE</item>
+        <item name="colorOnTertiary">#38320F</item>
+        <item name="colorTertiaryContainer">#635822</item>
+        <item name="colorOnTertiaryContainer">#FFFFED</item>
     </style>
 
     <style name="App.DayNight.Green" parent="App.DayNight">
@@ -467,6 +545,10 @@
         <item name="colorSecondaryContainer">#1E231E</item>
         <item name="colorSecondaryFixed">#B6C0B7</item>
         <item name="colorSecondaryFixedDim">#8A938A</item>
+        <item name="colorTertiary">#AEEAD9</item>
+        <item name="colorOnTertiary">#0F382D</item>
+        <item name="colorTertiaryContainer">#226351</item>
+        <item name="colorOnTertiaryContainer">#FDFFFF</item>
     </style>
 
     <style name="App.DayNight.VioletGray" parent="App.DayNight">
@@ -488,6 +570,10 @@
         <item name="colorSecondaryContainer">#2C2C2C</item>
         <item name="colorSecondaryFixed">#585858</item>
         <item name="colorSecondaryFixedDim">#363636</item>
+        <item name="colorTertiary">#E5B3C6</item>
+        <item name="colorOnTertiary">#351220</item>
+        <item name="colorTertiaryContainer">#5E263C</item>
+        <item name="colorOnTertiaryContainer">#F2DEE6</item>
     </style>
 
     <style name="App.DayNight.PinkGray" parent="App.DayNight">
@@ -509,6 +595,10 @@
         <item name="colorSecondaryContainer">#2C2C2C</item>
         <item name="colorSecondaryFixed">#585858</item>
         <item name="colorSecondaryFixedDim">#363636</item>
+        <item name="colorTertiary">#E8D6B0</item>
+        <item name="colorOnTertiary">#372B10</item>
+        <item name="colorTertiaryContainer">#614D23</item>
+        <item name="colorOnTertiaryContainer">#FBF4E5</item>
     </style>
 
     <style name="App.DayNight.Gray" parent="App.DayNight">
@@ -530,6 +620,10 @@
         <item name="colorSecondaryContainer">#2C2C2C</item>
         <item name="colorSecondaryFixed">#868686</item>
         <item name="colorSecondaryFixedDim">#606060</item>
+        <item name="colorTertiary">#C1CFD7</item>
+        <item name="colorOnTertiary">#1C262C</item>
+        <item name="colorTertiaryContainer">#36464F</item>
+        <item name="colorOnTertiaryContainer">#E4E9EC</item>
     </style>
 
     <style name="App.DayNight.Orange" parent="App.DayNight">
@@ -551,6 +645,10 @@
         <item name="colorSecondaryContainer">#2A2320</item>
         <item name="colorSecondaryFixed">#F7E8DD</item>
         <item name="colorSecondaryFixedDim">#DBCCC1</item>
+        <item name="colorTertiary">#DAEAAE</item>
+        <item name="colorOnTertiary">#2E380F</item>
+        <item name="colorTertiaryContainer">#526322</item>
+        <item name="colorOnTertiaryContainer">#FFFFFF</item>
     </style>
 
     <style name="App.DayNight.OrangeGray" parent="App.DayNight">
@@ -572,6 +670,10 @@
         <item name="colorSecondaryContainer">#2C2C2C</item>
         <item name="colorSecondaryFixed">#868686</item>
         <item name="colorSecondaryFixedDim">#606060</item>
+        <item name="colorTertiary">#D9E8B0</item>
+        <item name="colorOnTertiary">#2D3710</item>
+        <item name="colorTertiaryContainer">#516123</item>
+        <item name="colorOnTertiaryContainer">#FFFFFF</item>
     </style>
 
     <style name="App.DayNight.Lineage" parent="App.DayNight">
@@ -593,6 +695,10 @@
         <item name="colorSecondaryContainer">#212825</item>
         <item name="colorSecondaryFixed">#E1F0EC</item>
         <item name="colorSecondaryFixedDim">#C4D4D0</item>
+        <item name="colorTertiary">#B2AEEA</item>
+        <item name="colorOnTertiary">#110F38</item>
+        <item name="colorTertiaryContainer">#252263</item>
+        <item name="colorOnTertiaryContainer">#DEDDF3</item>
     </style>
 
     <style name="App.DayNight.Ice.Amoled" parent="App.DayNight.Ice">
