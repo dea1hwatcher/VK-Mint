@@ -1,0 +1,126 @@
+package com.vkmint.android.fragment.search.wallsearch
+
+import android.os.Bundle
+import com.vkmint.android.db.model.PostUpdate
+import com.vkmint.android.domain.Repository
+import com.vkmint.android.domain.interfaces.ILikesInteractor
+import com.vkmint.android.domain.interfaces.IWallsRepository
+import com.vkmint.android.fragment.search.abssearch.AbsSearchPresenter
+import com.vkmint.android.fragment.search.criteria.WallSearchCriteria
+import com.vkmint.android.fragment.search.nextfrom.IntNextFrom
+import com.vkmint.android.getParcelableCompat
+import com.vkmint.android.model.Post
+import com.vkmint.android.requireNonNull
+import com.vkmint.android.settings.Settings
+import com.vkmint.android.trimmedNonNullNoEmpty
+import com.vkmint.android.util.Utils
+import com.vkmint.android.util.coroutines.CoroutinesUtils.dummy
+import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
+import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+class WallSearchPresenter(
+    accountId: Long,
+    criteria: WallSearchCriteria?,
+    savedInstanceState: Bundle?
+) : AbsSearchPresenter<IWallSearchView, WallSearchCriteria, Post, IntNextFrom>(
+    accountId,
+    criteria,
+    savedInstanceState
+) {
+    override fun readParcelSaved(savedInstanceState: Bundle, key: String): WallSearchCriteria? {
+        return savedInstanceState.getParcelableCompat(key)
+    }
+
+    private val walls: IWallsRepository = Repository.walls
+    private fun onPostMinorUpdates(update: PostUpdate) {
+        for (i in data.indices) {
+            val post = data[i]
+            if (post.vkid == update.postId && post.ownerId == update.ownerId) {
+                update.likeUpdate.requireNonNull {
+                    post.setLikesCount(it.count)
+                    post.setUserLikes(it.isLiked)
+                }
+                update.deleteUpdate.requireNonNull {
+                    post.setDeleted(it.isDeleted)
+                }
+                var pinStateChanged = false
+                update.pinUpdate.requireNonNull {
+                    pinStateChanged = true
+                    for (p in data) {
+                        p.setPinned(false)
+                    }
+                    post.setPinned(it.isPinned)
+                }
+                if (pinStateChanged) {
+                    view?.notifyDataSetChanged()
+                } else {
+                    view?.notifyItemChanged(
+                        i
+                    )
+                }
+                break
+            }
+        }
+    }
+
+    override val initialNextFrom: IntNextFrom
+        get() = IntNextFrom(0)
+
+    override fun isAtLast(startFrom: IntNextFrom): Boolean {
+        return startFrom.offset == 0
+    }
+
+    override fun doSearch(
+        accountId: Long,
+        criteria: WallSearchCriteria,
+        startFrom: IntNextFrom
+    ): Flow<Pair<List<Post>, IntNextFrom>> {
+        val offset = startFrom.offset
+        val nextFrom = IntNextFrom(offset + COUNT)
+        return walls.search(accountId, criteria.ownerId, criteria.query, true, COUNT, offset)
+            .map { Pair(it.first, nextFrom) }
+    }
+
+    override fun instantiateEmptyCriteria(): WallSearchCriteria {
+        // not supported
+        throw UnsupportedOperationException()
+    }
+
+    override fun canSearch(criteria: WallSearchCriteria?): Boolean {
+        return criteria?.query.trimmedNonNullNoEmpty()
+    }
+
+    fun fireShowCopiesClick(post: Post) {
+        fireCopiesLikesClick("post", post.ownerId, post.vkid, ILikesInteractor.FILTER_COPIES)
+    }
+
+    fun fireShowLikesClick(post: Post) {
+        fireCopiesLikesClick("post", post.ownerId, post.vkid, ILikesInteractor.FILTER_LIKES)
+    }
+
+    fun fireLikeClick(post: Post) {
+        if (Settings.get().main().isDisable_likes || Utils.isHiddenAccount(
+                accountId
+            )
+        ) {
+            return
+        }
+        appendJob(
+            walls.like(accountId, post.ownerId, post.vkid, !post.isUserLikes)
+                .fromIOToMain(dummy()) { t ->
+                    showError(t)
+                })
+    }
+
+    companion object {
+        private const val COUNT = 30
+    }
+
+    init {
+        appendJob(
+            walls.observeMinorChanges()
+                .sharedFlowToMain { onPostMinorUpdates(it) })
+    }
+}

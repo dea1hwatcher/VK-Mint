@@ -1,0 +1,105 @@
+package com.vkmint.android.domain.impl
+
+import com.vkmint.android.api.interfaces.INetworker
+import com.vkmint.android.api.model.AccessIdPair
+import com.vkmint.android.db.interfaces.IDocsStorage
+import com.vkmint.android.db.model.entity.DocumentDboEntity
+import com.vkmint.android.domain.interfaces.IDocsInteractor
+import com.vkmint.android.domain.mappers.Dto2Entity.mapDoc
+import com.vkmint.android.domain.mappers.Dto2Model.transform
+import com.vkmint.android.domain.mappers.Entity2Model.buildDocumentFromDbo
+import com.vkmint.android.exception.NotFoundException
+import com.vkmint.android.fragment.search.criteria.DocumentSearchCriteria
+import com.vkmint.android.model.Document
+import com.vkmint.android.model.criteria.DocsCriteria
+import com.vkmint.android.util.Utils.listEmptyIfNull
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.map
+
+class DocsInteractor(private val networker: INetworker, private val cache: IDocsStorage) :
+    IDocsInteractor {
+    override fun request(accountId: Long, ownerId: Long, filter: Int): Flow<List<Document>> {
+        return networker.vkDefault(accountId)
+            .docs().get(ownerId, null, null, filter)
+            .map { items ->
+                listEmptyIfNull(
+                    items.items
+                )
+            }
+            .flatMapConcat { dtos ->
+                val documents: MutableList<Document> = ArrayList(dtos.size)
+                val entities: MutableList<DocumentDboEntity> = ArrayList(dtos.size)
+                for (dto in dtos) {
+                    documents.add(transform(dto))
+                    entities.add(mapDoc(dto))
+                }
+                cache.store(accountId, ownerId, entities, true)
+                    .map {
+                        documents
+                    }
+            }
+    }
+
+    override fun getCacheData(accountId: Long, ownerId: Long, filter: Int): Flow<List<Document>> {
+        return cache.get(DocsCriteria(accountId, ownerId).setFilter(filter))
+            .map { entities ->
+                val documents: MutableList<Document> = ArrayList(entities.size)
+                for (entity in entities) {
+                    documents.add(buildDocumentFromDbo(entity))
+                }
+                documents
+            }
+    }
+
+    override fun add(accountId: Long, docId: Int, ownerId: Long, accessKey: String?): Flow<Int> {
+        return networker.vkDefault(accountId)
+            .docs()
+            .add(ownerId, docId, accessKey)
+    }
+
+    override fun findById(
+        accountId: Long,
+        ownerId: Long,
+        docId: Int,
+        accessKey: String?
+    ): Flow<Document> {
+        return networker.vkDefault(accountId)
+            .docs()
+            .getById(listOf(AccessIdPair(docId, ownerId, accessKey)))
+            .map { dtos ->
+                if (dtos.isEmpty()) {
+                    throw NotFoundException()
+                }
+                transform(dtos[0])
+            }
+    }
+
+    override fun search(
+        accountId: Long,
+        criteria: DocumentSearchCriteria,
+        count: Int,
+        offset: Int
+    ): Flow<List<Document>> {
+        return networker.vkDefault(accountId)
+            .docs()
+            .search(criteria.query, count, offset)
+            .map { items ->
+                val dtos = listEmptyIfNull(
+                    items.items
+                )
+                val documents: MutableList<Document> = ArrayList()
+                for (dto in dtos) {
+                    documents.add(transform(dto))
+                }
+                documents
+            }
+    }
+
+    override fun delete(accountId: Long, docId: Int, ownerId: Long): Flow<Boolean> {
+        return networker.vkDefault(accountId)
+            .docs()
+            .delete(ownerId, docId)
+            .flatMapConcat { cache.delete(accountId, docId, ownerId) }
+    }
+}

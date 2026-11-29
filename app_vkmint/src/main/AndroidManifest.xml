@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="auto">
+
+    <queries>
+        <package android:name="com.coub.android" />
+        <package android:name="org.schabi.newpipe" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="app.revanced.android.youtube" />
+        <package android:name="app.rvx.android.youtube" />
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
+        </intent>
+    </queries>
+
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.screen.PORTRAIT"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera2"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission
+        android:name="android.permission.INSTALL_SHORTCUT"
+        tools:ignore="SystemPermissionTypo" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:ignore="ForegroundServicesPolicy" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="AllFilesAccessPolicy,ScopedStorage" />
+
+    <application
+        android:name="com.vkmint.android.App"
+        android:allowAudioPlaybackCapture="true"
+        android:enableOnBackInvokedCallback="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/App.DayNight"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="tiramisu">
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
+
+        <activity
+            android:name="com.vkmint.android.activity.LoginActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/authorization" />
+
+        <activity
+            android:name="com.vkmint.android.activity.ValidateActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/validate" />
+
+        <activity
+            android:name="com.vkmint.android.activity.ProxyManagerActivity"
+            android:label="@string/proxy_manager_title" />
+
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:theme="@style/App.DayNight" />
+
+        <activity
+            android:name="com.vkmint.android.activity.ChatActivityBubbles"
+            android:allowEmbedded="true"
+            android:configChanges="keyboardHidden|orientation"
+            android:documentLaunchMode="always"
+            android:label="@string/chat"
+            android:resizeableActivity="true"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.PostPublishPrepareActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_to_wall_label"
+            android:theme="@style/MyTransparentDialog">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="video/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="video/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="text/plain" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.PhotosActivity"
+            android:label="@string/photos" />
+
+        <activity
+            android:name="com.vkmint.android.activity.PostCreateActivity"
+            android:label="@string/share_to_wall_label"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden">
+
+            <!--<intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="text/plain" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>-->
+
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.MainActivity"
+            android:configChanges="keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/SplashTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:host="*" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="audio/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.DefaultVKMintAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.BlueVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_blue"
+            android:roundIcon="@mipmap/vkmint_blue"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.GreenVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_green"
+            android:roundIcon="@mipmap/vkmint_green"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.YellowVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_yellow"
+            android:roundIcon="@mipmap/vkmint_yellow"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.VioletVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_violet"
+            android:roundIcon="@mipmap/vkmint_violet"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.LineageVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_lineage"
+            android:roundIcon="@mipmap/vkmint_lineage"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.RedVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_red"
+            android:roundIcon="@mipmap/vkmint_red"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.BlackVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_black"
+            android:roundIcon="@mipmap/vkmint_black"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.VKVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vk_official"
+            android:roundIcon="@mipmap/vk_official"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vkmint.android.activity.alias.WhiteVKMintAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/vkmint_white"
+            android:roundIcon="@mipmap/vkmint_white"
+            android:targetActivity="com.vkmint.android.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="com.vkmint.android.activity.selectprofiles.SelectProfilesActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.SwipebleActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:exported="true"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="vk.com" />
+                <data android:host="vk.ru" />
+                <data android:host="vk.cc" />
+                <data android:host="vk.me" />
+                <data android:host="vkvideo.ru" />
+                <data android:host="m.vk.com" />
+                <data android:host="m.vk.ru" />
+                <data android:host="m.vkvideo.ru" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.ChatActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/chat"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.photopager.PhotoPagerActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/photos"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.gifpager.GifPagerActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/gif_player"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.storypager.StoryPagerActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/story"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.shortvideopager.ShortVideoPagerActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/clips"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.SinglePhotoActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:exported="true"
+            android:label="@string/photo"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="image/*" />
+                <data android:host="*" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.NotReadMessagesActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:label="@string/not_read"
+            android:theme="@style/App.DayNight.Swipes"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="com.vkmint.android.activity.LocalJsonToChatActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:exported="true"
+            android:label="@string/chat_json"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:host="*" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/x-javascript" />
+                <data android:mimeType="text/javascript" />
+                <data android:mimeType="text/x-javascript" />
+                <data android:mimeType="text/x-json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.LottieActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:exported="true"
+            android:label="@string/lottie_preview"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity">
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:host="*" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/x-javascript" />
+                <data android:mimeType="text/javascript" />
+                <data android:mimeType="text/x-javascript" />
+                <data android:mimeType="text/x-json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.SendAttachmentsActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:exported="true"
+            android:label="@string/share_to_message"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="video/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="video/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:mimeType="text/plain" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.AttachmentsActivity"
+            android:label="@string/attachments" />
+
+        <activity
+            android:name="com.vkmint.android.activity.VideoSelectActivity"
+            android:label="@string/videos" />
+        <activity
+            android:name="com.vkmint.android.activity.AudioSelectActivity"
+            android:label="@string/audios" />
+
+        <activity
+            android:name="com.vkmint.android.activity.AccountsActivity"
+            android:label="@string/account_manager" />
+
+        <activity
+            android:name="com.vkmint.android.activity.FileManagerSelectActivity"
+            android:theme="@style/App.DayNight.Swipes" />
+
+        <activity
+            android:name="com.vkmint.android.activity.DeltaOwnerActivity"
+            android:exported="true"
+            android:label="@string/delta"
+            android:theme="@style/App.DayNight.Swipes">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:host="*" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/x-javascript" />
+                <data android:mimeType="text/javascript" />
+                <data android:mimeType="text/x-javascript" />
+                <data android:mimeType="text/x-json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.vkmint.android.activity.PhotoAlbumsActivity"
+            android:label="@string/photos" />
+
+        <activity
+            android:name="com.vkmint.android.activity.VideoPlayerActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/App.DayNight.Swipes" />
+
+        <activity android:name="com.vkmint.android.activity.EnterPinActivity" />
+
+        <activity
+            android:name="com.vkmint.android.activity.EnterPinActivityPortraitOnly"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity android:name="com.vkmint.android.activity.CreatePinActivity" />
+
+        <activity
+            android:name="com.vkmint.android.activity.CameraScanActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
+            android:label="@string/scan_qr"
+            android:theme="@style/App.DayNight.Swipes"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name="com.vkmint.android.activity.DualTabPhotoActivity"
+            android:label="@string/photos" />
+
+        <activity
+            android:name="com.vkmint.android.activity.crash.DefaultErrorActivity"
+            android:process=":vkmint_error_activity"
+            android:theme="@style/App.DayNight.Swipes" />
+
+        <activity
+            android:name="com.vkmint.android.activity.captcha.web.VKCaptchaWebViewActivity"
+            android:launchMode="singleTask"
+            android:theme="@style/App.DayNight.Swipes" />
+
+        <service
+            android:name="com.vkmint.android.service.NotificationIntentService"
+            android:exported="false" />
+
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name="com.vkmint.android.service.KeepLongpollService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="longpoll" />
+        </service>
+
+        <service
+            android:name="com.vkmint.android.FcmListenerService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.vkmint.android.media.music.MusicPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name="com.vkmint.android.db.VKMintContentProvider"
+            android:authorities="${applicationId}.providers.VKMintMessages"
+            android:exported="false"
+            android:multiprocess="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.file_provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

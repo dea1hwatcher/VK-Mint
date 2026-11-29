@@ -1,0 +1,644 @@
+package com.vkmint.android.fragment.messages.chat.sheet
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.vkmint.android.Includes
+import com.vkmint.android.R
+import com.vkmint.android.db.AttachmentFor
+import com.vkmint.android.domain.interfaces.IAttachmentsRepository
+import com.vkmint.android.domain.interfaces.IAttachmentsRepository.IBaseEvent
+import com.vkmint.android.fragment.base.RxSupportPresenter
+import com.vkmint.android.getParcelableArrayListCompat
+import com.vkmint.android.getParcelableCompat
+import com.vkmint.android.model.AbsModel
+import com.vkmint.android.model.AttachmentEntry
+import com.vkmint.android.model.LocalPhoto
+import com.vkmint.android.model.ModelsBundle
+import com.vkmint.android.model.Photo
+import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.android.orZero
+import com.vkmint.android.settings.Settings
+import com.vkmint.android.upload.IUploadManager
+import com.vkmint.android.upload.IUploadManager.IProgressUpdate
+import com.vkmint.android.upload.MessageMethod
+import com.vkmint.android.upload.Upload
+import com.vkmint.android.upload.UploadDestination
+import com.vkmint.android.upload.UploadIntent
+import com.vkmint.android.upload.UploadUtils
+import com.vkmint.android.util.AppPerms.hasCameraPermission
+import com.vkmint.android.util.FileUtil.createImageFile
+import com.vkmint.android.util.FileUtil.getExportedUriForFile
+import com.vkmint.android.util.Utils.findIndexByPredicate
+import com.vkmint.android.util.coroutines.CoroutinesUtils.fromIOToMain
+import com.vkmint.android.util.coroutines.CoroutinesUtils.hiddenIO
+import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.zip
+import java.io.File
+import java.io.IOException
+
+class MessageAttachmentsPresenter(
+    private val accountId: Long,
+    private val messageOwnerId: Long,
+    private val cmId: Int,
+    private val peerId: Long,
+    bundle: ModelsBundle?,
+    private val isGroupChat: Boolean,
+    savedInstanceState: Bundle?
+) : RxSupportPresenter<IMessageAttachmentsView>(savedInstanceState) {
+    private val entries: MutableList<AttachmentEntry> = ArrayList()
+    private val attachmentsRepository: IAttachmentsRepository = Includes.attachmentsRepository
+    private val destination: UploadDestination = UploadDestination.forMessage(cmId, peerId)
+    private val uploadManager: IUploadManager = Includes.uploadManager
+    private var currentPhotoCameraUri: Uri? = null
+    private fun handleInputModels(bundle: ModelsBundle?) {
+        if (bundle == null) {
+            return
+        }
+        for (model in bundle) {
+            entries.add(AttachmentEntry(true, model).setAccompanying(true))
+        }
+    }
+
+    private fun resolveEmptyViewVisibility() {
+        view?.setEmptyViewVisible(
+            entries.isEmpty()
+        )
+    }
+
+    private fun onUploadProgressUpdates(updates: IProgressUpdate?) {
+        updates?.let { update ->
+            val index = findUploadObjectIndex(update.id)
+            if (index != -1) {
+                val upId = entries[index].id
+                val upload = entries[index].attachment as Upload
+                if (upload.status != Upload.STATUS_UPLOADING) {
+                    // for uploading only
+                    return
+                }
+                upload.progress = update.progress
+                view?.changePercentageSmoothly(
+                    upId,
+                    update.progress
+                )
+            }
+        }
+    }
+
+    private fun onUploadStatusChanges(upload: Upload) {
+        val index = findUploadObjectIndex(upload.getObjectId())
+        if (index != -1) {
+            (entries[index].attachment as Upload)
+                .setStatus(upload.status).errorText = upload.errorText
+            view?.notifyItemChanged(
+                index
+            )
+        }
+    }
+
+    private fun onUploadsRemoved(ids: IntArray) {
+        for (id in ids) {
+            val index = findUploadObjectIndex(id)
+            if (index != -1) {
+                entries.removeAt(index)
+                view?.notifyEntryRemoved(
+                    index
+                )
+                resolveEmptyViewVisibility()
+            }
+        }
+    }
+
+    private fun onUploadsAdded(uploads: List<Upload>) {
+        var count = 0
+        for (i in uploads.indices.reversed()) {
+            val upload = uploads[i]
+            if (destination.compareTo(upload.destination)) {
+                val index = findUploadObjectIndex(upload.getObjectId())
+                if (index == -1) {
+                    val entry = AttachmentEntry(true, upload)
+                    entries.add(0, entry)
+                    count++
+                }
+            }
+        }
+        if (count > 0) {
+            view?.notifyDataAdded(0, count)
+        }
+        resolveEmptyViewVisibility()
+    }
+
+    private fun findUploadObjectIndex(id: Int): Int {
+        return findIndexByPredicate(
+            entries
+        ) {
+            val model = it.attachment
+            model is Upload && model.getObjectId() == id
+        }
+    }
+
+    private fun onAttachmentRemoved(key: String) {
+        for (i in entries.indices) {
+            if (entries[i].attachment.getAttachmentKey() == key) {
+                entries.removeAt(i)
+                view?.notifyEntryRemoved(
+                    i
+                )
+                break
+            }
+        }
+        resolveEmptyViewVisibility()
+    }
+
+    private fun onAttachmentsAdded(dtos: List<AbsModel>) {
+        onDataReceived(entities2entries(dtos))
+    }
+
+    private fun loadData() {
+        appendJob(
+            createLoadAllSingle()
+                .fromIOToMain { onDataReceived(it) }
+        )
+    }
+
+    private fun createLoadAllSingle(): Flow<List<AttachmentEntry>> {
+        return attachmentsRepository
+            .getAttachments(
+                accountId = messageOwnerId,
+                attachmentFor = AttachmentFor.MESSAGE,
+                attachToDbId = 0,
+                attachToElement = Pair(peerId, cmId)
+            )
+            .map { entities2entries(it) }
+            .zip(
+                uploadManager[messageOwnerId, destination]
+            ) { atts, uploads ->
+                val data: MutableList<AttachmentEntry> = ArrayList(atts.size + uploads.size)
+                for (u in uploads) {
+                    data.add(AttachmentEntry(true, u))
+                }
+                data.addAll(atts)
+                data
+            }
+    }
+
+    private fun onDataReceived(data: List<AttachmentEntry>) {
+        if (data.isEmpty()) {
+            return
+        }
+        val startCount = entries.size
+        entries.addAll(data)
+        resolveEmptyViewVisibility()
+        view?.notifyDataAdded(
+            startCount,
+            data.size
+        )
+    }
+
+    override fun onGuiCreated(viewHost: IMessageAttachmentsView) {
+        super.onGuiCreated(viewHost)
+        viewHost.displayAttachments(entries)
+        resolveEmptyViewVisibility()
+    }
+
+    fun fireAddPhotoButtonClick() {
+        // Если сообщения группы - предлагать фотографии сообщества, а не группы
+        view?.addPhoto(
+            accountId, messageOwnerId
+        )
+    }
+
+    fun firePhotosSelected(
+        context: Context,
+        photos: ArrayList<Photo>?,
+        localPhotos: ArrayList<LocalPhoto>?,
+        file: String?,
+        videoUri: Uri?
+    ) {
+        when {
+            file.nonNullNoEmpty() -> doUploadFile(context, file)
+            photos.nonNullNoEmpty() -> {
+                fireAttachmentsSelected(photos)
+            }
+
+            localPhotos.nonNullNoEmpty() -> {
+                doUploadPhotos(localPhotos)
+            }
+
+            videoUri != null -> {
+                doUploadVideo(videoUri.toString())
+            }
+        }
+    }
+
+    private fun doUploadFile(context: Context, file: String) {
+        for (i in Settings.get().main().photoExt) {
+            if (file.endsWith(i, true)) {
+                val size = Settings.get()
+                    .main()
+                    .uploadImageSize
+                when (size) {
+                    null -> {
+                        view?.displaySelectUploadFileSizeDialog(
+                            file
+                        )
+                    }
+
+                    Upload.IMAGE_SIZE_CROPPING -> {
+                        view?.displayCropPhotoDialog(
+                            Uri.fromFile(File(file))
+                        )
+                    }
+
+                    else -> {
+                        doUploadFile(file, size, 1)
+                    }
+                }
+                return
+            }
+        }
+        for (i in Settings.get().main().videoExt) {
+            if (file.endsWith(i, true)) {
+                doUploadFile(
+                    file,
+                    0,
+                    0
+                )
+                return
+            }
+        }
+        for (i in Settings.get().main().audioExt) {
+            if (file.endsWith(i, true)) {
+                doUploadFile(
+                    file,
+                    0,
+                    2
+                )
+                return
+            }
+        }
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.select)
+            .setNegativeButton(R.string.video) { _, _ ->
+                doUploadFile(
+                    file,
+                    0,
+                    0
+                )
+            }
+            .setNeutralButton(R.string.select_audio) { _, _ ->
+                doUploadFile(
+                    file,
+                    0,
+                    2
+                )
+            }
+            .setPositiveButton(R.string.photo) { _, _ ->
+                val size = Settings.get()
+                    .main()
+                    .uploadImageSize
+                when (size) {
+                    null -> {
+                        view?.displaySelectUploadFileSizeDialog(
+                            file
+                        )
+                    }
+
+                    Upload.IMAGE_SIZE_CROPPING -> {
+                        view?.displayCropPhotoDialog(
+                            Uri.fromFile(File(file))
+                        )
+                    }
+
+                    else -> {
+                        doUploadFile(file, size, 1)
+                    }
+                }
+            }
+            .create().show()
+    }
+
+    private fun doUploadPhotos(photos: List<LocalPhoto>) {
+        val size = Settings.get()
+            .main()
+            .uploadImageSize
+        when (size) {
+            null -> {
+                view?.displaySelectUploadPhotoSizeDialog(
+                    photos
+                )
+            }
+
+            Upload.IMAGE_SIZE_CROPPING if photos.size == 1 -> {
+                var to_up = photos[0].fullImageUri ?: return
+                if (to_up.path?.let { File(it).isFile } == true) {
+                    to_up = Uri.fromFile(to_up.path?.let { File(it) })
+                }
+                val finalTo_up = to_up
+                view?.displayCropPhotoDialog(
+                    finalTo_up
+                )
+            }
+
+            else -> {
+                doUploadPhotos(photos, size)
+            }
+        }
+    }
+
+    fun doUploadFile(file: String, size: Int, type: Int) {
+        val intents: List<UploadIntent> = when (type) {
+            0 -> {
+                UploadUtils.createIntents(
+                    accountId = messageOwnerId, destination = UploadDestination.forMessage(
+                        cmId, MessageMethod.VIDEO, peerId
+                    ), file = file, size = size, autoCommit = true
+                )
+            }
+
+            1 -> {
+                UploadUtils.createIntents(
+                    accountId = messageOwnerId,
+                    destination = destination,
+                    file = file,
+                    size = size,
+                    autoCommit = true
+                )
+            }
+
+            else -> {
+                UploadUtils.createIntents(
+                    accountId = messageOwnerId, destination = UploadDestination.forMessage(
+                        cmId, MessageMethod.AUDIO, peerId
+                    ), file = file, size = size, autoCommit = true
+                )
+            }
+        }
+        uploadManager.enqueue(intents)
+    }
+
+    private fun doUploadVideo(file: String) {
+        val intents = UploadUtils.createVideoIntents(
+            messageOwnerId, UploadDestination.forMessage(
+                mCmId = cmId,
+                msgMethod = MessageMethod.VIDEO,
+                mPeerId = peerId
+            ), file, true
+        )
+        uploadManager.enqueue(intents)
+    }
+
+    private fun doUploadPhotos(photos: List<LocalPhoto>, size: Int) {
+        val intents = UploadUtils.createIntents(
+            messageOwnerId, destination, photos, size, true
+        )
+        uploadManager.enqueue(intents)
+    }
+
+    fun fireRetryClick(entry: AttachmentEntry) {
+        fireRemoveClick(entry)
+        if (entry.attachment is Upload) {
+            val upl = entry.attachment
+            val intents: MutableList<UploadIntent> = ArrayList()
+            intents.add(
+                UploadIntent(accountId, upl.destination)
+                    .setSize(upl.size)
+                    .setAutoCommit(upl.isAutoCommit)
+                    .setFileId(upl.fileId)
+                    .setFileUri(upl.fileUri)
+            )
+            uploadManager.enqueue(intents)
+        }
+    }
+
+    fun fireRemoveClick(entry: AttachmentEntry) {
+        if (entry.stored) {
+            attachmentsRepository.remove(
+                accountId = messageOwnerId,
+                attachmentFor = AttachmentFor.MESSAGE,
+                attachmentKey = entry.attachment.getAttachmentKey(),
+                attachToDbId = 0,
+                attachToElement = Pair(peerId, cmId)
+            ).hiddenIO()
+            return
+        }
+        if (entry.attachment is Upload) {
+            uploadManager.cancel(entry.attachment.getObjectId())
+            return
+        }
+        if (entry.isAccompanying) {
+            for (i in entries.indices) {
+                if (entries[i].id == entry.id) {
+                    entries.removeAt(i)
+                    view?.notifyEntryRemoved(
+                        i
+                    )
+                    syncAccompanyingWithParent()
+                    break
+                }
+            }
+        }
+    }
+
+    fun fireUploadPhotoSizeSelected(photos: List<LocalPhoto>, imageSize: Int) {
+        if (imageSize == Upload.IMAGE_SIZE_CROPPING && photos.size == 1) {
+            var to_up = photos[0].fullImageUri ?: return
+            if (to_up.path?.let { File(it).isFile } == true) {
+                to_up = Uri.fromFile(to_up.path?.let { File(it) })
+            }
+            val finalTo_up = to_up
+            view?.displayCropPhotoDialog(
+                finalTo_up
+            )
+        } else {
+            doUploadPhotos(photos, imageSize)
+        }
+    }
+
+    fun fireUploadFileSizeSelected(file: String, imageSize: Int) {
+        if (imageSize == Upload.IMAGE_SIZE_CROPPING) {
+            view?.displayCropPhotoDialog(
+                Uri.fromFile(File(file))
+            )
+        } else {
+            doUploadFile(file, imageSize, 1)
+        }
+    }
+
+    fun fireCameraPermissionResolved() {
+        if (hasCameraPermission(applicationContext)) {
+            makePhotoInternal()
+        }
+    }
+
+    fun fireButtonCameraClick() {
+        if (hasCameraPermission(applicationContext)) {
+            makePhotoInternal()
+        } else {
+            view?.requestCameraPermission()
+        }
+    }
+
+    fun fireCompressSettings(context: Context) {
+        if (isGroupChat) {
+            view?.openPollCreationWindow(accountId, messageOwnerId)
+            return
+        }
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.select_image_size_title))
+            .setSingleChoiceItems(
+                R.array.array_image_sizes_settings_names,
+                Settings.get().main().uploadImageSizePref
+            ) { dialogInterface, j ->
+                Settings.get().main().uploadImageSize = j
+                dialogInterface.dismiss()
+            }
+            .setCancelable(true)
+            .setNegativeButton(R.string.button_cancel, null)
+            .show()
+    }
+
+    private fun makePhotoInternal() {
+        try {
+            val file = createImageFile()
+            currentPhotoCameraUri = getExportedUriForFile(applicationContext, file)
+            view?.startCamera(
+                currentPhotoCameraUri ?: return
+            )
+        } catch (e: IOException) {
+            view?.showError(
+                e.message
+            )
+        }
+    }
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putParcelable(SAVE_CAMERA_FILE_URI, currentPhotoCameraUri)
+
+        // сохраняем в outState только неПерсистентные данные
+        val accompanying = ArrayList<AttachmentEntry>()
+        for (entry in entries) {
+            if (entry.isAccompanying) {
+                accompanying.add(entry)
+            }
+        }
+        outState.putParcelableArrayList(SAVE_ACCOMPANYING_ENTRIES, accompanying)
+    }
+
+    private fun syncAccompanyingWithParent() {
+        val bundle = ModelsBundle()
+        for (entry in entries) {
+            if (entry.isAccompanying) {
+                bundle.append(entry.attachment)
+            }
+        }
+        view?.syncAccompanyingWithParent(
+            bundle
+        )
+    }
+
+    fun firePhotoMade() {
+        val uri = currentPhotoCameraUri
+        currentPhotoCameraUri = null
+        applicationContext.sendBroadcast(
+            @Suppress("deprecation")
+            Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, uri)
+        )
+        val madePhoto = LocalPhoto().setFullImageUri(uri)
+        doUploadPhotos(listOf(madePhoto))
+    }
+
+    fun fireButtonVideoClick() {
+        view?.startAddVideoActivity(
+            accountId, messageOwnerId
+        )
+    }
+
+    fun fireButtonAudioClick() {
+        view?.startAddAudioActivity(
+            accountId
+        )
+    }
+
+    fun fireButtonDocClick() {
+        view?.startAddDocumentActivity(
+            accountId
+        )
+    }
+
+    fun fireAttachmentsSelected(attachments: ArrayList<out AbsModel>) {
+        attachmentsRepository.attach(
+            accountId = messageOwnerId,
+            attachmentFor = AttachmentFor.MESSAGE,
+            attachToDbId = 0,
+            attachToElement = Pair(peerId, cmId),
+            models = attachments
+        ).hiddenIO()
+    }
+
+    companion object {
+        private const val SAVE_CAMERA_FILE_URI = "save_camera_file_uri"
+        private const val SAVE_ACCOMPANYING_ENTRIES = "save_accompanying_entries"
+        internal fun entities2entries(dtos: List<AbsModel>?): List<AttachmentEntry> {
+            val entries: MutableList<AttachmentEntry> = ArrayList(dtos?.size.orZero())
+            for (dto in dtos.orEmpty()) {
+                entries.add(
+                    AttachmentEntry(true, dto)
+                        .setStored(true)
+                )
+            }
+            return entries
+        }
+    }
+
+    init {
+        if (savedInstanceState != null) {
+            currentPhotoCameraUri = savedInstanceState.getParcelableCompat(SAVE_CAMERA_FILE_URI)
+            val accompanying: ArrayList<AttachmentEntry>? =
+                savedInstanceState.getParcelableArrayListCompat(
+                    SAVE_ACCOMPANYING_ENTRIES
+                )
+            if (accompanying != null) {
+                entries.addAll(accompanying)
+            }
+        } else {
+            handleInputModels(bundle)
+        }
+        val predicate: suspend (IBaseEvent) -> Boolean =
+            {
+                it.attachmentFor == AttachmentFor.MESSAGE &&
+                        it.attachToElement?.first == peerId &&
+                        it.attachToElement?.second == cmId &&
+                        it.accountId == messageOwnerId
+            }
+        appendJob(
+            attachmentsRepository
+                .observeAdding()
+                .filter(predicate)
+                .sharedFlowToMain { onAttachmentsAdded(it.attachments) })
+        appendJob(
+            attachmentsRepository
+                .observeRemoving()
+                .filter(predicate)
+                .sharedFlowToMain { onAttachmentRemoved(it.attachmentKey) })
+        appendJob(
+            uploadManager.observeAdding()
+                .sharedFlowToMain { onUploadsAdded(it) })
+        appendJob(
+            uploadManager.observeDeleting(true)
+                .sharedFlowToMain { onUploadsRemoved(it) })
+        appendJob(
+            uploadManager.observeStatus()
+                .sharedFlowToMain { onUploadStatusChanges(it) })
+        appendJob(
+            uploadManager.observeProgress()
+                .sharedFlowToMain { onUploadProgressUpdates(it) })
+        loadData()
+    }
+}

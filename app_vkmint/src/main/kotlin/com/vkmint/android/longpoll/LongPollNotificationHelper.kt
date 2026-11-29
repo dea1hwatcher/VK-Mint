@@ -1,0 +1,45 @@
+package com.vkmint.android.longpoll
+
+import android.content.Context
+import com.vkmint.android.model.Message
+import com.vkmint.android.settings.Settings
+import com.vkmint.android.util.Logger.d
+
+object LongPollNotificationHelper {
+    val TAG: String = LongPollNotificationHelper::class.simpleName.orEmpty()
+
+    /**
+     * Действие при добавлении нового сообщения в диалог или чат
+     *
+     * @param message нотификация с сервера
+     */
+    fun notifyAboutNewMessage(context: Context, message: Message) {
+        if (message.isOut) {
+            return
+        }
+
+        //if (message.isRead()) {
+        //    return;
+        //}
+
+        //boolean needSendNotif = needNofinicationFor(message.getAccountId(), message.getPeerId());
+        //if(!needSendNotif){
+        //    return;
+        //}
+        notifyAboutNewMessage(context, message.accountId, message)
+    }
+
+    private fun notifyAboutNewMessage(context: Context, accountId: Long, message: Message) {
+        if (Settings.get().notifications().isSilentPeer(accountId, message.peerId)) {
+            return
+        }
+        if (Settings.get().accounts().current != accountId) {
+            d(
+                TAG,
+                "notifyAboutNewMessage, Attempting to send a notification does not in the current account!!!"
+            )
+            return
+        }
+        NotificationHelper.notifyNewMessage(context, accountId, message)
+    }
+}

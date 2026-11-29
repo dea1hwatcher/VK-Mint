@@ -1,0 +1,8 @@
+package com.vkmint.android.api.model.longpoll
+
+class OutputMessagesSetReadUpdate :
+    AbsLongpollEvent(ACTION_SET_OUTPUT_MESSAGES_AS_READ) {
+    var peerId = 0L
+    var cmId = 0
+    var unreadCount = 0
+}

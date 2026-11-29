@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.vkmint.android.view.RoundCornerLinearView
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:behavior_hideable="true"
+        app:fill_color="?colorSurfaceContainerLow"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        app:radius_bottom_left="0dp"
+        app:radius_bottom_right="0dp"
+        app:radius_top_left="28dp"
+        app:radius_top_right="28dp"
+        app:stroke_exclude_bottom="true"
+        app:view_stroke_width="0dp">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:id="@+id/drag_handle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include
+            layout="@layout/header_navi_menu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none" />
+    </com.vkmint.android.view.RoundCornerLinearView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+

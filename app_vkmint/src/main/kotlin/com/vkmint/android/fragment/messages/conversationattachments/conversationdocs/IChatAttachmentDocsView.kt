@@ -1,0 +1,6 @@
+package com.vkmint.android.fragment.messages.conversationattachments.conversationdocs
+
+import com.vkmint.android.fragment.messages.conversationattachments.abschatattachments.IBaseChatAttachmentsView
+import com.vkmint.android.model.Document
+
+interface IChatAttachmentDocsView : IBaseChatAttachmentsView<Document>

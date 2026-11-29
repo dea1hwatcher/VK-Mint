@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string-array name="array_pagan_symbol_names">
+        <item>Disabled.</item>
+        <item>Cat</item>
+        <item>Yggdrasil</item>
+        <item>Valknut</item>
+        <item>Mjolnir</item>
+        <item>Vegvisir</item>
+        <item>Vegvisir 2</item>
+        <item>Celtic knot</item>
+        <item>Celtic flower</item>
+        <item>Slepnir</item>
+        <item>Fenrir</item>
+        <item>Triskel</item>
+        <item>Hel</item>
+        <item>Odin</item>
+        <item>Odin 2</item>
+        <item>Freya</item>
+        <item>Viking</item>
+        <item>Raven</item>
+        <item>Pennywise</item>
+        <item>Chur</item>
+        <item>Fire</item>
+        <item>Flame</item>
+        <item>Valkyrie 1</item>
+        <item>Valkyrie 2</item>
+        <item>Fenrir 2</item>
+        <item>[Random]</item>
+    </string-array>
+
+    <string-array name="array_pagan_symbol_items" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+    </string-array>
+
+    <string name="disclaimer">This project is a demonstration
+        \nand a tutorial for developing REST clients in Kotlin and C++ for Android,
+        \nas well as integrating modern media libraries.
+        \n
+        \nUse for purposes other than technology exploration,
+        \nand publication of this work is strictly prohibited.</string>
+    <string name="repo">VK Mint (based on Fenrir-for-VK: https://github.com/umerov1999/Fenrir-for-VK)</string>
+    <string name="repo_local_server">Repository: https://github.com/umerov1999/FenrirMediaServer/releases</string>
+    <string name="enabled_local_server">Enabled</string>
+    <string name="shutdown">Shutdown</string>
+    <string name="reboot">Reboot</string>
+    <string name="pc">Server (PC):</string>
+
+    <string name="cd_toggle_theme">Toggle dark theme</string>
+    <string name="cd_playback_speed">Playback speed</string>
+    <string name="cd_scroll_up">Scroll to top</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_flash">Toggle flashlight</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_hide_panel">Hide panel</string>
+    <string name="cd_open_url">Open link</string>
+    <string name="cd_auth">Sign in</string>
+    <string name="cd_attach">Attach</string>
+    <string name="cd_export">Export</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_rewind">Rewind</string>
+    <string name="cd_fast_forward">Fast forward</string>
+    <string name="cd_previous">Previous</string>
+    <string name="cd_save_mode">Save mode</string>
+    <string name="cd_cancel_edit">Cancel editing</string>
+    <string name="cd_unread_reactions">Unread reactions</string>
+    <string name="cd_open_chat">Open chat</string>
+    <string name="cd_done_selection">Confirm selection</string>
+    <string name="cd_play_voice">Play voice message</string>
+    <string name="cd_voice_speed">Voice message speed</string>
+    <string name="cd_remove">Remove</string>
+    <string name="cd_disable_postpone">Cancel scheduled post</string>
+    <string name="cd_photo_settings">Photo settings</string>
+</resources>

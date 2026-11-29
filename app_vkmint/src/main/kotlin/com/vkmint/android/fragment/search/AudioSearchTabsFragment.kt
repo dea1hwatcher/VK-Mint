@@ -1,0 +1,126 @@
+package com.vkmint.android.fragment.search
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.tabs.TabLayoutMediator
+import com.vkmint.android.Extra
+import com.vkmint.android.R
+import com.vkmint.android.activity.ActivityFeatures
+import com.vkmint.android.activity.ActivityUtils.setToolbarSubtitle
+import com.vkmint.android.activity.ActivityUtils.setToolbarTitle
+import com.vkmint.android.fragment.search.criteria.AudioSearchCriteria
+import com.vkmint.android.listener.OnSectionResumeCallback
+import com.vkmint.android.place.Place
+import com.vkmint.android.settings.Settings
+import com.vkmint.android.util.Accounts.fromArgs
+import com.vkmint.android.util.Utils.createPageTransform
+import com.vkmint.android.view.navigation.AbsNavigationView
+
+class AudioSearchTabsFragment : Fragment() {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val root = inflater.inflate(R.layout.fragment_search_tabs, container, false)
+        val mViewPager: ViewPager2 = root.findViewById(R.id.viewpager)
+        (requireActivity() as AppCompatActivity).setSupportActionBar(root.findViewById(R.id.toolbar))
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, windowInsets ->
+            val insets =
+                windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            root.findViewById<View>(R.id.toolbar)?.setPadding(0, insets.top, 0, 0)
+            WindowInsetsCompat.CONSUMED
+        }
+
+        val mAdapter = Adapter(this)
+        mViewPager.adapter = mAdapter
+        mViewPager.setPageTransformer(
+            createPageTransform(
+                Settings.get().main().viewpager_page_transform
+            )
+        )
+        TabLayoutMediator(
+            root.findViewById(R.id.tablayout),
+            mViewPager
+        ) { tab, position ->
+            when (position) {
+                TAB_MUSIC -> tab.setText(R.string.music)
+                TAB_AUDIO_PLAYLISTS -> tab.setText(R.string.playlists)
+                TAB_ARTISTS -> tab.setText(R.string.artists)
+            }
+        }.attach()
+        mViewPager.currentItem = TAB_MUSIC
+        return root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Settings.get().ui().notifyPlaceResumed(Place.AUDIOS)
+        setToolbarTitle(this, R.string.search)
+        setToolbarSubtitle(this, null) //
+        ActivityFeatures.Builder()
+            .begin()
+            .setHideNavigationMenu(false)
+            .build()
+            .apply(requireActivity())
+        if (requireActivity() is OnSectionResumeCallback) {
+            (requireActivity() as OnSectionResumeCallback).onSectionResume(AbsNavigationView.SECTION_ITEM_AUDIOS)
+        }
+    }
+
+    private inner class Adapter(fm: Fragment) : FragmentStateAdapter(fm) {
+        override fun createFragment(position: Int): Fragment {
+            val accountId = fromArgs(arguments)
+            val fragment: Fragment = when (position) {
+                TAB_MUSIC -> SearchFragmentFactory.create(
+                    accountId,
+                    SearchContentType.AUDIOS,
+                    AudioSearchCriteria("", by_artist = false, in_main_page = true)
+                )
+
+                TAB_AUDIO_PLAYLISTS -> SearchFragmentFactory.create(
+                    accountId,
+                    SearchContentType.AUDIO_PLAYLISTS
+                )
+
+                TAB_ARTISTS -> SearchFragmentFactory.create(
+                    accountId,
+                    SearchContentType.ARTISTS
+                )
+
+                else -> throw IllegalArgumentException()
+            }
+            return fragment
+        }
+
+        override fun getItemCount(): Int {
+            return 3
+        }
+    }
+
+    companion object {
+        const val TAB_MUSIC = 0
+        const val TAB_AUDIO_PLAYLISTS = 1
+        const val TAB_ARTISTS = 2
+        fun buildArgs(accountId: Long): Bundle {
+            val args = Bundle()
+            args.putLong(Extra.ACCOUNT_ID, accountId)
+            return args
+        }
+
+        fun newInstance(args: Bundle?): AudioSearchTabsFragment {
+            val fragment = AudioSearchTabsFragment()
+            fragment.arguments = args
+            return fragment
+        }
+    }
+}

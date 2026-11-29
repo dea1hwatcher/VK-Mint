@@ -1,0 +1,100 @@
+package com.vkmint.android.api
+
+import android.annotation.SuppressLint
+import com.vkmint.android.AccountType
+import com.vkmint.android.api.interfaces.providers.IVKMethodHttpClientFactory
+import com.vkmint.android.api.interfaces.providers.IVKRestProvider
+import com.vkmint.android.api.rest.SimplePostHttp
+import com.vkmint.android.settings.IProxySettings
+import com.vkmint.android.settings.Settings
+import com.vkmint.android.util.coroutines.CoroutinesUtils.sharedFlowToMain
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import okhttp3.OkHttpClient
+
+@SuppressLint("CheckResult")
+class VKRestProvider(
+    private val proxyManager: IProxySettings,
+    private val clientFactory: IVKMethodHttpClientFactory
+) : IVKRestProvider {
+    private val restCacheLock = Any()
+
+    private val restCache = HashMap<Long, SimplePostHttp>(1)
+    private fun onProxySettingsChanged() {
+        synchronized(restCacheLock) {
+            for ((_, value) in restCache) {
+                value.stop()
+            }
+            restCache.clear()
+        }
+    }
+
+    override fun provideNormalRest(accountId: Long): Flow<SimplePostHttp> {
+        return flow {
+            var rest: SimplePostHttp?
+            synchronized(restCacheLock) {
+                val tmp = restCache[accountId]
+                if (tmp != null) {
+                    rest = tmp
+                } else {
+                    val client = clientFactory.createDefaultVkHttpClient(
+                        accountId,
+                        proxyManager.activeProxy
+                    )
+                    rest = createDefaultVkApiRest(client)
+                    restCache.put(accountId, rest)
+                }
+            }
+            emit(rest ?: return@flow)
+        }
+    }
+
+    override fun provideCustomRest(accountId: Long, token: String): Flow<SimplePostHttp> {
+        return flow {
+            val client = clientFactory.createCustomVkHttpClient(
+                accountId,
+                token,
+                proxyManager.activeProxy
+            )
+            emit(createDefaultVkApiRest(client))
+        }
+    }
+
+    override fun provideNormalHttpClient(accountId: Long): Flow<OkHttpClient.Builder> {
+        return flow {
+            emit(
+                clientFactory.createDefaultVkHttpClient(
+                    accountId,
+                    proxyManager.activeProxy
+                )
+            )
+        }
+    }
+
+    override fun provideRawHttpClient(
+        @AccountType type: Int,
+        customDeviceName: String?
+    ): Flow<OkHttpClient.Builder> {
+        return flow {
+            emit(
+                clientFactory.createRawVkApiOkHttpClient(
+                    type,
+                    customDeviceName,
+                    proxyManager.activeProxy
+                )
+            )
+        }
+    }
+
+    private fun createDefaultVkApiRest(okHttpClient: OkHttpClient.Builder): SimplePostHttp {
+        return SimplePostHttp(
+            "https://" + Settings.get().main().apiDomain + "/method",
+            okHttpClient
+        )
+    }
+
+    init {
+        proxyManager.observeActive
+            .sharedFlowToMain { onProxySettingsChanged() }
+    }
+}

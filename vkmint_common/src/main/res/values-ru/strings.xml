@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="array_pagan_symbol_names">
+        <item>Выкл.</item>
+        <item>Кот</item>
+        <item>Иггдрасиль</item>
+        <item>Валькнут</item>
+        <item>Мьёльнир</item>
+        <item>Вегвизир</item>
+        <item>Вегвизир 2</item>
+        <item>Кельтский узел</item>
+        <item>Кельтский цветок</item>
+        <item>Слейпнир</item>
+        <item>Фенрир</item>
+        <item>Трискель</item>
+        <item>Хель</item>
+        <item>Один</item>
+        <item>Один 2</item>
+        <item>Фрейя</item>
+        <item>Викинг</item>
+        <item>Ворон</item>
+        <item>Пеннивайз</item>
+        <item>Чур</item>
+        <item>Файер</item>
+        <item>Пламя</item>
+        <item>Валькирия 1</item>
+        <item>Валькирия 2</item>
+        <item>Фенрир 2</item>
+        <item>[Рандом]</item>
+    </string-array>
+
+    <string name="disclaimer">Данный проект является демонстрационным вариантом
+        \nи учебным пособием для разработки rest клиентов на языке Kotlin и C++ под Android,
+        \nа также интеграции современных библиотек для работы с медиа.
+        \n
+        \nИспользовать для других целей, кроме как изучения технологий,
+        \nа также публиковать данную работу строго запрещено.</string>
+    <string name="repo">VK Mint (на базе Fenrir-for-VK: https://github.com/umerov1999/Fenrir-for-VK)</string>
+    <string name="repo_local_server">Репозиторий: https://github.com/umerov1999/FenrirMediaServer/releases</string>
+
+    <string name="enabled_local_server">Включен</string>
+    <string name="shutdown">Выключить</string>
+    <string name="reboot">Перезагрузить</string>
+    <string name="pc">Сервер (ПК):</string>
+
+    <string name="cd_toggle_theme">Переключить тёмную тему</string>
+    <string name="cd_playback_speed">Скорость воспроизведения</string>
+    <string name="cd_scroll_up">Наверх</string>
+    <string name="cd_add">Добавить</string>
+    <string name="cd_flash">Вспышка</string>
+    <string name="cd_close">Закрыть</string>
+    <string name="cd_hide_panel">Скрыть панель</string>
+    <string name="cd_open_url">Открыть ссылку</string>
+    <string name="cd_auth">Войти</string>
+    <string name="cd_attach">Прикрепить</string>
+    <string name="cd_export">Экспорт</string>
+    <string name="cd_play_pause">Воспроизведение или пауза</string>
+    <string name="cd_rewind">Перемотать назад</string>
+    <string name="cd_fast_forward">Перемотать вперёд</string>
+    <string name="cd_previous">Назад</string>
+    <string name="cd_save_mode">Режим сохранения</string>
+    <string name="cd_cancel_edit">Отменить редактирование</string>
+    <string name="cd_unread_reactions">Непрочитанные реакции</string>
+    <string name="cd_open_chat">Открыть чат</string>
+    <string name="cd_done_selection">Подтвердить выбор</string>
+    <string name="cd_play_voice">Воспроизвести голосовое сообщение</string>
+    <string name="cd_voice_speed">Скорость голосового сообщения</string>
+    <string name="cd_remove">Удалить</string>
+    <string name="cd_disable_postpone">Отменить отложенную запись</string>
+    <string name="cd_photo_settings">Настройки фото</string>
+</resources>

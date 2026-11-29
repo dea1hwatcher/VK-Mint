@@ -1,0 +1,46 @@
+package com.vkmint.android.fragment.audio.catalog_v2.sections.holders
+
+import android.view.View
+import android.widget.ImageView
+import com.vkmint.android.R
+import com.vkmint.android.model.AbsModel
+import com.vkmint.android.model.catalog_v2_audio.CatalogV2ArtistItem
+import com.vkmint.android.model.catalog_v2_audio.CatalogV2Block
+import com.vkmint.android.nonNullNoEmpty
+import com.vkmint.android.picasso.PicassoInstance.Companion.with
+import com.vkmint.android.picasso.transforms.BlurTransformation
+
+class ArtistBannerViewHolder(itemView: View) : IViewHolder(itemView) {
+    private val photo: ImageView = itemView.findViewById(R.id.photo)
+
+    override fun bind(position: Int, itemDataHolder: AbsModel, listContentType: String?) {
+        if (itemDataHolder !is CatalogV2Block || itemDataHolder.items?.get(0) !is CatalogV2ArtistItem) {
+            photo.visibility = View.GONE
+            return
+        }
+        val artistItem: CatalogV2ArtistItem =
+            itemDataHolder.items?.get(0) as CatalogV2ArtistItem? ?: CatalogV2ArtistItem()
+        with().cancelRequest(photo)
+        val imgUrl = artistItem.getPhoto()
+        if (imgUrl.nonNullNoEmpty()) {
+            if (artistItem.is_album_cover) {
+                with().load(imgUrl).transform(BlurTransformation(2.1f, itemView.context))
+                    .into(photo)
+            } else {
+                with().load(imgUrl).into(photo)
+            }
+        }
+    }
+
+    class Fabric : ViewHolderFabric {
+        override fun create(view: View): IViewHolder {
+            return ArtistBannerViewHolder(
+                view
+            )
+        }
+
+        override fun getLayout(): Int {
+            return R.layout.item_catalog_v2_artist_item_banner
+        }
+    }
+}

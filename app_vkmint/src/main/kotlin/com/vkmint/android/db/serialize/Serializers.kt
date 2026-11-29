@@ -1,0 +1,16 @@
+package com.vkmint.android.db.serialize
+
+import com.vkmint.android.model.Photo
+import kotlinx.serialization.msgpack.MsgPack
+
+object Serializers {
+    val PHOTOS_SERIALIZER: ISerializeAdapter<Photo> = object : ISerializeAdapter<Photo> {
+        override fun deserialize(raw: ByteArray): Photo {
+            return MsgPack.decodeFromByteArrayEx(Photo.serializer(), raw)
+        }
+
+        override fun serialize(data: Photo): ByteArray {
+            return MsgPack.encodeToByteArrayEx(Photo.serializer(), data)
+        }
+    }
+}
