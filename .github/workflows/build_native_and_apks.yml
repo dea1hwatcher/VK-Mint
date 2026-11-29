@@ -123,8 +123,23 @@ jobs:
       - name: Build VK Mint (vkmint + kate) and FileGallery Debug APKs
         shell: bash
         run: |
+          set -euo pipefail
+          free -h
           chmod +x gradlew
-          ./gradlew :app_vkmint:assembleVkmintDebug :app_vkmint:assembleKateDebug :app_filegallery:assembleDebug --no-daemon --stacktrace
+          GRADLE_ARGS=(
+            "--no-daemon"
+            "--no-parallel"
+            "--max-workers=2"
+            "--stacktrace"
+            "-Dorg.gradle.tooling.parallel=false"
+            "-Dorg.gradle.jvmargs=-Xmx2048M -Dkotlin.daemon.jvm.options=-Xmx3584M -Dfile.encoding=UTF-8"
+          )
+          ./gradlew :app_filegallery:assembleDebug "${GRADLE_ARGS[@]}"
+          pkill -f '[k]otlin\.daemon' || true
+          ./gradlew :app_vkmint:assembleVkmintDebug "${GRADLE_ARGS[@]}"
+          pkill -f '[k]otlin\.daemon' || true
+          ./gradlew :app_vkmint:assembleKateDebug "${GRADLE_ARGS[@]}"
+          pkill -f '[k]otlin\.daemon' || true
 
       - name: Upload VK Mint Debug APKs
         uses: actions/upload-artifact@v4
