@@ -64,11 +64,11 @@ object CurrentTheme {
     }
 
     fun getColorWhiteContrastFix(context: Context): Int {
-        return getColorFromAttrs(R.attr.white_color_contrast_fix, context, "#ffffff")
+        return getColorFromAttrs(com.vkmint.common.R.attr.white_color_contrast_fix, context, "#ffffff")
     }
 
     fun getColorBlackContrastFix(context: Context): Int {
-        return getColorFromAttrs(R.attr.black_color_contrast_fix, context, "#000000")
+        return getColorFromAttrs(com.vkmint.common.R.attr.black_color_contrast_fix, context, "#000000")
     }
 
     fun getColorOnPrimary(context: Context): Int {
